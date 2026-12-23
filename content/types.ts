@@ -102,7 +102,7 @@ export type GlossaryTerm = {
 
 export type Reference = {
   id: string;
-  group: "Research and statistics" | "Frameworks and standards" | "Rules and events" | "Style guides" | "Libraries and tools" | "Fonts and icons" | "Datasets";
+  group: "Research and statistics" | "Frameworks and standards" | "Rules and events" | "Style guides" | "Libraries and tools" | "Fonts and icons" | "Design inspiration" | "Datasets";
   apa: string;
   url?: string;
   note: string;

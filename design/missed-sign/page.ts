@@ -17,6 +17,7 @@ const show = (t: number) => {
   by("caption").textContent = said ? `${said.time}  ${said.text}` : "";
 };
 show(START);
+scene.start();
 button.disabled = false;
 button.onclick = () => {
   button.hidden = true;

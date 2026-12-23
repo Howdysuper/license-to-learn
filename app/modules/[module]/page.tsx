@@ -4,9 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LABS, MODULES, lessonHref, lessonsIn, moduleOf } from "@/content/catalog";
 import type { ModuleSlug } from "@/content/types";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { LessonList, ModuleCheck } from "@/components/lesson/ModuleHub";
-import { ModuleSign } from "@/components/signs/Sign";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,20 +26,13 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
   const minutes = lessons.reduce((s, l) => s + l.minutes, 0);
   const lab = LABS.find((x) => x.id === m.lab)!;
   return (
+    <>
+    <PageHead scene={m.slug} crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Modules" }, { label: m.title }]} over={`Module ${m.number}, ${lessons.length} lessons, about ${minutes} minutes`} title={m.title} lead={<>Goal: {m.goal}</>}>
+      <Link href={lessonHref(lessons[0].id)} className="btn btn-yellow">Start with {lessons[0].id}</Link>
+    </PageHead>
     <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Modules" }, { label: m.title }]} />
-      <header className="mt-8 grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)]">
-        <ModuleSign module={m.number} size={150} />
-        <div>
-          <p className="font-semibold text-ink-soft">Module {m.number}, {lessons.length} lessons, about {minutes} minutes</p>
-          <h1 className="mt-1 text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">{m.title}</h1>
-          <p className="mt-3 max-w-[50ch] text-xl">Goal: {m.goal}</p>
-          <p className="mt-2 text-ink-soft">Covers the theme requirement: {m.requirement}.</p>
-          <Link href={lessonHref(lessons[0].id)} className="btn btn-primary mt-5">Start with {lessons[0].id}</Link>
-        </div>
-      </header>
-
-      <section className="mt-14" aria-labelledby="lessons-h">
+      <p className="text-ink-soft">Covers the theme requirement: {m.requirement}.</p>
+      <section className="mt-6" aria-labelledby="lessons-h">
         <h2 id="lessons-h" className="text-3xl">Lessons</h2>
         <div className="mt-5"><LessonList lessons={lessons} /></div>
       </section>
@@ -59,5 +51,6 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
         <div className="mt-5"><ModuleCheck module={m.slug} number={m.number} lessonIds={lessons.map((l) => l.id)} /></div>
       </section>
     </div>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import QRCode from "qrcode";
 import { Download, Printer, Share2 } from "lucide-react";
 import { useProgress } from "@/lib/progress/store";
 import { STAGE_INFO } from "@/lib/progress/rules";
+import { HoloCard } from "./HoloCard";
 import { LicenseCard, ENDORSEMENT_NAMES } from "./LicenseCard";
 
 export function LicenseView() {
@@ -46,7 +47,7 @@ export function LicenseView() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div>
-        <LicenseCard id="license-card" name={p.driverName} stage={p.stage} endorsements={p.endorsements} miles={p.miles} issued={issued} roadTest={p.roadTest?.best} drive={p.drive?.best} badges={p.badges.length} />
+        <HoloCard strong={p.stage === "full"}><LicenseCard id="license-card" name={p.driverName} stage={p.stage} endorsements={p.endorsements} miles={p.miles} issued={issued} roadTest={p.roadTest?.best} drive={p.drive?.best} badges={p.badges.length} /></HoloCard>
         <div className="no-print mt-6 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={download}><Download size={18} aria-hidden /> Download PNG</button>
           <button type="button" className="btn btn-secondary" onClick={() => window.print()}><Printer size={18} aria-hidden /> Print</button>

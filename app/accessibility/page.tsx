@@ -1,16 +1,15 @@
 // app/accessibility/page.tsx: accessibility statement: our WCAG 2.2 AA target, what we built in, and known limits.
 import type { Metadata } from "next";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 
 export const metadata: Metadata = { title: "Accessibility", description: "License to Learn targets WCAG 2.2 Level AA. What we built in and the known limitations." };
 
 export default function AccessibilityPage() {
   return (
+    <>
+    <PageHead scene="toolkit" crumbs={[{ href: "/", label: "Home" }, { label: "Accessibility" }]} title="Accessibility" lead="Our target is WCAG 2.2 Level AA. Driver&apos;s ed should be for every student." />
     <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Accessibility" }]} />
-      <h1 className="mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-black">Accessibility</h1>
-      <p className="mt-3 max-w-[62ch] text-xl">Our target is WCAG 2.2 Level AA. Driver&apos;s ed should be for every student.</p>
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-10 lg:grid-cols-2">
         <section aria-labelledby="built-h">
           <h2 id="built-h" className="text-3xl">What we built in</h2>
           <ul className="prose-road mt-4 list-disc text-lg">
@@ -22,7 +21,8 @@ export default function AccessibilityPage() {
             <li>Charts and road signs have text equivalents.</li>
             <li>Settings (the gear button in the header): reduce motion, a dyslexia-friendly font (Atkinson Hyperlegible) and larger text.</li>
             <li>Lessons have a Listen button that reads the page aloud with your browser&apos;s built-in voice.</li>
-            <li>Your device&apos;s reduced-motion setting is always respected.</li>
+            <li>Your device&apos;s reduced-motion setting is always respected. With it on, the 3D road and garage become still pictures, and the 3D code is never downloaded.</li>
+            <li>Everything the 3D shows is also on the page as text and real buttons, so nothing is lost without it.</li>
           </ul>
         </section>
         <section aria-labelledby="limits-h">
@@ -37,5 +37,6 @@ export default function AccessibilityPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

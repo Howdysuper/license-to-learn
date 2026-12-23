@@ -147,6 +147,6 @@ describe("the look", () => {
     expect(used.length).toBeGreaterThan(100);
   });
   it("uses the same starting temperature for the word engine everywhere", () => {
-    expect(fs.readFileSync("components/labs/NextWordEngine.tsx", "utf8")).toContain("useState(1)");
+    expect(fs.readFileSync("components/labs/useNextWord.ts", "utf8")).toContain("setTemp] = useState(1)");
   });
 });

@@ -1,13 +1,16 @@
-// app/page.tsx: Home. Explains the site in five seconds and lets visitors try a real model above the fold.
+// app/page.tsx: Home. The first half is one drive: a 3D road that scrolls from dawn to night past every part of the course
+// (components/home/Journey.tsx). The second half is for people who want proof before they start.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LABS, MODULES, lessonHref, lessonsIn } from "@/content/catalog";
-import { NextWordEngine } from "@/components/labs/NextWordEngine";
-import { RoadStrip } from "@/components/site/RoadStrip";
+import { GuideSign, type Tone } from "@/components/home/GuideSign";
+import { Journey, JourneyStop } from "@/components/home/Journey";
+import { LaneEngine } from "@/components/home/LaneEngine";
 import { ContinueCard } from "@/components/gamification/ContinueCard";
+import { HoloCard } from "@/components/gamification/HoloCard";
 import { LicenseCard } from "@/components/gamification/LicenseCard";
+import { LabPicture } from "@/components/labs/LabPicture";
 import { ExamGuess } from "@/components/widgets/ExamGuess";
-import { ModuleSign, Sign } from "@/components/signs/Sign";
 import { Inline } from "@/components/ui/Rich";
 
 const LEARN: Record<string, string[]> = {
@@ -15,177 +18,130 @@ const LEARN: Record<string, string[]> = {
   "behind-the-wheel": ["Think first, then AI", "Prompts that coach instead of cheat", "Fact-checking and choosing the right tool"],
   "rules-of-the-road": ["Class AI policies, disclosure and citation", "Bias, privacy and deepfakes", "Your say in how AI should be used"],
 };
+const TITLE = "text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.02]";
+const button: Record<Tone, string> = { yellow: "btn-dark", blue: "btn-white", red: "btn-white", green: "btn-white", dark: "btn-yellow", white: "btn-primary" };
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="on-dark bg-asphalt text-on-dark" aria-labelledby="hero-title">
-        <div className="container-road grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-          <div>
-            <h1 id="hero-title" className="text-[clamp(2.8rem,5.4vw,5rem)] font-black leading-[0.95] text-on-dark">
-              AI is a powerful car. <span className="text-yellow">Learn to drive it.</span>
-            </h1>
-            <p className="mt-6 max-w-[34ch] text-xl text-on-dark-soft">
-              AI driver&apos;s ed for high school: learn how it works, use it to learn more, then earn your license.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={lessonHref("1.1")} className="btn btn-yellow">
-                Get your permit <ArrowRight size={18} aria-hidden />
-              </Link>
-              <Link href="/test-track/" className="btn btn-ghost-dark">Try a lab</Link>
+      <Journey>
+        <section id="start" data-stop aria-labelledby="hero-title" className="pointer-events-none relative flex min-h-[calc(100svh-var(--header-h))] scroll-mt-[var(--header-h)] items-stretch lg:items-center">
+          <div className="container-road flex flex-col justify-between gap-6 py-6 lg:block lg:py-0">
+            <div className="lg:max-w-[33rem]">
+              <h1 id="hero-title" className="text-[clamp(2.5rem,5.2vw,4.6rem)] font-black leading-[0.94] text-on-dark">
+                AI is a powerful car. <span className="text-yellow">Learn to drive it.</span>
+              </h1>
+              <p className="mt-4 max-w-[36ch] text-lg text-on-dark lg:text-xl">AI driver&apos;s ed for high school: learn how it works, use it to learn more, then earn your license.</p>
+              <div className="pointer-events-auto mt-5 flex flex-wrap gap-2 sm:gap-3 [&>a]:max-sm:px-3.5">
+                <Link href={lessonHref("1.1")} className="btn btn-yellow">Get your permit <ArrowRight size={18} aria-hidden /></Link>
+                <a href="#why" className="btn btn-ghost-dark">Take the drive</a>
+              </div>
+              <div className="pointer-events-auto mt-4 hidden lg:block lg:max-w-[29rem] lg:empty:hidden"><ContinueCard onDark /></div>
             </div>
-            <div className="mt-8 max-w-md">
-              <ContinueCard onDark />
-            </div>
+            {/* On a phone the gap here is where the overhead signs show through. */}
+            <div className="pointer-events-auto grid gap-3 pt-44 lg:mt-4 lg:max-w-[29rem] lg:pt-0"><LaneEngine /><div className="empty:hidden lg:hidden"><ContinueCard onDark /></div></div>
           </div>
-          <div>
-            <p className="mb-3 text-on-dark-soft">
-              Try it now: a real (tiny) language model guessing the next word. Press predict, or pick a word.
-            </p>
-            <NextWordEngine variant="hero" />
-          </div>
-        </div>
-        <RoadStrip label="A student-driver car on a road with moving lane lines" />
-      </section>
+        </section>
+        <a href="#guess" className="skip-link">Skip the drive</a>
 
-      {/* Why this matters */}
-      <section className="container-road py-[var(--space-3xl)]" aria-labelledby="why-title">
-        <h2 id="why-title" className="max-w-[20ch] text-[clamp(2.2rem,5vw,4rem)]">More than half of teens have used chatbots for schoolwork. Here is the driver&apos;s ed.</h2>
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0 text-lg">
-            <p className="font-display text-[clamp(5rem,14vw,9rem)] font-black leading-[0.85] tabular-nums">54%</p>
-            <p className="mt-4 max-w-[52ch] text-xl">
-              <Inline text="of U.S. teens have used chatbots for schoolwork {{pew-2026}}. About 1 in 10 do all or most of their schoolwork with chatbot help." />
-            </p>
-            <p className="mt-6 max-w-[56ch]">
-              <Inline text="In 2026 a New York Times headline called AI literacy the new drivers' ed {{nyt-2026}}. This course is free, and it ends with a real test." />
-            </p>
-            <p className="mt-4 max-w-[56ch]">Does AI help you learn? It depends how you drive. Take a guess, then see what one experiment found.</p>
-            <Link href={lessonHref("2.1")} className="mt-5 inline-flex items-center gap-1 font-semibold">
-              Read the lesson behind it <ArrowRight size={16} aria-hidden />
-            </Link>
+        <JourneyStop id="why" className="mt-[55svh]">
+          <GuideSign tone="white">
+            <h2 id="why-title" className={TITLE}>More than half of teens use chatbots for schoolwork</h2>
+            <p className="mt-3 text-lg"><Inline text="In a late 2025 survey, 54% of U.S. teens had used one for school, and about 1 in 10 did all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
+            <p className="mt-3 text-lg"><Inline text="A New York Times headline called AI literacy the new drivers' ed {{nyt-2026}}. This course is free, and it ends with a real test." /></p>
+          </GuideSign>
+        </JourneyStop>
+
+        {MODULES.map((m) => {
+          const lessons = lessonsIn(m.slug), tone = m.color as Tone;
+          return (
+            <JourneyStop key={m.slug} id={m.slug} className="mt-[60svh]">
+              <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
+                <p className="font-semibold">{lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
+                <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
+                <p className="mt-2 text-lg font-semibold">{m.goal}</p>
+                <ul className="mt-4 grid gap-1.5 border-t-2 border-[var(--line)] pt-4">
+                  {LEARN[m.slug].map((x) => <li key={x} className="flex gap-3"><ArrowRight size={18} strokeWidth={3} className="mt-1 shrink-0" aria-hidden />{x}</li>)}
+                </ul>
+                <Link href={`/modules/${m.slug}/`} className={`btn mt-5 ${button[tone]}`}>Take exit {m.number} <ArrowRight size={18} aria-hidden /></Link>
+              </GuideSign>
+            </JourneyStop>
+          );
+        })}
+
+        <JourneyStop id="test-track" className="mt-[60svh]">
+          <GuideSign tone="blue" tab="LABS">
+            <h2 id="test-track-title" className={TITLE}>Test Track: train and break real models</h2>
+            <p className="mt-3 text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
+            <Link href="/test-track/" className="btn btn-white mt-5">Go to the Test Track <ArrowRight size={18} aria-hidden /></Link>
+          </GuideSign>
+        </JourneyStop>
+
+        <JourneyStop id="tests" className="mt-[60svh]">
+          <GuideSign tone="dark">
+            <h2 id="tests-title" className={`${TITLE} text-on-dark`}>Two tests, like any license</h2>
+            <h3 className="mt-5 text-xl text-yellow">The Road Test</h3>
+            <p className="mt-1">20 mixed scenario questions. Score 80% or more to pass.</p>
+            <h3 className="mt-4 text-xl text-yellow">The Drive</h3>
+            <p className="mt-1">It&apos;s 8:40 on a school night. Three assignments, one AI, nobody watching. What you do decides what happens in the morning.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/the-drive/" className="btn btn-yellow">Take The Drive</Link>
+              <Link href="/road-test/" className="btn btn-ghost-dark">See the Road Test</Link>
+            </div>
+          </GuideSign>
+        </JourneyStop>
+
+        <JourneyStop id="license" className="mt-[60svh]">
+          <HoloCard strong><LicenseCard name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
+          <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
+            <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>
+            <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit, then two modules and two labs for a Provisional. Pass everything for the full license.</p>
+            <Link href="/garage/" className="btn btn-yellow mt-4">Open your Garage</Link>
+          </div>
+        </JourneyStop>
+      </Journey>
+      <div className="lane-line bg-asphalt" aria-hidden />
+
+      <section id="guess" tabIndex={-1} className="container-road scroll-mt-[var(--header-h)] py-[var(--space-3xl)] outline-none" aria-labelledby="guess-title">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="guess-title" className="text-[clamp(2.2rem,4.6vw,3.8rem)]">Does AI help you learn? It depends how you drive.</h2>
+            <p className="mt-5 max-w-[48ch] text-xl">In one experiment, about a thousand high school math students practiced with AI, then took the exam without it. Guess what happened, then see the result.</p>
+            <Link href={lessonHref("2.1")} className="mt-5 inline-flex items-center gap-1 font-semibold">Read the lesson behind it <ArrowRight size={16} aria-hidden /></Link>
           </div>
           <ExamGuess source={<Inline text="Source: {{bastani-2025}}" />} />
         </div>
       </section>
 
-      {/* The route */}
-      <section className="defer-paint border-y border-rule bg-paper-2 py-[var(--space-3xl)]" aria-labelledby="route-title">
+      <section className="defer-paint border-y border-rule bg-paper-2 py-[var(--space-3xl)]" aria-labelledby="labs-title">
         <div className="container-road">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="route-title" className="text-[clamp(2rem,4vw,3.2rem)]">Your route to an AI license</h2>
-            <p className="max-w-md text-ink-soft">Three modules, 18 short lessons of 5 to 7 minutes. Every lesson ends with a quick check.</p>
-          </div>
-          <ol className="relative mt-12 grid gap-10">
-            <span aria-hidden className="absolute bottom-0 left-[2.4375rem] top-0 hidden w-1 bg-[linear-gradient(var(--asphalt)_0_24px,transparent_24px_40px)] bg-[length:4px_40px] md:block" />
-            {MODULES.map((m) => {
-              const minutes = lessonsIn(m.slug).reduce((s, l) => s + l.minutes, 0);
-              return (
-                <li key={m.slug} className="relative grid gap-5 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-                  <div className="relative z-10 grid justify-items-start bg-paper-2 md:place-items-center md:py-2">
-                    <ModuleSign module={m.number} size={80} />
-                  </div>
-                  <div>
-                    <p className="text-ink-soft">Module {m.number}, {lessonsIn(m.slug).length} lessons, about {minutes} minutes</p>
-                    <h3 className="mt-1 text-[clamp(1.6rem,3vw,2.3rem)]">
-                      <Link href={`/modules/${m.slug}/`} className="text-ink no-underline hover:underline">{m.title}</Link>
-                    </h3>
-                    <p className="mt-2 text-lg">{m.goal}</p>
-                  </div>
-                  <ul className="grid content-start gap-2 border-l-2 border-rule-strong pl-5">
-                    {LEARN[m.slug].map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-            <li className="relative grid gap-5 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-              <div className="relative z-10 grid justify-items-start bg-paper-2 md:place-items-center md:py-2">
-                <Sign shape="pennant" lines={["ROAD", "TEST"]} size={80} />
-              </div>
-              <div>
-                <p className="text-ink-soft">The written test</p>
-                <h3 className="mt-1 text-[clamp(1.6rem,3vw,2.3rem)]">
-                  <Link href="/road-test/" className="text-ink no-underline hover:underline">The Road Test</Link>
-                </h3>
-                <p className="mt-2 text-lg">20 mixed scenario questions. Score 80% or more to pass.</p>
-              </div>
-            </li>
-            <li className="relative grid gap-5 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-              <div className="relative z-10 grid justify-items-start bg-paper-2 md:place-items-center md:py-2">
-                <Sign shape="pennant" lines={["THE", "DRIVE"]} size={80} />
-              </div>
-              <div>
-                <p className="text-ink-soft">The behind-the-wheel test</p>
-                <h3 className="mt-1 text-[clamp(1.6rem,3vw,2.3rem)]">
-                  <Link href="/the-drive/" className="text-ink no-underline hover:underline">The Drive</Link>
-                </h3>
-                <p className="mt-2 text-lg">It&apos;s 8:40 on a school night. Three assignments, one AI, nobody watching. What you do decides what happens in the morning.</p>
-              </div>
-              <ul className="grid content-start gap-2 border-l-2 border-rule-strong pl-5">
-                <li>Take it any time, about four minutes</li>
-                <li>Six habits, scored by what you do</li>
-                <li>A replay that shows every sign you missed</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* Test Track */}
-      <section className="defer-paint container-road py-[var(--space-3xl)]" aria-labelledby="track-title">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <ModuleSign module="track" size={88} />
-            <h2 id="track-title" className="mt-4 text-[clamp(2rem,4vw,3.2rem)]">Test Track: train and break real models</h2>
-            <p className="mt-4 max-w-[46ch] text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
-            <Link href="/test-track/" className="btn btn-primary mt-6">Go to the Test Track</Link>
-          </div>
-          <ol className="divide-y divide-rule border-y-2 border-ink">
+          <h2 id="labs-title" className="text-[clamp(2rem,4vw,3.2rem)]">Six labs, real models</h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {LABS.map((lab) => (
               <li key={lab.id}>
-                <Link href={`/test-track/${lab.id}/`} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 py-4 text-ink no-underline hover:bg-paper-2">
-                  <span className="font-code font-bold text-blue">{lab.code}</span>
-                  <span>
-                    <span className="block font-display text-xl font-extrabold">{lab.title}</span>
-                    <span className="block text-ink-soft">{lab.goal}</span>
+                <Link href={`/test-track/${lab.id}/`} className="lift group flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-sign-white text-ink no-underline">
+                  <span className="block border-b-2 border-ink"><LabPicture id={lab.id} /></span>
+                  <span className="flex flex-1 flex-col p-5">
+                    <span className="font-display text-xl font-extrabold group-hover:underline">{lab.title}</span>
+                    <span className="mt-1 text-ink-soft">{lab.goal}</span>
                   </span>
-                  <ArrowRight size={20} aria-hidden className="mr-2" />
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      {/* License */}
-      <section className="bg-asphalt py-[var(--space-3xl)] text-on-dark on-dark" aria-labelledby="license-title">
-        <div className="container-road grid items-center gap-12 lg:grid-cols-2">
-          <LicenseCard name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" />
-          <div>
-            <h2 id="license-title" className="text-[clamp(2rem,4vw,3.2rem)] text-on-dark">Earn a license you can print</h2>
-            <ol className="mt-6 grid gap-3 text-lg">
-              <li><strong className="text-yellow">Student Driver</strong>: where everyone starts.</li>
-              <li><strong className="text-yellow">Learner&apos;s Permit</strong>: finish Module 1.</li>
-              <li><strong className="text-yellow">Provisional License</strong>: Modules 1 and 2 plus two labs.</li>
-              <li><strong className="text-yellow">Full AI License</strong>: all modules, three labs, the Road Test and The Drive.</li>
-            </ol>
-            <p className="mt-6 text-on-dark-soft">Miles, 24 road-sign badges and endorsements track every step. There&apos;s no leaderboard, and your progress never leaves your device.</p>
-            <Link href="/garage/" className="btn btn-yellow mt-6">Open your Garage</Link>
+      <section className="container-road pt-[var(--space-3xl)]" aria-labelledby="edu-title">
+        <div className="scene-band on-dark relative overflow-hidden rounded-2xl bg-asphalt p-8 text-on-dark sm:p-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/scenes/school-band.webp" alt="" loading="lazy" width={1600} height={600} className="absolute inset-0 h-full w-full object-cover object-right" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(16_19_27/0.94),rgb(16_19_27/0.8)_45%,rgb(16_19_27/0.25))]" />
+          <div className="relative max-w-[34rem]">
+            <h2 id="edu-title" className="text-[clamp(1.8rem,3.2vw,2.7rem)] text-on-dark">Teaching AI literacy this year?</h2>
+            <p className="mt-3 text-lg">Three ready 45-minute lesson plans, a standards map (AILit, UNESCO, ISTE) and printable worksheets. Students need no accounts.</p>
+            <Link href="/educators/" className="btn btn-yellow mt-6">For educators</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Educators */}
-      <section className="defer-paint container-road pt-[var(--space-3xl)]" aria-labelledby="edu-title">
-        <div className="grid items-center gap-6 rounded-lg border-2 border-ink p-8 md:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <h2 id="edu-title" className="text-[clamp(1.6rem,3vw,2.3rem)]">Teaching AI literacy this year?</h2>
-            <p className="mt-2 max-w-[60ch] text-lg">Three ready 45-minute lesson plans, a standards map (AILit, UNESCO, ISTE) and printable worksheets. Students need no accounts.</p>
-          </div>
-          <Link href="/educators/" className="btn btn-secondary">For educators</Link>
         </div>
       </section>
     </>

@@ -4,14 +4,13 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
-import { Flame } from "lucide-react";
 import { useProgress } from "@/lib/progress/store";
-import { STAGE_INFO, dueReviews, labsCompleted, liveStreak, modulePercent } from "@/lib/progress/rules";
+import { dueReviews, labsCompleted, modulePercent } from "@/lib/progress/rules";
 import { MODULES } from "@/content/catalog";
 import { BADGES } from "@/content/badges";
 import { ALL_LESSONS } from "@/content/lessons";
 import { exportCode, importCode } from "@/lib/progress/export";
-import { Odometer } from "./Odometer";
+import { GarageBay } from "./GarageBay";
 import { RouteMap } from "./RouteMap";
 import { Gauge } from "./Gauge";
 import { SkillsRadar } from "./SkillsRadar";
@@ -67,7 +66,11 @@ export function GarageView() {
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  if (!hydrated) return <div className="container-road py-24" aria-busy="true">Loading your garage...</div>;
+  if (!hydrated) return (
+    <div className="on-dark min-h-[min(44rem,calc(100svh-var(--header-h)))] bg-asphalt text-on-dark" aria-busy="true">
+      <div className="container-road py-8 lg:py-10"><h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">Garage</h1><p className="mt-3 text-xl">Loading your miles...</p></div>
+    </div>
+  );
 
   const fresh = p.miles === 0 && Object.keys(p.lessons).length === 0;
   const earned = new Set(p.badges.map((b) => b.id));
@@ -93,32 +96,18 @@ export function GarageView() {
   };
 
   return (
-    <div className="container-road py-12">
-      <div className="flex flex-wrap items-end justify-between gap-6 border-b-4 border-ink pb-8">
-        <div>
-          <h1 className="text-[clamp(2.6rem,6vw,4.4rem)] font-black">Garage</h1>
-          <p className="mt-2 text-xl">
-            Stage: <strong>{STAGE_INFO[p.stage].name}</strong>
-          </p>
-          <p className="mt-1 max-w-[52ch] text-ink-soft">{STAGE_INFO[p.stage].next}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-6">
-          <Odometer value={p.miles} />
-          <p className="flex items-center gap-2 text-lg font-semibold">
-            <Flame size={22} className="text-red" aria-hidden /> {liveStreak(p, new Date())}-day drive
-          </p>
-        </div>
-      </div>
-
+    <>
+    <GarageBay />
+    <div className="container-road py-10">
       {fresh && (
-        <div className="mt-8 rounded-lg border-2 border-ink bg-yellow-tint p-6">
+        <div className="rounded-lg border-2 border-ink bg-yellow-tint p-6">
           <h2 className="text-2xl">Your garage is empty. Let&apos;s get you on the road.</h2>
           <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Progress is saved on this device only; nobody needs to sign in.</p>
           <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary mt-4">Start Lesson 1.1</Link>
         </div>
       )}
       {!fresh && (
-        <div className="mt-8 max-w-xl">
+        <div className="max-w-xl">
           <ContinueCard />
         </div>
       )}
@@ -218,5 +207,6 @@ export function GarageView() {
         </div>
       </section>
     </div>
+    </>
   );
 }

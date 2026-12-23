@@ -130,10 +130,10 @@ export function SearchPalette() {
   let counter = -1;
   return (
     <>
-      <button ref={trigger} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} className="btn btn-quiet btn-sm min-h-11 min-w-11 gap-2 bg-sign-white sm:min-h-9">
+      <button ref={trigger} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} className="btn btn-bar btn-sm min-h-11 min-w-11 gap-2">
         <Search size={16} aria-hidden />
         <span className="sr-only sm:not-sr-only">Search</span>
-        <kbd className="hidden shrink-0 whitespace-nowrap rounded-sm border border-rule-strong px-1.5 font-code text-xs text-ink-soft lg:inline">Ctrl K</kbd>
+        <kbd className="hidden shrink-0 whitespace-nowrap rounded-sm border border-rule-dark px-1.5 font-code text-xs text-on-dark-soft lg:inline">Ctrl K</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-[60] grid place-items-start justify-items-center px-4 pt-[9vh]">

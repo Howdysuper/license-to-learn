@@ -2,7 +2,7 @@
 // Built so a teacher can use the site in class with no student accounts.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { Inline } from "@/components/ui/Rich";
 
@@ -62,12 +62,10 @@ const MAP = [
 
 export default function EducatorsPage() {
   return (
-    <div className="container-road py-10">
-      <div className="no-print"><Breadcrumb items={[{ href: "/", label: "Home" }, { label: "For educators" }]} /></div>
-      <h1 className="mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-black">For educators</h1>
-      <p className="mt-3 max-w-[62ch] text-xl">Use License to Learn in class with no accounts, logins or setup. Students keep progress on their own device and can show their Garage or an export code as evidence.</p>
-
-      <section className="mt-12" aria-labelledby="how-h">
+    <>
+    <PageHead scene="rules-of-the-road" crumbs={[{ href: "/", label: "Home" }, { label: "For educators" }]} title="For educators" lead="Use License to Learn in class with no accounts, logins or setup. Students keep progress on their own device and can show their Garage or an export code as evidence." />
+    <div className="container-road py-12">
+      <section aria-labelledby="how-h">
         <h2 id="how-h" className="text-3xl">How to use it in class</h2>
         <ul className="prose-road mt-4 max-w-[70ch] list-disc text-lg">
           <li>Each lesson takes 5 to 7 minutes and ends with a 3-question check, so one class period fits a lesson, a lab and discussion.</li>
@@ -129,5 +127,6 @@ export default function EducatorsPage() {
 
       <p className="no-print mt-12 text-lg">Questions about the research? Every source is on the <Link href="/references/">References page</Link>.</p>
     </div>
+    </>
   );
 }

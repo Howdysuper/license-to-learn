@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ELECTIVES_META, MODULES, lessonsIn } from "@/content/catalog";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { ModuleSign } from "@/components/signs/Sign";
 import { LessonList } from "@/components/lesson/ModuleHub";
 
@@ -10,11 +10,10 @@ export const metadata: Metadata = { title: "Modules", description: "Three module
 
 export default function ModulesPage() {
   return (
-    <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Modules" }]} />
-      <h1 className="mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-black">Modules</h1>
-      <p className="mt-3 max-w-[58ch] text-xl">Learn how the engine works, practice behind the wheel, then master the rules of the road. Take them in order; each one builds on the last.</p>
-      <div className="mt-12 grid gap-16">
+    <>
+    <PageHead scene="why" crumbs={[{ href: "/", label: "Home" }, { label: "Modules" }]} title="Modules" lead="Learn how the engine works, practice behind the wheel, then master the rules of the road. Take them in order; each one builds on the last." />
+    <div className="container-road py-12">
+      <div className="grid gap-16">
         {MODULES.map((m) => (
           <section key={m.slug} aria-labelledby={`m-${m.slug}`} className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div>
@@ -23,7 +22,7 @@ export default function ModulesPage() {
                 <Link href={`/modules/${m.slug}/`} className="text-ink no-underline hover:underline">{m.number}. {m.title}</Link>
               </h2>
               <p className="mt-2 text-lg">{m.goal}</p>
-              <p className="mt-1 text-ink-soft">Theme requirement: {m.requirement.toLowerCase()}.</p>
+              <p className="mt-1 text-ink-soft">Theme requirement: {m.requirement[0].toLowerCase() + m.requirement.slice(1)}.</p>
             </div>
             <LessonList lessons={lessonsIn(m.slug)} />
           </section>
@@ -41,5 +40,6 @@ export default function ModulesPage() {
         </ul>
       </section>
     </div>
+    </>
   );
 }

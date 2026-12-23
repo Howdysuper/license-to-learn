@@ -5,12 +5,12 @@
 
 <h2>1. What was used</h2>
 <table><tr><th>Tool</th><th>What it did</th><th>Where</th></tr>
-<tr><td>Claude (Anthropic), in Claude Code, December 2026</td><td>Wrote most of the code. Drafted the lessons, all 102 questions, the lab data and The Drive from the team's plan. Fixed the problems in Section 2.</td><td>Whole site</td></tr>
+<tr><td>Claude (Anthropic), in Claude Code and the Aside browser, December 2026</td><td>Wrote most of the code. Drafted the lessons, all 102 questions, the lab data and The Drive from the team's plan. Fixed the problems in Section 2. Redesigned the look of the site and wrote the 3D scenes.</td><td>Whole site</td></tr>
 <tr><td>AI reviews of the finished site</td><td>Tested the site twice and wrote lists of problems. The second review also suggested the 3D road and came with a prototype.</td><td>Section 2, The Drive, Lab L3</td></tr>
 <tr><td>21st.dev and Motion Primitives (open source)</td><td>Starting code for the search box and the mileage counter, both rewritten</td><td>Search, Garage</td></tr>
 <tr><td>Design checklists (Better Design and others)</td><td>Rules for type, color, spacing and accessibility</td><td>Visual design</td></tr>
 <tr><td>TensorFlow.js and MobileNet v2 (Google)</td><td>A real image model that runs in the browser. It isn't generative AI.</td><td>Lab L1</td></tr>
-<tr><td>Three.js (open source, not AI)</td><td>Draws the 3D road. Claude wrote the code. All shapes are our own.</td><td>The Drive replay, Lab L3</td></tr>
+<tr><td>Three.js (open source, not AI)</td><td>Draws the 3D scenes. Claude wrote the code. No 3D models or textures were downloaded. The page header pictures are saved frames of these scenes, not AI-generated images.</td><td>Home page, Garage, The Drive replay, Lab L3</td></tr>
 <tr><td>Vitest, axe, Lighthouse, Chrome (not AI)</td><td>Automatic tests, accessibility scans and speed checks</td><td>Whole site</td></tr></table>
 
 <h2>2. What the AI got wrong</h2>
@@ -23,7 +23,8 @@
 <tr><td>The next-word demo's example matched one on another team's site.</td><td>New example, "The light turned", with 202 new sentences behind it.</td></tr>
 <tr><td>The Bias Garage hinted that adding more data would close the gap. It never did: the gap stays at 37 points.</td><td>Students now predict it, test it, and explain why it fails.</td></tr>
 <tr><td>Every lab printed its explanation before the experiment was done.</td><td>Explanations open when the goal is reached. A test checks all six labs.</td></tr>
-<tr><td>In the first 3D replay, the mirror hid the signs and the camera looked away from them at dawn.</td><td>The mirror moved, and the camera now travels back over the whole road.</td></tr></table>
+<tr><td>In the first 3D replay, the mirror hid the signs and the camera looked away from them at dawn.</td><td>The mirror moved, and the camera now travels back over the whole road.</td></tr>
+<tr><td>With high beams on, the replay's signs were too bright to read, just when students need the answer.</td><td>The sign paint takes less of the headlights, and the words stay readable.</td></tr></table>
 <div class="draft">TEAM: Which of these surprised you most? Which ones did you check yourselves, and how? What did you decide to keep, change or reject?</div>
 
 <h2>3. Choices about AI in the design</h2>
@@ -32,7 +33,7 @@
 <li><strong>Made-up data, labeled.</strong> Lab pictures and digits are drawn by code. Scholarship applicants, posts, classmates and class policies are invented.</li>
 <li><strong>Real sources, checked.</strong> Statistics link to the References page. The two real studies that The Drive misquotes on purpose are listed there with what they really found.</li>
 <li><strong>Privacy.</strong> No accounts or analytics. Progress, notes and webcam pictures stay on the student's device.</li>
-<li><strong>3D only where it carries information.</strong> A sign lights up only if the student noticed it, and a road is as wide as its word is likely. A flat version tells the same story.</li>
+<li><strong>3D that means something.</strong> The home page signs show a real model's odds. In the replay, a sign lights up only if the student noticed it. In Lab L3, a road is as wide as its word is likely. The scenery ties the course into one trip. With Reduce motion on, still pictures replace it.</li>
 <li><strong>Energy.</strong> The site is plain files. The one large model loads only if a student opens Lab L1 and presses start.</li>
 </ul>
 <div class="draft">TEAM: Which of these choices did you make, and why? Would you make a different one now?</div>

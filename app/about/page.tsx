@@ -2,7 +2,7 @@
 // what was wrong with the first version, and how AI was used. No names or roles.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { Inline } from "@/components/ui/Rich";
 import { SITE } from "@/lib/site";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "About and process", description: "Wh
 const PROCESS = [
   { when: "Research", what: "Read the 2027-28 Webmaster rules and recent studies of how teens use AI. Chose one idea, driver's ed, so that miles and signs stand for something." },
   { when: "Learning design", what: "Matched every lesson to the AILit framework, the UNESCO competency levels and the AI4K12 Five Big Ideas. Built in retrieval practice, spaced Pit Stop reviews and a mixed Road Test." },
-  { when: "Visual system", what: "Road signs, where shape carries meaning. Overpass, an open typeface inspired by U.S. highway lettering. Colors checked for WCAG 2.2 AA contrast." },
+  { when: "Visual system", what: "Road signs, where shape carries meaning. Overpass, an open typeface inspired by U.S. highway lettering. Colors checked for WCAG 2.2 AA contrast. The home page is one 3D drive from dawn to night, built from our own shapes, with still pictures for anyone who prefers less motion." },
   { when: "Build", what: "A static Next.js site with no server, database or login. Progress stays on the student's device, and the labs run real models in the browser." },
   { when: "Break it and rebuild it", what: "A review of the first version found real problems, so we rebuilt the parts that failed. They are listed below." },
   { when: "Testing", what: "Automatic tests cover the questions, the license rules, all six labs, the citation formats and The Drive. Tests with student users come next, and the results will be posted here." },
@@ -26,16 +26,14 @@ const FIXED = [
 
 export default function AboutPage() {
   return (
-    <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "About" }]} />
-      <h1 className="mt-6 max-w-[20ch] text-[clamp(2.4rem,5.5vw,4.2rem)] font-black leading-[1]">More than half of teens have used chatbots for schoolwork. Here is the driver&apos;s ed.</h1>
-      <p className="mt-6 max-w-[62ch] text-xl">License to Learn teaches how AI works, how to use it to learn more (not less), and the rules of the road, then lets students prove it.</p>
-
-      <section className="mt-14 grid gap-10 lg:grid-cols-2" aria-labelledby="research-h">
+    <>
+    <PageHead scene="start" small crumbs={[{ href: "/", label: "Home" }, { label: "About" }]} title="Most teens already drive AI. Here is the driver&apos;s ed." lead="License to Learn teaches how AI works, how to use it to learn more (not less), and the rules of the road, then lets students prove it." />
+    <div className="container-road py-12">
+      <section className="grid gap-10 lg:grid-cols-2" aria-labelledby="research-h">
         <div>
           <h2 id="research-h" className="text-3xl">The research behind it</h2>
           <div className="prose-road mt-4 text-lg">
-            <p><Inline text="In a 2025 survey, 54% of U.S. teens said they had used chatbots for schoolwork, and about 1 in 10 said they do all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
+            <p><Inline text="In a late 2025 survey, 54% of U.S. teens said they had used chatbots for schoolwork, and about 1 in 10 said they do all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
             <p><Inline text="The OECD describes a paradox: AI can improve the work students hand in without improving what they learn {{oecd-2026}}. In one experiment, students who practiced with plain GPT-4 did 48% better in practice and 17% worse on the exam {{bastani-2025}}. Researchers also separate using AI to get answers from using AI for help without the answer {{csm-2026}}. Module 2 is built on that difference." /></p>
             <p><Inline text="A meta-analysis found small positive effects of gamification on learning, and that a story around the game elements helped shape behavior {{sailer-2020}}. That's why there is one story, driver's ed. Miles reward correct first tries, labs and spaced reviews, not time spent clicking. There is no leaderboard." /></p>
           </div>
@@ -81,5 +79,6 @@ export default function AboutPage() {
 
       <p className="mt-10 text-ink-soft">{SITE.teamId}. TSA rules ask teams not to publish names or schools, so you won&apos;t find any here.</p>
     </div>
+    </>
   );
 }

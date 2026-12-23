@@ -5,7 +5,6 @@
 import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
 import { useProgress } from "@/lib/progress/store";
 import type { LabId } from "@/lib/progress/model";
-import { LABS } from "@/content/catalog";
 import { cx } from "@/lib/site";
 import { useStored } from "@/lib/useStored";
 
@@ -30,21 +29,17 @@ export function Explain({ open, children }: { open: boolean; children: React.Rea
 }
 
 export function LabShell({ id, steps, step, children, explain, reflection, privacy = "Everything in this lab runs in your browser. Nothing you make here is uploaded." }: Props) {
-  const lab = LABS.find((l) => l.id === id)!;
   const state = useProgress((s) => s.progress.labs[id]);
   const hydrated = useProgress((s) => s.hydrated);
   const open = hydrated && !!state?.goalReached;
   const [note, setNote] = useStored(`ltl.reflect.${id}`);
 
   return (
-    <div className="container-road py-10">
+    <div className="container-road py-8">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18.75rem]">
         <div className="min-w-0">
-          <p className="font-semibold text-blue">Test Track lab {lab.code.slice(1)}</p>
-          <h1 className="mt-2 text-[clamp(2.4rem,5.5vw,4rem)] font-black leading-[0.98]">{lab.title}</h1>
-          <p className="mt-3 text-xl">Goal: {lab.goal}.</p>
-          <p className="mt-4 flex items-start gap-2 rounded-md bg-green-tint px-3 py-2 text-[0.95rem]"><ShieldCheck size={20} className="mt-0.5 shrink-0 text-green" aria-hidden /> {privacy}</p>
-          <div className="mt-8">{children}</div>
+          <p className="flex items-start gap-2 rounded-md bg-green-tint px-3 py-2 text-[0.95rem]"><ShieldCheck size={20} className="mt-0.5 shrink-0 text-green" aria-hidden /> {privacy}</p>
+          <div className="mt-6">{children}</div>
           <Explain open={open}>{explain}</Explain>
           {/* Some reflection questions mention the result, so they wait too. A saved answer always stays visible. */}
           {(open || note) && <section className="mt-8" aria-labelledby="reflect-h">

@@ -37,13 +37,15 @@ export function ForkRoad({ odds, ended, move, onPick, flat }: Props) {
       try {
         const late = new Promise<never>((_, no) => setTimeout(() => no(new Error("The 3D code took too long.")), WAIT * 2));
         const { createFork } = await Promise.race([import("./fork"), late]);
-        const made = await createFork(surface, (lane) => latest.current(lane));
+        if (gone) return;
+        const made = await createFork(surface, (lane) => latest.current(lane), stop);
         if (gone) return made.dispose();
         made.show(toLanes([{ word: "green", p: 0.6 }, { word: "red", p: 0.4 }], 5));
-        const ms = made.timeIt();
+        const ms = made.settle(13);
         surface.dataset.ms = ms.toFixed(1);
         if (ms > SLOW) return made.dispose();
         scene.current = made;
+        made.start();
         setView("3d");
       } catch {
         // No 3D here. The odds bars are already on screen.
@@ -72,7 +74,7 @@ export function ForkRoad({ odds, ended, move, onPick, flat }: Props) {
   return (
     <div data-fork={view} className="relative mt-4">
       <div className={on ? "overflow-hidden rounded-md bg-asphalt" : "invisible absolute inset-x-0 top-0 -z-10"}>
-        <canvas ref={canvas} aria-hidden className="block h-[clamp(17rem,34vw,25rem)] w-full" />
+        <canvas ref={canvas} aria-hidden className="block h-[clamp(19rem,42vw,31rem)] w-full" />
       </div>
       {!on ? flat : (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Roads to choose from">

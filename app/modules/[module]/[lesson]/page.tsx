@@ -7,13 +7,12 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { ALL_LESSONS, lessonBySlug } from "@/content/lessons";
 import { LESSONS, lessonHref, moduleOf } from "@/content/catalog";
 import { refById, shortCite } from "@/content/references";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { LessonCheck, LessonStatus, ListenButton } from "@/components/lesson/LessonView";
 import { Inline, Rich } from "@/components/ui/Rich";
 import { Diagram } from "@/components/lesson/Diagram";
 import { RouteBar } from "@/components/lesson/RouteBar";
 import { ExamGuess } from "@/components/widgets/ExamGuess";
-import { ModuleSign } from "@/components/signs/Sign";
 import { Widget } from "@/components/widgets/Widget";
 
 export const dynamicParams = false;
@@ -47,26 +46,14 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
     <article className="pb-8">
       <RouteBar lessons={inModule} current={l.id} moduleTitle={m.title} />
 
-      <header className="container-road pt-8">
-        <Breadcrumb items={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} />
-        <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <p className="font-semibold text-ink-soft">Module {m.number}: {m.title}</p>
-            <h1 className="mt-2 text-[clamp(2.4rem,5.5vw,4rem)] font-black leading-[0.98]">
-              <span className="text-ink-soft">{l.id}</span> {l.title}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+      <PageHead scene={m.slug} small crumbs={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} over={`Module ${m.number}: ${m.title}`} title={<><span className="text-yellow">{l.id}</span> {l.title}</>}>
               <span className="chip"><Clock size={14} aria-hidden /> {l.minutes} min</span>
               {l.ailit.map((d) => <span key={d} className="chip">AILit: {d}</span>)}
               <span className="chip">UNESCO: {l.unesco}</span>
               {l.bigIdea && <span className="chip">AI4K12 {l.bigIdea.replace("Big Idea", "idea").replace("Big Ideas", "ideas")}</span>}
               <LessonStatus lessonId={l.id} />
               <ListenButton targetId="lesson-body" />
-            </div>
-          </div>
-          <div className="hidden md:block"><ModuleSign module={m.number} size={110} /></div>
-        </div>
-      </header>
+      </PageHead>
 
       <div id="lesson-body" className="container-road mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
         <div className="min-w-0">

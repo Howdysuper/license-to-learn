@@ -21,6 +21,10 @@ export const STAGES = ["student", "permit", "provisional", "full"] as const;
 export type Stage = (typeof STAGES)[number];
 export type Endorsement = "C" | "R" | "E";
 
+/** Car colors: the same six colors real road signs use. */
+export const PAINTS = ["yellow", "green", "blue", "red", "white", "asphalt"] as const;
+export type PaintName = (typeof PAINTS)[number];
+
 const count = z.int().check(z.minimum(0));
 
 const lessonState = z.object({
@@ -74,6 +78,7 @@ export const progressSchema = z.object({
     reduceMotion: z.boolean(),
     dyslexiaFont: z.boolean(),
     textScale: z.union([z.literal(1), z.literal(1.15), z.literal(1.3)]),
+    paint: z._default(z.enum(PAINTS), "yellow"), // the car's color, picked in the Garage
   }),
 });
 
@@ -97,7 +102,7 @@ export function emptyProgress(now: Date = new Date()): Progress {
     flags: {},
     toolUse: { day: "", count: 0 },
     driverName: "",
-    settings: { reduceMotion: false, dyslexiaFont: false, textScale: 1 },
+    settings: { reduceMotion: false, dyslexiaFont: false, textScale: 1, paint: "yellow" },
   };
 }
 

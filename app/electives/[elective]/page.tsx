@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ELECTIVES, electiveBySlug } from "@/content/electives";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { LessonCheck, ListenButton } from "@/components/lesson/LessonView";
 import { Rich } from "@/components/ui/Rich";
 
@@ -21,16 +21,14 @@ export default async function ElectivePage({ params }: { params: Promise<{ elect
   const e = electiveBySlug(elective);
   if (!e) notFound();
   return (
-    <article className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/electives/", label: "Electives" }, { label: e.id }]} />
-      <h1 className="mt-6 text-[clamp(2.4rem,5.5vw,4rem)] font-black"><span className="text-ink-soft">{e.id}</span> {e.title}</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+    <article>
+      <PageHead scene="electives" small crumbs={[{ href: "/", label: "Home" }, { href: "/electives/", label: "Electives" }, { label: e.id }]} over={`Elective ${e.id}`} title={e.title} lead={e.intro}>
         <span className="chip">{e.minutes} min</span>
         <span className="chip">Endorsement {e.endorsement}: {e.endorsementName}</span>
         <ListenButton targetId="elective-body" />
-      </div>
-      <p className="mt-4 max-w-[60ch] text-xl">{e.intro}</p>
-      <div id="elective-body" className="measure mt-10 grid gap-10">
+      </PageHead>
+      <div className="container-road py-10">
+      <div id="elective-body" className="measure grid gap-10">
         {e.readings.map((r) => (
           <section key={r.title} className="prose-road">
             <h2>{r.title}</h2>
@@ -43,6 +41,7 @@ export default async function ElectivePage({ params }: { params: Promise<{ elect
         <p className="mt-1 text-ink-soft">{e.needs}</p>
         <div className="mt-5"><LessonCheck lessonId={e.id} questions={e.check} next={{ href: "/license/", label: "See your license" }} /></div>
       </section>
+      </div>
     </article>
   );
 }

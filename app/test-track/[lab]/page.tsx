@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LABS } from "@/content/catalog";
 import { LabRouter } from "@/components/labs/LabRouter";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,9 +21,7 @@ export default async function LabPage({ params }: { params: Promise<{ lab: strin
   if (!l) notFound();
   return (
     <>
-      <div className="container-road pt-8">
-        <Breadcrumb items={[{ href: "/", label: "Home" }, { href: "/test-track/", label: "Test Track" }, { label: `${l.code} ${l.title}` }]} />
-      </div>
+      <PageHead scene="test-track" small crumbs={[{ href: "/", label: "Home" }, { href: "/test-track/", label: "Test Track" }, { label: `${l.code} ${l.title}` }]} over={`Test Track lab ${l.code.slice(1)}`} title={l.title} lead={`Goal: ${l.goal}.`} />
       <LabRouter id={l.id} />
     </>
   );

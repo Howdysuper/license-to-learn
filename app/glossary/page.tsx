@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GLOSSARY } from "@/content/glossary";
 import { lessonHref, lessonMeta, ELECTIVES_META } from "@/content/catalog";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 
 export const metadata: Metadata = { title: "Road Signs glossary", description: `${GLOSSARY.length} AI terms in plain words, each with an example and the lesson where it appears.` };
 
@@ -11,11 +11,10 @@ export default function GlossaryPage() {
   const sorted = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term));
   const letters = [...new Set(sorted.map((t) => t.term[0].toUpperCase()))];
   return (
-    <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "Glossary" }]} />
-      <h1 className="mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-black">Road Signs</h1>
-      <p className="mt-3 max-w-[56ch] text-xl">{GLOSSARY.length} AI terms in plain words. In lessons, underlined words open these definitions.</p>
-      <nav aria-label="Jump to letter" className="sticky top-[var(--header-h)] z-20 -mx-2 mt-8 bg-paper/95 px-2 py-2 backdrop-blur-sm">
+    <>
+    <PageHead scene="tests" crumbs={[{ href: "/", label: "Home" }, { label: "Glossary" }]} title="Road Signs" lead={`${GLOSSARY.length} AI terms in plain words. In lessons, underlined words open these definitions.`} />
+    <div className="container-road py-6">
+      <nav aria-label="Jump to letter" className="sticky top-[var(--header-h)] z-20 -mx-2 bg-paper/95 px-2 py-2 backdrop-blur-sm">
         <ul className="flex flex-wrap gap-1">
           {letters.map((l) => <li key={l}><a href={`#letter-${l}`} className="grid h-11 w-11 place-items-center rounded-md border-2 border-rule-strong font-display font-extrabold text-ink no-underline hover:border-ink">{l}</a></li>)}
         </ul>
@@ -41,5 +40,6 @@ export default function GlossaryPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }

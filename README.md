@@ -9,7 +9,7 @@ The site is fully static: no server, database, login, analytics or API keys. Pro
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # questions, license rules, labs, prompts, The Drive, the road, citations, links
+npm test         # questions, license rules, labs, prompts, The Drive, the 3D route and its pictures, citations, links
 npm run lint
 npm run build    # writes the finished site to out/
 ```
@@ -24,7 +24,9 @@ npm run build    # writes the finished site to out/
 | `lib/progress/` | Progress model, rules (miles, stages, badges, streaks), storage, export codes |
 | `lib/labs/` | Lab algorithms: n-gram model, logistic regression, digit recognizer, kNN, bias lab |
 | `lib/drive/`, `content/drive/` | The Drive: the scoring engine, and one data file for each night |
-| `components/road/` | The road: the 3D replay, the 3D fork in Lab L3 and their flat versions. Start with `docs/explain/road.md` |
+| `components/world/` | The 3D toolbox (light, sky, land, car, signs, buildings) and two scenes: the home page drive and the Garage. Start with `docs/explain/road.md` |
+| `components/road/` | The Drive's 3D replay, the 3D fork in Lab L3 and their flat versions |
+| `public/scenes/` | Still pictures of our own 3D scenes: page headers, and what visitors see without 3D |
 | `design/missed-sign/` | Three versions of one moment, for the team to compare and vote on |
 | `public/models/` | MobileNet v2 (Google, Apache 2.0), so Lab 1 needs no other server |
 | `docs/pdf-src/` | HTML sources for the two PDFs in `public/pdf/` (open in Chrome and print to PDF) |

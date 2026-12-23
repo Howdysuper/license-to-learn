@@ -2,23 +2,21 @@
 // (3) Student Copyright Checklist PDF, (4) Resources and AI Reflection PDF. Also documents every framework used.
 import type { Metadata } from "next";
 import { REFERENCES } from "@/content/references";
-import { Breadcrumb } from "@/components/lesson/Breadcrumb";
+import { PageHead } from "@/components/site/PageHead";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "References", description: "Sources, permissions, the Student Copyright Checklist, the Resources and AI Reflection, and every framework and library used." };
 
-const GROUPS = ["Research and statistics", "Frameworks and standards", "Style guides", "Rules and events", "Libraries and tools", "Fonts and icons", "Datasets"] as const;
+const GROUPS = ["Research and statistics", "Frameworks and standards", "Style guides", "Rules and events", "Libraries and tools", "Fonts and icons", "Design inspiration", "Datasets"] as const;
 
 export default function ReferencesPage() {
   let n = 0;
   const numbered = new Map(REFERENCES.map((r) => [r.id, ++n]));
   return (
-    <div className="container-road py-10">
-      <Breadcrumb items={[{ href: "/", label: "Home" }, { label: "References" }]} />
-      <h1 className="mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-black">References</h1>
-      <p className="mt-3 max-w-[62ch] text-xl">Every source, permission and tool behind this site. Citation chips in lessons link straight to the entries below.</p>
-
-      <nav aria-label="On this page" className="mt-8">
+    <>
+    <PageHead scene="electives" crumbs={[{ href: "/", label: "Home" }, { label: "References" }]} title="References" lead="Every source, permission and tool behind this site. Citation chips in lessons link straight to the entries below." />
+    <div className="container-road py-8">
+      <nav aria-label="On this page">
         <ol className="flex flex-wrap gap-2">
           {[["#sources", "1. Sources"], ["#permissions", "2. Permissions"], ["#copyright-checklist", "3. Copyright Checklist"], ["#ai-reflection", "4. AI Reflection"], ["#technology", "Technology used"]].map(([h, l]) => (
             <li key={h}><a href={h} className="chip min-h-11 px-4 no-underline">{l}</a></li>
@@ -55,7 +53,7 @@ export default function ReferencesPage() {
 
       <section id="permissions" className="mt-14 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="perm-h">
         <h2 id="perm-h" className="text-3xl">2. Written permissions for copyrighted material</h2>
-        <p className="mt-3 max-w-[70ch] text-lg">No copyrighted material requiring permission is used on this site. The text, diagrams, road-sign artwork, lab data and scenarios were made for this site, with the AI help described in the AI Reflection below. Fonts, icons, code libraries and the MobileNet v2 image model (Google, Apache 2.0) are used under the open licenses listed above (SIL Open Font License, MIT, ISC and Apache 2.0). The site contains no photographs. If we add any asset that needs permission, the signed permission letter will be linked here.</p>
+        <p className="mt-3 max-w-[70ch] text-lg">No copyrighted material requiring permission is used on this site. The text, diagrams, road-sign artwork, lab data and scenarios were made for this site, with the AI help described in the AI Reflection below. Fonts, icons, code libraries and the MobileNet v2 image model (Google, Apache 2.0) are used under the open licenses listed above (SIL Open Font License, MIT, ISC and Apache 2.0). The site contains no photographs: every road, car and building picture is a render of our own 3D scene. If we add any asset that needs permission, the signed permission letter will be linked here.</p>
       </section>
 
       <section id="copyright-checklist" className="mt-8 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="cc-h">
@@ -72,8 +70,9 @@ export default function ReferencesPage() {
 
       <section className="mt-8 rounded-lg bg-paper-2 p-6" aria-labelledby="tech-h">
         <h2 id="tech-h" className="text-2xl">Technology statement</h2>
-        <p className="mt-2 max-w-[70ch]">Built with Next.js (static export), React, TypeScript and Tailwind CSS, with TensorFlow.js for Lab L1. These frameworks are documented above as the 2027-28 rules require. <strong>No website builder, CMS, pre-built theme, database or login is used.</strong> The site is plain static files hosted 24/7.</p>
+        <p className="mt-2 max-w-[70ch]">Built with Next.js (static export), React, TypeScript and Tailwind CSS, with Three.js for the 3D road and TensorFlow.js for Lab L1. These frameworks are documented above as the 2027-28 rules require. <strong>No website builder, CMS, pre-built theme, database or login is used.</strong> The site is plain static files hosted 24/7.</p>
       </section>
     </div>
+    </>
   );
 }

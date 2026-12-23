@@ -57,15 +57,17 @@ export function Road({ night, log, result, title, onMorning }: { night: Night; l
       try {
         const late = new Promise<never>((_, no) => setTimeout(() => no(new Error("The 3D code took too long.")), WAIT));
         const { createNight } = await Promise.race([import("./night"), late]);
-        const made = await createNight(surface, story);
+        if (gone) return;
+        const made = await createNight(surface, story, "mirror", () => giveUp.current());
         if (gone) return made.dispose();
-        const ms = made.timeIt();
+        const ms = made.settle(13); // lowers the sharpness first, and gives up only if that isn't enough
         surface.dataset.ms = ms.toFixed(1);
         if (ms > SLOW) {
           made.dispose();
           return start("flat");
         }
         scene.current = made;
+        made.start();
         start("3d");
       } catch {
         start("flat");
