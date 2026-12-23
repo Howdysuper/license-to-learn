@@ -136,7 +136,7 @@ export async function createNight(canvas: HTMLCanvasElement, story: Story, miss:
     const inside = dawn < 0.012, near = [...story.signs].reverse().find((s) => s.at - 11 < d) ?? story.signs[0];
     cockpit.group.visible = inside;
     body.forEach((o) => { o.visible = dawn > 0.05; });
-    cockpit.clock(near.time, highBeams);
+    cockpit.clock(now.caption && !dawn ? now.caption.time : near.time, highBeams); // the same time the caption shows
     made.lamps(1 - dawn);
     beam.intensity = mix(230, 420, high) * (1 - between(dawn, 0, 0.6));
     beam.angle = mix(0.42, 0.62, high);

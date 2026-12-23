@@ -14914,7 +14914,7 @@ async function Uf(e, t, n = "mirror", r) {
 		let M = o < .012, N = [...t.signs].reverse().find((e) => e.at - 11 < a) ?? t.signs[0];
 		x.group.visible = M, S.forEach((e) => {
 			e.visible = o > .05;
-		}), x.clock(N.time, F), v.lamps(1 - o), b.intensity = Of(230, 420, I) * (1 - kf(o, 0, .6)), b.angle = Of(.42, .62, I), b.position.set(0, .8, -2.05), b.target.position.set(Of(.4, 1.4, I), Of(-.35, 1.2, I), -16), C.intensity = 70 * (1 - kf(o, 0, .3));
+		}), x.clock(i.caption && !o ? i.caption.time : N.time, F), v.lamps(1 - o), b.intensity = Of(230, 420, I) * (1 - kf(o, 0, .6)), b.angle = Of(.42, .62, I), b.position.set(0, .8, -2.05), b.target.position.set(Of(.4, 1.4, I), Of(-.35, 1.2, I), -16), C.intensity = 70 * (1 - kf(o, 0, .3));
 		let ae = Df(2 * Math.atan(Math.tan(.72) / s.aspect) * 180 / Math.PI, 47, 66);
 		s.fov = Of(ae, 33, o), s.near = M ? .06 : .6, s.updateProjectionMatrix();
 		let R = (E * 2.5 + (c ? 3 : 9)) / (Math.tan(s.fov * Math.PI / 360) * s.aspect);
