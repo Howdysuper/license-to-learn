@@ -16,8 +16,9 @@ export function LicenseView() {
   const [qr, setQr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
 
-  const issued = p.roadTest?.passedAt ? new Date(p.roadTest.passedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : undefined;
-  const summary = `License to Learn: ${STAGE_INFO[p.stage].name}. ${p.miles.toLocaleString()} miles, ${p.badges.length}/24 badges${p.roadTest ? `, Road Test best ${p.roadTest.best}%` : ""}${p.endorsements.length ? `, endorsements ${p.endorsements.join(" ")}` : ""}.`;
+  const last = [p.roadTest?.passedAt, p.drive?.passedAt].filter(Boolean).sort().at(-1);
+  const issued = p.stage === "full" && last ? new Date(last).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : undefined;
+  const summary = `License to Learn: ${STAGE_INFO[p.stage].name}. ${p.miles.toLocaleString()} miles, ${p.badges.length}/24 badges${p.roadTest ? `, Road Test best ${p.roadTest.best}%` : ""}${p.drive ? `, The Drive ${p.drive.best}/12` : ""}${p.endorsements.length ? `, endorsements ${p.endorsements.join(" ")}` : ""}.`;
 
   useEffect(() => {
     if (!hydrated) return;
@@ -45,7 +46,7 @@ export function LicenseView() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div>
-        <LicenseCard id="license-card" name={p.driverName} stage={p.stage} endorsements={p.endorsements} miles={p.miles} issued={issued} roadTest={p.roadTest?.best} badges={p.badges.length} />
+        <LicenseCard id="license-card" name={p.driverName} stage={p.stage} endorsements={p.endorsements} miles={p.miles} issued={issued} roadTest={p.roadTest?.best} drive={p.drive?.best} badges={p.badges.length} />
         <div className="no-print mt-6 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={download}><Download size={18} aria-hidden /> Download PNG</button>
           <button type="button" className="btn btn-secondary" onClick={() => window.print()}><Printer size={18} aria-hidden /> Print</button>

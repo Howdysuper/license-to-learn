@@ -10,6 +10,9 @@ import { refById, shortCite } from "@/content/references";
 import { Breadcrumb } from "@/components/lesson/Breadcrumb";
 import { LessonCheck, LessonStatus, ListenButton } from "@/components/lesson/LessonView";
 import { Inline, Rich } from "@/components/ui/Rich";
+import { Diagram } from "@/components/lesson/Diagram";
+import { RouteBar } from "@/components/lesson/RouteBar";
+import { ExamGuess } from "@/components/widgets/ExamGuess";
 import { ModuleSign } from "@/components/signs/Sign";
 import { Widget } from "@/components/widgets/Widget";
 
@@ -42,21 +45,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
 
   return (
     <article className="pb-8">
-      {/* sticky mini route bar */}
-      <div className="no-print sticky top-[var(--header-h)] z-30 border-b border-rule bg-paper/95 backdrop-blur-sm">
-        <div className="container-road flex items-center gap-4 py-0.5">
-          <span className="shrink-0 text-sm font-semibold">Lesson {pos + 1} of {inModule.length}</span>
-          <ol className="flex flex-1 items-center gap-1.5" aria-label={`${m.title} lessons`}>
-            {inModule.map((x, i) => (
-              <li key={x.id} className="flex-1">
-                <Link href={lessonHref(x.id)} aria-label={`Lesson ${x.id}: ${x.title}`} aria-current={x.id === l.id ? "step" : undefined} className="block py-2.5">
-                  <span className={`block h-2.5 rounded-full ${i < pos ? "bg-green" : x.id === l.id ? "bg-asphalt" : "bg-paper-3"}`} />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      <RouteBar lessons={inModule} current={l.id} moduleTitle={m.title} />
 
       <header className="container-road pt-8">
         <Breadcrumb items={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} />
@@ -90,6 +79,9 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
             <h2 id="explain-h">How it works</h2>
             <Rich blocks={l.explain} />
           </section>
+
+          {l.id === "2.1" && <div className="measure no-print mt-10"><ExamGuess source={<Inline text="Source: {{bastani-2025}}" />} /></div>}
+          {l.diagram && <Diagram id={l.diagram} />}
 
           <section aria-labelledby="example-h" className="measure mt-10 rounded-lg border-2 border-dashed border-rule-strong p-6">
             <h2 id="example-h" className="text-2xl">{l.example.title}</h2>

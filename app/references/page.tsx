@@ -55,7 +55,7 @@ export default function ReferencesPage() {
 
       <section id="permissions" className="mt-14 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="perm-h">
         <h2 id="perm-h" className="text-3xl">2. Written permissions for copyrighted material</h2>
-        <p className="mt-3 max-w-[70ch] text-lg">No copyrighted material requiring permission is used on this site. All text, lesson content, diagrams, road-sign artwork, lab data and scenarios are original work by the team. Fonts, icons and code libraries are used under the open licenses listed above (SIL Open Font License, MIT, ISC and Apache 2.0). The site contains no photographs. If we add any asset that needs permission, the signed permission letter will be linked here.</p>
+        <p className="mt-3 max-w-[70ch] text-lg">No copyrighted material requiring permission is used on this site. The text, diagrams, road-sign artwork, lab data and scenarios were made for this site, with the AI help described in the AI Reflection below. Fonts, icons, code libraries and the MobileNet v2 image model (Google, Apache 2.0) are used under the open licenses listed above (SIL Open Font License, MIT, ISC and Apache 2.0). The site contains no photographs. If we add any asset that needs permission, the signed permission letter will be linked here.</p>
       </section>
 
       <section id="copyright-checklist" className="mt-8 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="cc-h">
@@ -66,7 +66,7 @@ export default function ReferencesPage() {
 
       <section id="ai-reflection" className="mt-8 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="air-h">
         <h2 id="air-h" className="text-3xl">4. Resources and AI Reflection</h2>
-        <p className="mt-3 max-w-[70ch] text-lg">Our rule: AI assists; people decide, verify and can explain every line. The reflection lists the AI and non-AI tools we used, the decisions they shaped (for example, choosing a rule-based Prompt Gym instead of a live chatbot that would need a server and an API key), where we chose not to use AI, and our reasoning on privacy, bias, accuracy, copyright and energy use.</p>
+        <p className="mt-3 max-w-[70ch] text-lg">Which AI and non-AI tools were used, what they shaped, what they got wrong, and our reasoning on privacy, bias, accuracy, copyright and energy use.</p>
         <a href="/pdf/resources-and-ai-reflection.pdf" className="btn btn-primary mt-4">Open the Resources and AI Reflection (PDF)</a>
       </section>
 

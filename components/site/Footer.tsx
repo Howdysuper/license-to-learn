@@ -23,6 +23,7 @@ export function Footer() {
             ))}
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/test-track/">Test Track labs</Link></li>
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/road-test/">Road Test</Link></li>
+            <li><Link className="text-on-dark-soft hover:text-on-dark" href="/the-drive/">The Drive</Link></li>
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/electives/">Electives</Link></li>
           </ul>
         </nav>

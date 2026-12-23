@@ -1,5 +1,5 @@
 // lib/tools/citation.ts: formats citations for AI output (APA 7 and MLA 9) and writes disclosure statements.
-// Follows the APA Style blog "How to cite ChatGPT" and the MLA Style Center guidance on generative AI.
+// Follows the APA Style blog's September 2025 formats for generative AI and the MLA Style Center guidance on generative AI.
 
 export type CitationInput = {
   tool: string; // ChatGPT
@@ -8,6 +8,8 @@ export type CitationInput = {
   date: string; // YYYY-MM-DD, the day you used it
   prompt: string; // what you asked
   url: string; // https://chatgpt.com
+  chatTitle: string; // the title shown in the tool's chat list
+  shareUrl: string; // the chat's share link
 };
 
 const MLA_MONTHS = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
@@ -22,9 +24,16 @@ const stripProtocol = (url: string) => url.replace(/^https?:\/\//, "").replace(/
 const ensureProtocol = (url: string) => (/^https?:\/\//.test(url) ? url : `https://${url}`);
 const clean = (s: string) => s.trim().replace(/\s+/g, " ");
 
-export function apa(c: CitationInput): string {
-  const { y } = parts(c.date);
-  return `${clean(c.company)}. (${y}). ${clean(c.tool)} (${clean(c.version)} version) [Large language model]. ${ensureProtocol(clean(c.url))}`;
+/** APA 7 reference for one chat, when you quote or paraphrase it. */
+export function apaChat(c: CitationInput): string {
+  const { y, m, d } = parts(c.date);
+  const link = clean(c.shareUrl) ? ensureProtocol(clean(c.shareUrl)) : "[paste the chat's share link]";
+  return `${clean(c.company)}. (${y}, ${FULL_MONTHS[m - 1]} ${d}). ${clean(c.chatTitle) || "[title of the chat]"} [Generative AI chat]. ${clean(c.tool)}. ${link}`;
+}
+
+/** APA 7 reference for a tool in general, when no single chat is quoted. */
+export function apaTool(c: CitationInput): string {
+  return `${clean(c.company)}. (${parts(c.date).y}). ${clean(c.tool)} [Large language model]. ${ensureProtocol(clean(c.url))}`;
 }
 
 export function apaInText(c: CitationInput): string {

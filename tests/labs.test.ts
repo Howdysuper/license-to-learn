@@ -9,7 +9,7 @@ import { argmax, carelessHelper, knnPredict } from "@/lib/labs/knn";
 import { outlineFeatures } from "@/lib/labs/shapes";
 import { logLoss, train } from "@/lib/labs/logreg";
 import { scorePrompt, GYM_TASKS, taskPassed } from "@/lib/labs/craft";
-import { apa, mla, disclosure } from "@/lib/tools/citation";
+import { apaChat, apaTool, mla, disclosure } from "@/lib/tools/citation";
 import { decide, POLICIES, TASKS } from "@/content/policy";
 import { drawRoadTest, ROAD_TEST } from "@/content/roadtest";
 import { REFERENCES, refById, shortCite } from "@/content/references";
@@ -137,8 +137,10 @@ describe("prompt rubric", () => {
 });
 
 describe("citation builder (golden outputs)", () => {
-  const c = { tool: "ChatGPT", company: "OpenAI", version: "GPT-5", date: "2027-03-03", prompt: "Explain the causes of the Dust Bowl.", url: "https://chatgpt.com" };
-  it("APA 7", () => expect(apa(c)).toBe("OpenAI. (2027). ChatGPT (GPT-5 version) [Large language model]. https://chatgpt.com"));
+  const c = { tool: "ChatGPT", company: "OpenAI", version: "GPT-5", date: "2027-03-03", prompt: "Explain the causes of the Dust Bowl.", url: "https://chatgpt.com", chatTitle: "Causes of the Dust Bowl", shareUrl: "https://chatgpt.com/share/abc" };
+  it("APA 7, one chat", () => expect(apaChat(c)).toBe("OpenAI. (2027, March 3). Causes of the Dust Bowl [Generative AI chat]. ChatGPT. https://chatgpt.com/share/abc"));
+  it("APA 7, one chat with no link yet", () => expect(apaChat({ ...c, shareUrl: "" })).toContain("[paste the chat's share link]"));
+  it("APA 7, the tool", () => expect(apaTool(c)).toBe("OpenAI. (2027). ChatGPT [Large language model]. https://chatgpt.com"));
   it("MLA 9", () => expect(mla(c)).toBe('"Explain the causes of the Dust Bowl" prompt. ChatGPT, GPT-5 version, OpenAI, 3 Mar. 2027, chatgpt.com.'));
   it("disclosure", () => expect(disclosure(c, ["brainstorm topics", "quiz me"], "")).toBe("I used ChatGPT (OpenAI) on March 3, 2027 to brainstorm topics and quiz me. All writing and final decisions are my own."));
 });

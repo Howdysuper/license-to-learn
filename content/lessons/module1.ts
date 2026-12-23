@@ -62,6 +62,7 @@ export const MODULE1: Lesson[] = [
       "- **Not enough variety.** If every thumbs-up photo was taken in the same bright kitchen, the model may learn \"bright kitchen\" instead of \"thumbs up.\" That is [[overfitting]]: memorizing the examples instead of learning the pattern.",
       "This is why **more varied** data usually beats **more of the same** data. A thousand nearly identical photos teach less than a hundred photos in different places, lighting and hands.",
     ],
+    diagram: "variety",
     example: {
       title: "Worked example: the homework-photo app",
       body: [
@@ -140,6 +141,7 @@ export const MODULE1: Lesson[] = [
       "In an image network, the first layers learn simple things like edges and color patches. Middle layers combine those into shapes like ears or wheels. Final layers combine shapes into whole objects. Nobody programs these steps; they appear because they help reduce the loss.",
       "A finished network turns each input into an [[embedding]], a list of numbers that captures what it noticed. Reusing a trained network's embeddings for a new task is called [[transfer-learning|transfer learning]], and it is exactly how Lab L1 lets you train an image model in seconds.",
     ],
+    diagram: "layers",
     example: {
       title: "Worked example: a tiny \"go to the park?\" network",
       body: [
@@ -178,10 +180,11 @@ export const MODULE1: Lesson[] = [
       "## The temperature dial",
       "When the model picks the next token, it doesn't always take the top choice. A setting called [[temperature]] controls how adventurous it is. Low temperature picks the safe, likely word. High temperature takes chances, which can be creative and can also be nonsense.",
     ],
+    diagram: "fork",
     example: {
-      title: "Worked example: \"The student opened the ___\"",
+      title: "Worked example: \"The light turned ___\"",
       body: [
-        "The model's odds might look like: book 31%, door 22%, laptop 18%, fridge 4%, and so on. At low temperature it almost always picks \"book.\" At high temperature, \"fridge\" gets a real chance.",
+        "This site's tiny model gives green 38%, red 25%, yellow 19% and blue 6%, because that is how often each word came next in its sentences. At low temperature it almost always picks \"green.\" At high temperature, \"blue\" gets a real chance.",
         "Notice that nothing in this process checks whether the sentence is true. That job is yours (Lesson 2.5).",
       ],
     },
@@ -215,7 +218,7 @@ export const MODULE1: Lesson[] = [
       "- **A training cutoff.** A model only knows what was in its data up to a certain date, unless a tool lets it search.",
       "- **No guaranteed truth.** It predicts likely output (Lesson 1.5). A [[confidence]] score or a confident tone is not proof.",
       "- **Weak on truly new problems.** Puzzles unlike anything in its data can trip it up, especially without step-by-step checks.",
-      "- **Easy to fool.** Unusual inputs, called [[adversarial-example|adversarial examples]], can make a model wrong and still sure of itself. You'll try this in Lab L2.",
+      "- **Easy to fool.** Unusual inputs can make a model wrong and still sure of itself. When someone changes an input on purpose to trick a model, it's called an [[adversarial-example|adversarial example]]. You'll make some in Lab L2.",
       "Passing a [[turing-test|Turing test]] or sounding human shows a system is good at conversation, not that it understands. The danger isn't only AI's mistakes; it's [[automation-bias|automation bias]], our habit of trusting a computer's answer just because a computer said it.",
     ],
     example: {

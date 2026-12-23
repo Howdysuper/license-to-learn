@@ -46,6 +46,8 @@ export type Lesson = {
   hook: string;
   explain: string[];
   example: { title: string; body: string[] };
+  /** A drawing or chart that explains something the text can't. See components/lesson/Diagram.tsx. */
+  diagram?: "variety" | "layers" | "fork" | "roundabout" | "detour" | "trace";
   yourTurn: { widget: WidgetId; intro: string };
   takeaways: [string, string, string];
   check: Question[];

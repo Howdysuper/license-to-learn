@@ -13,8 +13,9 @@ export const MODULE2: Lesson[] = [
     unesco: "Apply",
     hook: "Have you ever finished homework fast with AI, then realized the next day you couldn't explain any of it?",
     explain: [
-      "That feeling has a name. The OECD calls it the **AI learning paradox**: general-purpose AI tools can raise how well you do on a task while lowering how much you actually learn {{oecd-2026}}. In plain words, AI can make your homework better and your brain worse, depending on how you use it.",
-      "This matters because students are already driving AI. In a 2025 survey, 54% of U.S. teens said they had used chatbots for schoolwork, and about 1 in 10 said they do all or most of their schoolwork with chatbot help {{pew-2026}}.",
+      "The OECD calls this a paradox: AI can improve the work students hand in without improving what they know or can do {{oecd-2026}}. We'll call it the **AI learning paradox**. In plain words, AI can make your homework better while you learn less.",
+      "One experiment shows how big the gap can be. Nearly 1,000 high school students practiced math with plain GPT-4, with a version that only gave hints, or with no AI. Before you read the result, guess it below.",
+      "This matters because AI homework is already common. In a 2025 survey, 54% of U.S. teens said they had used chatbots for schoolwork, and about 1 in 10 said they do all or most of their schoolwork with chatbot help {{pew-2026}}.",
       "Researchers separate two very different uses {{csm-2026}}. **Getting the answer** means AI does the thinking. **Getting help without the answer** means you do the thinking and AI supports it: brainstorming after you've tried, checking your work once you've finished, or giving feedback on your own draft.",
       "## The loop: think, attempt, ask, check",
       "- **Think.** Spend a few minutes with the problem on your own. What do you already know?",
@@ -23,6 +24,7 @@ export const MODULE2: Lesson[] = [
       "- **Check.** Compare, verify and fix it yourself. You should be able to explain every line.",
       "Learning happens in the struggle. The think-first habit protects the struggle while still letting AI help.",
     ],
+    diagram: "roundabout",
     example: {
       title: "Worked example: a history paragraph",
       body: [
@@ -42,7 +44,7 @@ export const MODULE2: Lesson[] = [
       { id: "2.1-c", prompt: "You tried, asked AI about a gap and fixed it. What is the last step of the loop, and why?", options: ["Ask AI for a final version, to be safe", "Hand it in, since the loop is now done", "Explain it yourself, to see if it stuck", "Ask AI to grade it, to save you the time"], answer: 2, why: "Check means you can explain every line. If you can't, go around the loop again." },
     ],
     tonight: "On your next assignment, spend 3 minutes writing your own ideas before opening any AI tool. Notice what you came up with.",
-    sources: ["oecd-2026", "pew-2026", "csm-2026"],
+    sources: ["bastani-2025", "oecd-2026", "pew-2026", "csm-2026"],
   },
   {
     id: "2.2",

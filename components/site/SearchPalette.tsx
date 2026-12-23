@@ -22,7 +22,8 @@ function buildItems(glossary: GlossaryTerm[]): Item[] {
   for (const t of TOOLS) items.push({ id: `t-${t.slug}`, group: "Toolkit", title: t.title, subtitle: t.blurb, href: `/toolkit/${t.slug}/` });
   const pages: [string, string, string][] = [
     ["Garage", "Your dashboard: miles, badges, route map", "/garage/"],
-    ["Road Test", "20 mixed questions to earn your license", "/road-test/"],
+    ["Road Test", "20 mixed questions, the written test", "/road-test/"],
+    ["The Drive", "One school night, the driving test", "/the-drive/"],
     ["AI License", "Your printable license card", "/license/"],
     ["For Educators", "Lesson plans, standards map, worksheets", "/educators/"],
     ["Road Signs glossary", "64 AI terms in plain words", "/glossary/"],

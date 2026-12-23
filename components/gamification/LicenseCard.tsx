@@ -21,11 +21,12 @@ type Props = {
   issued?: string;
   roadTest?: number;
   badges?: number;
+  drive?: number; // best score out of 12
   id?: string;
   className?: string;
 };
 
-export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest, badges = 0, id, className }: Props) {
+export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest, badges = 0, drive, id, className }: Props) {
   const s = STAGE_STYLE[stage];
   return (
     <div id={id} className={cx("relative aspect-[1.586] w-full max-w-[32.5rem] overflow-hidden rounded-[18px] border-2 border-ink bg-sign-white text-ink shadow-[6px_6px_0_var(--asphalt)]", className)}>
@@ -47,7 +48,8 @@ export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest
           <div><dt className="text-ink-soft">Miles</dt><dd className="font-code font-bold tabular-nums">{miles.toLocaleString()}</dd></div>
           <div><dt className="text-ink-soft">Badges</dt><dd className="font-code font-bold tabular-nums">{badges}/24</dd></div>
           <div><dt className="text-ink-soft">Road test</dt><dd className="font-code font-bold tabular-nums">{roadTest !== undefined ? `${roadTest}%` : "Not yet"}</dd></div>
-          <div className="col-span-3"><dt className="text-ink-soft">Issued</dt><dd className="font-code font-bold">{issued ?? "Not yet issued"}</dd></div>
+          <div><dt className="text-ink-soft">The Drive</dt><dd className="font-code font-bold tabular-nums">{drive !== undefined ? `${drive}/12` : "Not yet"}</dd></div>
+          <div className="col-span-2"><dt className="text-ink-soft">Issued</dt><dd className="font-code font-bold">{issued ?? "Not yet issued"}</dd></div>
         </dl>
       </div>
       <div className="absolute bottom-[4%] right-[5%] grid h-[18%] aspect-square place-items-center rounded-full border-2 font-display text-[clamp(0.8rem,3vw,1.4rem)] font-black" style={{ borderColor: s.band, color: stage === "permit" ? "var(--asphalt)" : s.band }}>

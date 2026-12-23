@@ -10,12 +10,12 @@ import { LabStatus } from "@/components/labs/LabStatus";
 export const metadata: Metadata = { title: "Test Track", description: "Six labs where you train and break real models in your browser. No account, no uploads." };
 
 const WHY: Record<string, string> = {
-  "teach-a-machine": "Train an image model with transfer learning, then break it with bad data.",
-  "break-the-model": "Draw digits that make a recognizer confidently wrong.",
+  "teach-a-machine": "Train an image model, then see what one careless helper does to it.",
+  "break-the-model": "Make a model misread a digit that you can still read.",
   "next-word": "See the odds behind every word a language model writes.",
-  "spot-the-fake": "Twelve posts: learn why provenance beats pixel-peeping.",
+  "spot-the-fake": "Twelve posts. Find out which checks work and which waste your time.",
   "prompt-gym": "Turn weak prompts into coaching prompts with C.R.A.F.T.",
-  "bias-lab": "Find the proxy hiding in a screener and make it fair.",
+  "bias-lab": "Predict what will make an unfair screener fair, then find out.",
 };
 
 export default function TestTrackPage() {

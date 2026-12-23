@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/lesson/Breadcrumb";
 import { RoadTest } from "@/components/gamification/RoadTest";
 import { Sign } from "@/components/signs/Sign";
 
-export const metadata: Metadata = { title: "Road Test", description: "20 mixed scenario questions across all three modules. Score 80% to earn your AI license." };
+export const metadata: Metadata = { title: "Road Test", description: "20 mixed scenario questions across all three modules. Score 80% to pass the written half of the AI license test." };
 
 export default function RoadTestPage() {
   return (
