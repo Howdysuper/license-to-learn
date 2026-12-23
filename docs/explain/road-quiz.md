@@ -23,5 +23,5 @@ One person asks, one person answers. Ask one question at a time. Don't read the 
 5. `t` becomes 0.5. `frame(story, 0.5)` works out everything on screen, and the next picture shows it.
 6. It shows the flat drawing with the same story. Turn on "Reduce motion" in the site's settings and replay the night.
 7. When its canvas scrolls off the screen or the tab is hidden. It saves battery. While you can see it, it keeps drawing, because the grass, clouds and lights move.
-8. A good answer says that the overhead signs show a real model's odds, a sign in the replay lights only if you noticed it, and the roads in Lab L3 are as wide as the odds. It also admits that the scenery is there to make the course feel like one trip.
+8. A good answer says that the overhead signs show a real model's odds during the tour, a sign in the replay lights only if you noticed it, and the roads in Lab L3 are as wide as the odds. It also admits that the scenery is there to make the course feel like one trip.
 9. Only the team can answer this. Be exact and honest.

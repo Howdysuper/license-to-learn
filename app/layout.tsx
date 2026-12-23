@@ -5,6 +5,7 @@ import { Atkinson_Hyperlegible, JetBrains_Mono, Overpass, Source_Sans_3 } from "
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { AskDot } from "@/components/guide/AskDot";
 import { Providers } from "@/components/site/Providers";
 import { SITE } from "@/lib/site";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <AskDot />
         </Providers>
       </body>
     </html>

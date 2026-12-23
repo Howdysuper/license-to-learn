@@ -28,7 +28,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Toolkit">
-          <h2 className="font-display text-base font-extrabold text-on-dark">Glovebox</h2>
+          <h2 className="font-display text-base font-extrabold text-on-dark">Toolkit</h2>
           <ul className="mt-3 grid gap-2">
             {TOOLS.map((t) => (
               <li key={t.slug}><Link className="text-on-dark-soft hover:text-on-dark" href={`/toolkit/${t.slug}/`}>{t.title}</Link></li>

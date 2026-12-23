@@ -1,7 +1,7 @@
 "use client";
 // components/labs/NextWordEngine.tsx: the next-word predictor in Lesson 1.5 and Lab L3. Shows the top five odds as bars, a
 // temperature dial, and lets you add words yourself or let the model pick. In Lab L3 the same odds are also a road you can
-// drive (components/road/ForkRoad.tsx). On Home they are the overhead signs (components/home/LaneEngine.tsx).
+// drive (components/road/ForkRoad.tsx). On Home they are the overhead signs (components/guide/SignDemo.tsx).
 import { RotateCcw } from "lucide-react";
 import type { ForkRoad } from "@/components/road/ForkRoad";
 import { cx } from "@/lib/site";
@@ -54,7 +54,8 @@ export function NextWordEngine({ start = "The light turned", extras, onWord }: P
             <span>Temperature</span>
             <span className="font-code tabular-nums">{temp.toFixed(1)} {temp < 0.3 ? "(safe)" : temp > 1.4 ? "(wild)" : ""}</span>
           </span>
-          <input type="range" min={0} max={2} step={0.1} value={temp} onChange={(e) => setTemp(Number(e.target.value))} aria-label="Temperature" />
+          <input type="range" min={0} max={2} step={0.1} value={temp} onChange={(e) => setTemp(Number(e.target.value))} aria-label="Temperature" aria-describedby="temp-note" />
+          <span id="temp-note" className="block text-sm text-ink-soft">How much risk it takes. Low sticks to the likeliest word. High gambles on unlikely ones.</span>
         </label>
         <div className="flex gap-2">
           <button type="button" onClick={predict} disabled={ended} className="btn btn-primary">Predict next word</button>

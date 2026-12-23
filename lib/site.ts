@@ -9,9 +9,9 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/garage/", label: "Garage" },
-  { href: "/modules/", label: "Modules" },
-  { href: "/test-track/", label: "Test Track" },
+  { href: "/modules/", label: "Lessons" },
+  { href: "/test-track/", label: "Labs" },
+  { href: "/road-test/", label: "Tests" },
   { href: "/toolkit/", label: "Toolkit" },
   { href: "/educators/", label: "Educators" },
 ];

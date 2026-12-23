@@ -1,4 +1,4 @@
-// app/toolkit/page.tsx: the Glovebox: four tools for real schoolwork decisions.
+// app/toolkit/page.tsx: the Toolkit: four tools for real schoolwork decisions.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TOOLS } from "@/content/catalog";
@@ -11,7 +11,7 @@ const LINES: Record<string, string[]> = { "policy-decoder": ["POLICY", "DECODER"
 export default function ToolkitPage() {
   return (
     <>
-    <PageHead scene="toolkit" crumbs={[{ href: "/", label: "Home" }, { label: "Toolkit" }]} title="The Glovebox" lead="Four tools to keep handy for real homework. Each takes a few minutes at most, and none of them needs an account." />
+    <PageHead scene="toolkit" crumbs={[{ href: "/", label: "Home" }, { label: "Toolkit" }]} title="Toolkit" lead="Four tools to keep handy for real homework. Each takes a few minutes at most, and none of them needs an account." />
     <div className="container-road py-12">
       <ul className="grid gap-6 md:grid-cols-2">
         {TOOLS.map((t) => (

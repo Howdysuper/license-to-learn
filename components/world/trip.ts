@@ -10,7 +10,7 @@ import { FROM, STOPS, TO, bend, half, lane, rise, tripAt, wide } from "./route";
 import { board, gantry, guide, legs, pennant, plate, post, shield, stopSign, warning, type Plate } from "./signs";
 import { createSky } from "./sky";
 
-export type Odds = { text: string; ended: boolean; lanes: { word: string; p: number }[]; others: number };
+export type Odds = { text: string; ended: boolean; /** `note` is printed instead of the percent. */ lanes: { word: string; p: number; note?: string }[]; others: number; /** The second line of the message board. */ note?: string };
 export type Trip = {
   /** Where the page is scrolled to, counted in stops. */ go: (s: number, now?: boolean) => void;
   /** Where the picture's middle should sit on the canvas: -0.5 to 0.5 across and down. */ shift: (x: number, y: number) => void;
@@ -61,12 +61,13 @@ export async function createTrip(canvas: HTMLCanvasElement, { tooSlow, paint }: 
     pen.fillStyle = c.white;
     if (!it) { write(pen, odds.ended ? "END" : "CLOSED", W / 2, H / 2, W * 0.6, 60); return; }
     write(pen, it.word === "." ? "stop here" : it.word, W / 2, 76, W * 0.84, 78);
-    pen.fillStyle = c.yellow; roundRect(pen, W * 0.2, 126, W * 0.6, 62, 8); pen.fill();
-    pen.fillStyle = c.asphalt; write(pen, `${it.p > 0 && it.p < 0.005 ? "<1" : Math.round(it.p * 100)}%`, W / 2, 158, W * 0.5, 54);
+    const wide = it.note ? 0.8 : 0.6;
+    pen.fillStyle = c.yellow; roundRect(pen, W * (0.5 - wide / 2), 126, W * wide, 62, 8); pen.fill();
+    pen.fillStyle = c.asphalt; write(pen, it.note ?? `${it.p > 0 && it.p < 0.005 ? "<1" : Math.round(it.p * 100)}%`, W / 2, 158, W * 0.54, 54);
     pen.fillStyle = c.white; pen.beginPath(); for (const [x, y] of [[0, 28], [-26, -2], [-9, -2], [-9, -24], [9, -24], [9, -2], [26, -2]]) pen.lineTo(W / 2 + x, 224 + y); pen.closePath(); pen.fill();
   };
   let flip = 1, caret = true, picked = 0, pickX = 0, words = "";
-  const printBoard = () => message.say([{ text: odds.text.length > 24 ? "…" + odds.text.slice(-23) : odds.text }, { text: odds.ended ? "SENTENCE FINISHED" : odds.others > 0 ? "PICK A LANE" : "NEXT WORD AHEAD", color: "#ff8a1e" }], false);
+  const printBoard = () => message.say([{ text: odds.text.length > 24 ? "…" + odds.text.slice(-23) : odds.text }, { text: odds.note ?? (odds.ended ? "SENTENCE FINISHED" : odds.others > 0 ? "PICK A LANE" : "NEXT WORD AHEAD"), color: "#ff8a1e" }], false);
   const printSigns = () => heads.forEach((s, i) => s.repaint((pen) => { pen.setTransform(2.4, 0, 0, 2.4, 0, 0); face(i)(pen); }));
 
   // ── Why: one number, as big as a billboard ──

@@ -1,4 +1,4 @@
-// components/tools/ToolPage.tsx: shared header for the four Glovebox tools.
+// components/tools/ToolPage.tsx: shared header for the four Toolkit tools.
 import { PageHead } from "@/components/site/PageHead";
 import { Sign } from "@/components/signs/Sign";
 

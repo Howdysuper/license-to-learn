@@ -1,0 +1,39 @@
+"use client";
+// components/guide/HeroDot.tsx: what Dot says when you arrive. New visitors get the tour and Lesson 1.1. Returning visitors get
+// one clear answer to "where was I?".
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { dueReviews, STAGE_INFO } from "@/lib/progress/rules";
+import { nextStop } from "@/lib/progress/next";
+import { useProgress } from "@/lib/progress/store";
+import { Bubble } from "./Bubble";
+import { Speech, useVoice } from "./Speech";
+import { useTour } from "./ride";
+
+export function HeroDot() {
+  const p = useProgress((s) => s.progress), hydrated = useProgress((s) => s.hydrated);
+  const start = useTour((s) => s.start), running = useTour((s) => s.step !== null);
+  const next = nextStop(p), back = hydrated && next.kind !== "first";
+  const say = back
+    ? `Welcome back${p.stage === "student" ? "" : `. You have your ${STAGE_INFO[p.stage].name}`}. ${next.kind === "resume" ? "You stopped partway through this one:" : "Here's what's next:"}`
+    : "First time here? Hop in. I'll show you what this is and how it works.";
+  const { talking } = useVoiceless(say);
+  const due = back ? dueReviews(p, new Date()).length : 0;
+  return (
+    <Bubble mood="wave" talking={talking && !running}>
+      <p className="font-display text-xl font-black leading-tight">{back ? "Hey, it's Dot." : "Hi, I'm Dot, your instructor."}</p>
+      <Speech text={say} className="mt-1" />
+      {back && <p className="mt-1 font-display text-lg font-extrabold leading-snug">{next.title}{next.minutes ? <span className="font-body text-base font-normal text-ink-soft"> ({next.minutes} min)</span> : null}</p>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {back && <Link href={next.href} className="btn btn-primary">{next.kind === "resume" ? "Keep going" : "Go there"} <ArrowRight size={18} aria-hidden /></Link>}
+        <button type="button" onClick={start} className={back ? "btn btn-quiet" : "btn btn-primary"}>Show me around</button>
+        {!back && <Link href={next.href} className="btn btn-quiet">Start Lesson 1.1</Link>}
+      </div>
+      <p className="mt-2.5 text-sm text-ink-soft">
+        {due > 0 ? <Link href="/garage/#pit-stop">{due} review {due === 1 ? "question is" : "questions are"} ready in your garage</Link> : "The tour takes about 2 minutes. Or scroll to look around on your own."}
+      </p>
+    </Bubble>
+  );
+}
+/** Dot never reads the greeting aloud: a page that talks when it opens is rude. Only her mouth moves. */
+const useVoiceless = (text: string) => useVoice(text, true);

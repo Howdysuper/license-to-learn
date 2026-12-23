@@ -32,6 +32,10 @@
   --sign-unlit: #0e1015;
   --steel: #aab0b8;
   --steel-dark: #6d737c;
+  --skin: #b97a50;
+  --skin-shade: #96603c;
+  --hair: #2b1b17;
+  --mouth: #5a1a1c;
   --ink: var(--asphalt);
   --ink-soft: var(--lane-gray);
   --on-dark: #f3f1ec;
@@ -173,6 +177,9 @@ html[data-dyslexia="true"] h3 {
   font-family: var(--font-dyslexia);
   letter-spacing: 0.01em;
 }
+
+/* with the largest text on a phone, the logo alone leaves room for the menu button */
+@media (max-width: 480px) { html:is([data-text-scale="1.15"], [data-text-scale="1.3"]) header[role="banner"] .wordmark { display: none; } }
 
 @layer components {
 /* ───────────── Layout helpers ───────────── */
@@ -392,6 +399,41 @@ html[data-reduce-motion="true"] *::after {
   transition-duration: 1ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ───────────── Dot, the instructor (components/guide/Dot.tsx) ───────────── */
+.dot { --shoulder: -7deg; --elbow: 3deg; --tilt: 0deg; --look-x: 0px; --look-y: 0px; }
+.dot[data-mood="wave"] { --shoulder: -48deg; --elbow: -104deg; --tilt: 3deg; }
+.dot[data-mood="point"] { --shoulder: -50deg; --elbow: -95deg; --tilt: 4deg; --look-x: 3px; --look-y: -1.5px; }
+.dot[data-mood="happy"] { --shoulder: -24deg; --elbow: -122deg; --tilt: -3deg; }
+.dot[data-mood="think"] { --shoulder: -16deg; --elbow: 164deg; --tilt: 6deg; --look-y: -2.4px; }
+.dot-arm, .dot-fore { transition: transform 560ms cubic-bezier(0.34, 1.45, 0.5, 1); }
+.dot-arm { transform-origin: 176px 208px; transform: rotate(var(--shoulder)); }
+.dot-fore { transform-origin: 176px 264px; transform: rotate(var(--elbow)); }
+.dot[data-mood="wave"] .dot-fore { animation: dot-wave 1.1s 500ms ease-in-out 3; }
+.dot-head { transform-origin: 130px 160px; transform: rotate(var(--tilt)); transition: transform 480ms cubic-bezier(0.34, 1.45, 0.5, 1); }
+.dot-breathe { transform-origin: 130px 380px; animation: dot-breathe 4.2s ease-in-out infinite; }
+.dot-pupils { transform: translate(var(--look-x), var(--look-y)); transition: transform 160ms var(--ease-out); }
+.dot-eyes { transform-origin: 130px 116px; animation: dot-blink 4.7s linear infinite; }
+.dot-brow-l, .dot-brow-r { transition: transform 300ms var(--ease-out); }
+.dot[data-mood="think"] .dot-brow-r { transform: translateY(-5px); }
+.dot[data-mood="happy"] .dot-brows, .dot[data-mood="wave"] .dot-brows { transform: translateY(-2.5px); }
+.dot-hand-open, .dot-hand-point, .dot-hand-thumb { opacity: 0; transition: opacity 120ms 160ms; }
+.dot[data-mood="wave"] .dot-hand-open, .dot[data-mood="rest"] .dot-hand-open, .dot[data-mood="point"] .dot-hand-point, .dot[data-mood="think"] .dot-hand-point, .dot[data-mood="happy"] .dot-hand-thumb { opacity: 1; }
+.dot-mouth { transform-origin: 130px 141px; transform: scale(0.8, 0); opacity: 0; }
+.dot[data-mood="happy"] .dot-mouth, .dot[data-mood="wave"] .dot-mouth { transform: none; opacity: 1; }
+.dot[data-mood="happy"] .dot-smile, .dot[data-mood="wave"] .dot-smile, .dot[data-talking] .dot-smile { opacity: 0; }
+.dot[data-talking] .dot-mouth { opacity: 1; animation: dot-talk 460ms ease-in-out infinite; }
+@keyframes dot-wave { 0%, 100% { transform: rotate(-104deg); } 50% { transform: rotate(-138deg); } }
+@keyframes dot-breathe { 50% { transform: scale(1.004, 1.009); } }
+@keyframes dot-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.08); } }
+@keyframes dot-talk { 0%, 100% { transform: scale(0.72, 0.3); } 30% { transform: scale(0.92, 0.85); } 55% { transform: scale(0.62, 0.5); } 78% { transform: scale(0.86, 0.68); } }
+
+/* Her words arrive one at a time. The whole sentence is on the page from the start, so screen readers get it at once. */
+.say-word { animation: say-word 260ms var(--ease-out) both; animation-delay: calc(var(--i) * 42ms); }
+@keyframes say-word { from { opacity: 0; transform: translateY(0.3em); } }
+@media (prefers-reduced-motion: reduce) { .say-word { animation: none; } .animate-rise { animation-delay: 0s !important; } .dot-breathe, .dot-eyes, .dot-fore, .dot-mouth { animation: none !important; } }
+html[data-reduce-motion="true"] .animate-rise { animation-delay: 0s !important; }
+html[data-reduce-motion="true"] .say-word, html[data-reduce-motion="true"] :is(.dot-breathe, .dot-eyes, .dot-fore, .dot-mouth) { animation: none !important; }
 
 /* ───────────── Print (license card, worksheets, prompt cards) ───────────── */
 @media print {

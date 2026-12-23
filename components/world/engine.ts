@@ -204,7 +204,7 @@ export function createEngine(canvas: HTMLCanvasElement, { resized, tooSlow }: Op
         // The drawing takes much less time than the browser leaves between frames, so spend the rest on sharpness.
         capped = middle;
         for (let safe = level; level > 0; safe = level) { level--; size(); if (timeIt(2) > middle * 0.55) { level = safe; size(); break; } }
-      } else if (middle > 24 && middle > capped * 1.15) { const from = level; if (easier()) trying = { gap: middle, level: from }; else if (middle > 60) tooSlow?.(); }
+      } else if (middle > 24 && middle > capped * 1.15) { const from = level; if (easier()) trying = { gap: middle, level: from }; else if (middle > 60 && timeIt(2) > 55) tooSlow?.(); } // give up only if the drawing itself is slow, not a busy or resting browser
     }
     const seconds = Math.min(gap / 1000, 0.05);
     total += seconds;

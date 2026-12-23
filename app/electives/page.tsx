@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Electives", description: "Optional e
 export default function ElectivesPage() {
   return (
     <>
-    <PageHead scene="electives" crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Modules" }, { label: "Electives" }]} title="Electives" lead="Like a motorcycle or commercial endorsement on a real license: optional extras that show something more." />
+    <PageHead scene="electives" crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Lessons" }, { label: "Electives" }]} title="Electives" lead="Like a motorcycle or commercial endorsement on a real license: optional extras that show something more." />
     <div className="container-road py-12">
       <ul className="grid gap-6 md:grid-cols-2">
         {ELECTIVES.map((e) => (

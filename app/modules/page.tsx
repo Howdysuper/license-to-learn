@@ -6,12 +6,12 @@ import { PageHead } from "@/components/site/PageHead";
 import { ModuleSign } from "@/components/signs/Sign";
 import { LessonList } from "@/components/lesson/ModuleHub";
 
-export const metadata: Metadata = { title: "Modules", description: "Three modules: how AI works, practical AI techniques for school, and ethical AI use." };
+export const metadata: Metadata = { title: "Lessons", description: "Three modules: how AI works, practical AI techniques for school, and ethical AI use." };
 
 export default function ModulesPage() {
   return (
     <>
-    <PageHead scene="why" crumbs={[{ href: "/", label: "Home" }, { label: "Modules" }]} title="Modules" lead="Learn how the engine works, practice behind the wheel, then master the rules of the road. Take them in order; each one builds on the last." />
+    <PageHead scene="why" crumbs={[{ href: "/", label: "Home" }, { label: "Lessons" }]} title="Lessons" lead="18 short lessons in three modules: how AI works, how to use it, and how to use it honestly. Take them in order; each one builds on the last." />
     <div className="container-road py-12">
       <div className="grid gap-16">
         {MODULES.map((m) => (

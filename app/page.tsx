@@ -1,12 +1,11 @@
 // app/page.tsx: Home. The first half is one drive: a 3D road that scrolls from dawn to night past every part of the course
-// (components/home/Journey.tsx). The second half is for people who want proof before they start.
+// (components/home/Journey.tsx), and Dot offers new visitors a tour of it (components/guide/). The second half is for people who want proof before they start.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LABS, MODULES, lessonHref, lessonsIn } from "@/content/catalog";
 import { GuideSign, type Tone } from "@/components/home/GuideSign";
 import { Journey, JourneyStop } from "@/components/home/Journey";
-import { LaneEngine } from "@/components/home/LaneEngine";
-import { ContinueCard } from "@/components/gamification/ContinueCard";
+import { HeroDot } from "@/components/guide/HeroDot";
 import { HoloCard } from "@/components/gamification/HoloCard";
 import { LicenseCard } from "@/components/gamification/LicenseCard";
 import { LabPicture } from "@/components/labs/LabPicture";
@@ -25,21 +24,14 @@ export default function Home() {
   return (
     <>
       <Journey>
-        <section id="start" data-stop aria-labelledby="hero-title" className="pointer-events-none relative flex min-h-[calc(100svh-var(--header-h))] scroll-mt-[var(--header-h)] items-stretch lg:items-center">
-          <div className="container-road flex flex-col justify-between gap-6 py-6 lg:block lg:py-0">
-            <div className="lg:max-w-[33rem]">
-              <h1 id="hero-title" className="text-[clamp(2.5rem,5.2vw,4.6rem)] font-black leading-[0.94] text-on-dark">
-                AI is a powerful car. <span className="text-yellow">Learn to drive it.</span>
-              </h1>
-              <p className="mt-4 max-w-[36ch] text-lg text-on-dark lg:text-xl">AI driver&apos;s ed for high school: learn how it works, use it to learn more, then earn your license.</p>
-              <div className="pointer-events-auto mt-5 flex flex-wrap gap-2 sm:gap-3 [&>a]:max-sm:px-3.5">
-                <Link href={lessonHref("1.1")} className="btn btn-yellow">Get your permit <ArrowRight size={18} aria-hidden /></Link>
-                <a href="#why" className="btn btn-ghost-dark">Take the drive</a>
-              </div>
-              <div className="pointer-events-auto mt-4 hidden lg:block lg:max-w-[29rem] lg:empty:hidden"><ContinueCard onDark /></div>
+        <section id="start" data-stop aria-labelledby="hero-title" className="pointer-events-none relative flex min-h-[calc(100svh-var(--header-h))] scroll-mt-[var(--header-h)]">
+          <div className="container-road flex flex-col justify-between gap-5 pb-4 pt-6 lg:pb-0 lg:pt-[clamp(1.5rem,6svh,4rem)]">
+            <div className="lg:max-w-[36rem]">
+              <h1 id="hero-title" className="text-[clamp(2.7rem,5.4vw,4.8rem)] font-black leading-[0.94] text-on-dark"><span className="block">Driver&apos;s ed</span> <span className="block text-yellow">for AI.</span></h1>
+              <p className="mt-3 max-w-[44ch] text-lg text-on-dark lg:text-xl">A free course for high school. Learn how AI works and how to use it without letting it think for you. Then pass two tests and print your license.</p>
             </div>
             {/* On a phone the gap here is where the overhead signs show through. */}
-            <div className="pointer-events-auto grid gap-3 pt-44 lg:mt-4 lg:max-w-[29rem] lg:pt-0"><LaneEngine /><div className="empty:hidden lg:hidden"><ContinueCard onDark /></div></div>
+            <div className="pointer-events-auto pt-[max(0rem,calc(40svh-15rem))] lg:pt-0"><HeroDot /></div>
           </div>
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>

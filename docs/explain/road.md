@@ -6,7 +6,7 @@ For someone who has never used 3D. Read it with the files open.
 
 | Where | What it shows | File |
 | --- | --- | --- |
-| Home page | One drive from dawn to night, past every part of the course. The overhead signs show a real next-word model's odds. | `components/world/trip.ts` |
+| Home page | One drive from dawn to night, past every part of the course. The overhead signs show the three steps of the course. During Dot's tour they show a real next-word model's odds. | `components/world/trip.ts` |
 | Garage | Your car, in the paint you pick, and a sign on the wall for every badge | `components/world/bay.ts` |
 | The Drive, replay | Last night from the driver's seat. Signs you missed stay dark. | `components/road/night.ts` |
 | Lab L3 | A fork where each road is as wide as its word is likely | `components/road/fork.ts` |
