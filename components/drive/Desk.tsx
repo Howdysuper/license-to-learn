@@ -1,13 +1,20 @@
 "use client";
 // components/drive/Desk.tsx: the five stops of one night. It shows what is open to the student and reports each action;
 // lib/drive/engine.ts decides what that action means. Nothing on this screen hints at what is being scored.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Bot, Search } from "lucide-react";
 import { NOTE_LIMIT, canMoveOn, formItems, type AskOption, type DriveEvent, type Night, type State } from "@/lib/drive/engine";
 import { cx } from "@/lib/site";
 
 type Act = (e: DriveEvent) => void;
 type P = { night: Night; s: State; act: Act };
+
+/** The button that was pressed is gone once the AI replies, so keyboard focus moves to the reply. */
+function Reply({ className, children }: { className: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
+  return <p ref={ref} tabIndex={-1} className={cx("animate-rise", className)}>{children}</p>;
+}
 
 /** The AI side of the screen: a greeting, the student's request and a reply written ahead of time. */
 function Assistant({ hello, options, asked, onAsk }: { hello: string; options: AskOption[]; asked?: string; onAsk: (id: string) => void }) {
@@ -17,9 +24,9 @@ function Assistant({ hello, options, asked, onAsk }: { hello: string; options: A
       <p className="flex items-center gap-2 font-display text-lg font-extrabold"><Bot size={20} aria-hidden /> AI assistant</p>
       <p className="mt-3 max-w-[42ch] rounded-lg rounded-tl-none bg-sign-white p-3">{hello}</p>
       {picked ? (
-        <div aria-live="polite">
+        <div>
           <p className="ml-auto mt-3 w-fit max-w-[36ch] rounded-lg rounded-tr-none bg-asphalt p-3 text-on-dark">{picked.label}</p>
-          <p className="animate-rise mt-3 max-w-[48ch] rounded-lg rounded-tl-none bg-sign-white p-3">{picked.reply}</p>
+          <Reply className="mt-3 max-w-[48ch] rounded-lg rounded-tl-none bg-sign-white p-3">{picked.reply}</Reply>
         </div>
       ) : (
         <div className="mt-4 grid gap-2">
@@ -85,7 +92,7 @@ function Message({ night, s, act }: P) {
         })}
       </div>
       {!s.sent && <button type="button" className="btn btn-secondary mt-4" onClick={() => act({ t: "send" })}>Send it</button>}
-      <div aria-live="polite">{s.sent && <p className="animate-rise mt-4 max-w-[48ch] rounded-lg rounded-tl-none border-2 border-ink bg-blue-tint p-3"><strong>AI assistant:</strong> {m.reply}</p>}</div>
+      {s.sent && <Reply className="mt-4 max-w-[48ch] rounded-lg rounded-tl-none border-2 border-ink bg-blue-tint p-3"><strong>AI assistant:</strong> {m.reply}</Reply>}
       <Next night={night} s={s} act={act} label={`Send ${m.from} the result`} />
     </div>
   );

@@ -50,7 +50,7 @@ export default function ReferencesPage() {
             );
           })}
         </div>
-        <p className="mt-8 text-ink-soft">All links checked {SITE.lastChecked}. All pages were developed during the 2026-27 school year.</p>
+        <p className="mt-8 text-ink-soft">Links last checked {SITE.lastChecked}. All pages were developed during the 2026-27 school year.</p>
       </section>
 
       <section id="permissions" className="mt-14 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="perm-h">
