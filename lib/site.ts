@@ -1,0 +1,21 @@
+// lib/site.ts: site-wide constants. The team is identified only by its TSA team ID (no school or student names).
+export const SITE = {
+  name: "License to Learn",
+  tagline: "AI is a powerful car. Learn to drive it.",
+  description: "AI driver's ed for high school: learn how AI works, practice using it to learn more (not less), master the rules of the road, then earn your AI license.",
+  teamId: "Team ID pending", // replace with the official TSA team ID before submission
+  url: "https://license-to-learn-ai.netlify.app",
+  lastChecked: "December 22, 2026",
+};
+
+export const NAV = [
+  { href: "/garage/", label: "Garage" },
+  { href: "/modules/", label: "Modules" },
+  { href: "/test-track/", label: "Test Track" },
+  { href: "/toolkit/", label: "Toolkit" },
+  { href: "/educators/", label: "Educators" },
+];
+
+export function cx(...parts: (string | false | null | undefined)[]) {
+  return parts.filter(Boolean).join(" ");
+}

@@ -1,26 +1,361 @@
+/* Hallmark · v2.0.0 · run: --fast · direction: custom (locked by the team playbook: "modern DMV meets museum of science") · genre: editorial · scope: site + app screens · signature: the road-sign system (shape carries meaning) and the live next-word engine in the hero · material: real = playbook research, frameworks, rules; pictures = drawn road signs and diagrams only; absent = photos, testimonials, invented metrics */
+/* Hallmark · critique: the risk is novelty signage turning into clip-art; every sign must carry a meaning (diamond = concept, rectangle = tool, octagon = ethics, shield = lab, pennant = streak) and type stays Overpass + Source Sans 3 only */
+/* Hallmark · waive 54/67 · tracked capitals · only inside SVG road-sign artwork, where U.S. sign lettering is the material; UI labels stay sentence case */
+/* Hallmark · waive 80 · drawn illustration · road signs and diagrams are the teaching material itself, specified by the playbook */
+
 @import "tailwindcss";
 
+/* ───────────── Tokens ───────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* palette (playbook section 11, all text pairs checked for WCAG 2.2 AA) */
+  --asphalt: #1c1f26;
+  --asphalt-2: #2a2e37;
+  --asphalt-3: #3a3f4a;
+  --paper: #f7f5f0;
+  --paper-2: #efebe2;
+  --paper-3: #e4dfd3;
+  --guide-green: #0b6e4f;
+  --guide-green-dark: #08573e;
+  --guide-green-tint: #e2efe9;
+  --bus-yellow: #ffc93c;
+  --bus-yellow-tint: #fff3d1;
+  --bus-yellow-dark: #f5bb1f;
+  --route-blue: #1e5aa8;
+  --route-blue-tint: #e4ecf7;
+  --stop-red: #c8102e;
+  --stop-red-tint: #f9e4e7;
+  --lane-gray: #5c6370;
+  --placeholder: #6b717d;
+  --white-sign: #fdfcf9;
+  --sign-gold: #d9a520;
+  --shimmer-a: rgb(255 201 60 / 0.2);
+  --shimmer-b: rgb(30 90 168 / 0.16);
+  --ink: var(--asphalt);
+  --ink-soft: var(--lane-gray);
+  --on-dark: #f3f1ec;
+  --on-dark-soft: #b9bdc6;
+  --rule: rgb(28 31 38 / 0.14);
+  --rule-strong: rgb(28 31 38 / 0.32);
+  --rule-on-dark: rgb(243 241 236 / 0.16);
+
+  /* type */
+  --font-display: var(--font-overpass), "Arial Narrow", system-ui, sans-serif;
+  --font-body: var(--font-source-sans), system-ui, sans-serif;
+  --font-code: var(--font-jetbrains), ui-monospace, monospace;
+  --font-dyslexia: var(--font-atkinson), system-ui, sans-serif;
+
+  /* spacing scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  /* shape and motion */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+  --dur-slow: 600ms;
+  --header-h: 4.25rem;
+  --container: 75rem;
+  --measure: 68ch;
+  --focus-ring: var(--guide-green);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-asphalt: var(--asphalt);
+  --color-asphalt-2: var(--asphalt-2);
+  --color-asphalt-3: var(--asphalt-3);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-green: var(--guide-green);
+  --color-green-dark: var(--guide-green-dark);
+  --color-green-tint: var(--guide-green-tint);
+  --color-yellow: var(--bus-yellow);
+  --color-yellow-tint: var(--bus-yellow-tint);
+  --color-blue: var(--route-blue);
+  --color-blue-tint: var(--route-blue-tint);
+  --color-red: var(--stop-red);
+  --color-red-tint: var(--stop-red-tint);
+  --color-gray: var(--lane-gray);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rule-dark: var(--rule-on-dark);
+  --color-sign-white: var(--white-sign);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-code: var(--font-code);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --ease-out: var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+/* ───────────── Base ───────────── */
+html {
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-h) + 4.5rem);
+  -webkit-text-size-adjust: 100%;
+  font-size: 100%;
 }
+html[data-text-scale="1.15"] { font-size: 115%; }
+html[data-text-scale="1.3"] { font-size: 130%; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 768px) {
+  body { font-size: 1.125rem; }
+}
+
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  margin: 0;
+}
+p { text-wrap: pretty; margin: 0; }
+
+a { color: var(--route-blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+  transition: none;
+}
+.on-dark :focus-visible,
+.bg-asphalt :focus-visible { outline-color: var(--bus-yellow); }
+
+::selection { background: var(--bus-yellow); color: var(--asphalt); }
+
+img, svg, video, canvas { max-width: 100%; }
+
+}
+
+/* reading-support font must beat utility classes, so it stays outside the layers */
+html[data-dyslexia="true"] body,
+html[data-dyslexia="true"] .font-display,
+html[data-dyslexia="true"] h1,
+html[data-dyslexia="true"] h2,
+html[data-dyslexia="true"] h3 {
+  font-family: var(--font-dyslexia);
+  letter-spacing: 0.01em;
+}
+
+@layer components {
+/* ───────────── Layout helpers ───────────── */
+.container-road {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-md), 4vw, var(--space-xl));
+}
+.measure { max-width: var(--measure); }
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  z-index: 100;
+  background: var(--bus-yellow);
+  color: var(--asphalt);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-sm); outline-color: var(--asphalt); }
+
+/* lane-line divider: the dashed centre line of a road */
+.lane-line {
+  height: 4px;
+  background-image: linear-gradient(90deg, var(--bus-yellow) 0 28px, transparent 28px 48px);
+  background-size: 48px 4px;
+}
+.lane-line-ink {
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--rule-strong) 0 18px, transparent 18px 30px);
+  background-size: 30px 2px;
+}
+
+/* ───────────── Controls ───────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  padding: var(--space-xs) 1.25rem;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn > svg { flex-shrink: 0; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; transform: none; }
+.btn-primary { background: var(--guide-green); color: var(--white-sign); }
+.btn-primary:hover { background: var(--guide-green-dark); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+.btn-yellow { background: var(--bus-yellow); color: var(--asphalt); }
+.btn-yellow:hover { background: var(--bus-yellow-dark); }
+.btn-ghost-dark { background: transparent; color: var(--on-dark); border-color: var(--on-dark-soft); }
+.btn-ghost-dark:hover { background: var(--on-dark); color: var(--asphalt); }
+.btn-quiet { background: transparent; color: var(--ink); border-color: var(--rule-strong); font-family: var(--font-body); font-weight: 600; }
+.btn-quiet:hover { border-color: var(--ink); background: var(--paper-2); }
+.btn-sm { min-height: 2.25rem; padding: var(--space-2xs) var(--space-sm); font-size: 0.9rem; }
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-sm);
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--white-sign);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.field:hover { border-color: var(--lane-gray); }
+.field:focus-visible { border-color: var(--guide-green); outline-offset: 1px; }
+.field::placeholder { color: var(--placeholder); }
+textarea.field { min-height: 7.5rem; resize: vertical; line-height: 1.5; }
+
+input[type="range"] { accent-color: var(--guide-green); width: 100%; min-height: 1.5rem; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--guide-green); width: 1.25rem; height: 1.25rem; }
+
+/* chips are tags, not buttons */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white-sign);
+  white-space: nowrap;
+}
+
+/* citation chip: deep-links to a References entry */
+.cite {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0 0.375rem;
+  margin-inline: var(--space-3xs);
+  border-radius: var(--radius-sm);
+  background: var(--route-blue-tint);
+  color: var(--route-blue);
+  font-size: 0.78em;
+  font-weight: 700;
+  text-decoration: none;
+  vertical-align: 0.1em;
+}
+.cite:hover { background: var(--route-blue); color: var(--white-sign); }
+
+/* glossary term trigger */
+.term {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--guide-green) 2px;
+  text-underline-offset: 0.22em;
+}
+
+/* prose rhythm for lessons and long pages */
+.prose-road > * + * { margin-top: 1em; }
+.prose-road h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 1.6em; }
+.prose-road h3 { font-size: 1.3rem; margin-top: 1.4em; }
+.prose-road ul, .prose-road ol { padding-left: 1.3em; }
+.prose-road li + li { margin-top: 0.35em; }
+.prose-road strong { font-weight: 700; }
+
+}
+
+/* ───────────── Motion ───────────── */
+@keyframes road-scroll { from { transform: translateX(0); } to { transform: translateX(-576px); } } /* 6 lane dashes, so the loop has no jump */
+@keyframes stamp-in {
+  0% { transform: scale(1.6) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes rise-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(720deg); opacity: 1; }
+}
+
+/* Below-the-fold sections: the browser skips their layout until they are near the screen. */
+.defer-paint { content-visibility: auto; contain-intrinsic-size: auto 44rem; }
+
+.animate-stamp { animation: stamp-in 300ms var(--ease-out) both; }
+.animate-rise { animation: rise-in var(--dur-med) var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ───────────── Print (license card, worksheets, prompt cards) ───────────── */
+@media print {
+  .no-print, header[role="banner"], footer[role="contentinfo"], .skip-link { display: none !important; }
+  body { background: var(--white-sign); font-size: 12pt; }
+  .defer-paint { content-visibility: visible; }
+  .print-break { break-before: page; }
+  a { color: inherit; text-decoration: none; }
 }

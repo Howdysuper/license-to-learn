@@ -1,0 +1,80 @@
+// lib/labs/craft.ts: the C.R.A.F.T. rubric engine for Lesson 2.2 and the Prompt Gym (Lab L5).
+// Deterministic word-pattern checks, not AI: no network, no API keys, and every judge sees identical results.
+
+export type CraftPart = "context" | "role" | "ask" | "format" | "tone";
+export type CraftResult = { parts: Record<CraftPart, boolean>; boundary: boolean; score: number; tips: string[] };
+
+const RULES: Record<CraftPart, { re: RegExp; tip: string; label: string }> = {
+  context: {
+    label: "Context",
+    re: /\b(i'?m|i am|my|we'?re|our|grade|class|course|studying|test|quiz|exam|essay|project|homework|assignment|unit|chapter|9th|10th|11th|12th|freshman|sophomore|junior|senior|high school|teacher)\b/i,
+    tip: "Add context: who you are and what's going on (\"I'm in 10th-grade chemistry, studying for Friday's test\").",
+  },
+  role: {
+    label: "Role",
+    re: /\b(act as|acting as|you are|you're a|pretend|as an? (\w+ )?(tutor|coach|teacher|editor|reviewer|expert|librarian|partner|guide|examiner|critic)|be my|play the role|role of)\b/i,
+    tip: "Give the AI a role: \"Act as a patient tutor\" or \"You are a tough but fair editor.\"",
+  },
+  ask: {
+    label: "Ask",
+    re: /\b(quiz|explain|list|give|ask|suggest|summari[sz]e|compare|check|find|critique|review|point out|identify|create|make|help me|show|tell me|teach|test me|walk me through|brainstorm|evaluate|rate)\b/i,
+    tip: "Make the ask explicit with an action verb: quiz, explain, critique, list...",
+  },
+  format: {
+    label: "Format",
+    re: /\b(one at a time|bullet|bulleted|numbered|table|steps?|\d+|one|two|three|four|five|six|seven|eight|nine|ten|paragraph|sentences?|short|brief|outline|format|word limit|under \d+|each)\b/i,
+    tip: "Say what shape the answer takes: \"3 questions, one at a time\" or \"a short bulleted list.\"",
+  },
+  tone: {
+    label: "Tone",
+    re: /\b(friendly|encouraging|simple|simply|patient|formal|casual|kind|clear|plain|tone|honest|direct|blunt|gentle|supportive|like i'?m \d+|at an? \w+[- ]grade level|easy to understand|strict|fair)\b/i,
+    tip: "Set the tone: friendly, encouraging, blunt, simple language...",
+  },
+};
+
+const BOUNDARY = /\b(don'?t|do not|without) (give|giving|write|writing|tell|telling|rewrite|rewriting|reveal|revealing|do|doing|change|changing|fix|fixing)\b|\buntil i\b|\bbefore i\b|\bno answers?\b|\bonly hints?\b|\bhints? only\b/i;
+
+export function scorePrompt(prompt: string): CraftResult {
+  const text = prompt.trim();
+  const parts = Object.fromEntries(
+    (Object.keys(RULES) as CraftPart[]).map((k) => [k, text.length > 0 && RULES[k].re.test(text)]),
+  ) as Record<CraftPart, boolean>;
+  // very short prompts can't really carry five parts, whatever words they contain
+  if (text.split(/\s+/).length < 8) {
+    parts.role = parts.role && text.length > 25;
+    parts.format = parts.format && text.length > 25;
+  }
+  const boundary = BOUNDARY.test(text);
+  const score = Object.values(parts).filter(Boolean).length;
+  const tips = (Object.keys(RULES) as CraftPart[]).filter((k) => !parts[k]).map((k) => RULES[k].tip);
+  return { parts, boundary, score, tips };
+}
+
+export const PART_LABELS: Record<CraftPart, string> = Object.fromEntries(
+  (Object.keys(RULES) as CraftPart[]).map((k) => [k, RULES[k].label]),
+) as Record<CraftPart, string>;
+
+export type GymTask = {
+  id: string;
+  subject: string;
+  goal: string;
+  weak: string;
+  needsBoundary: boolean;
+  weakResponse: string;
+  strongResponse: string;
+};
+
+export const GYM_TASKS: GymTask[] = [
+  { id: "bio-quiz", subject: "Biology", goal: "Study cell respiration for a test", weak: "cell respiration", needsBoundary: true, weakResponse: "Cellular respiration is the process by which cells break down glucose to produce ATP. It has three stages: glycolysis, the Krebs cycle and the electron transport chain... (a full textbook summary you'll skim and forget)", strongResponse: "Great, let's practice. Question 1: Where in the cell does glycolysis happen? Take your best guess and I'll tell you if you're right before we move on." },
+  { id: "essay-feedback", subject: "English", goal: "Get feedback on your thesis without a rewrite", weak: "make my thesis better", needsBoundary: true, weakResponse: "Here's an improved thesis: \"Through its use of symbolism and shifting perspective, the novel argues...\" (it's polished, but now it's the AI's thesis, not yours)", strongResponse: "Your thesis takes a clear side, which is good. Two weaknesses: \"the theme\" is vague (which theme?), and \"shows\" doesn't say how. What specific evidence will you use for your first point?" },
+  { id: "history-explain", subject: "History", goal: "Understand the causes of World War I", weak: "ww1 causes", needsBoundary: false, weakResponse: "The main causes of WWI were militarism, alliances, imperialism and nationalism (MAIN), sparked by the assassination of Archduke Franz Ferdinand in 1914.", strongResponse: "Think of 1914 Europe like a crowded hallway where everyone's carrying something heavy. Here are the four big causes in plain words, each with one example... Quick check: which cause do you think made a small conflict turn into a big war?" },
+  { id: "math-hint", subject: "Algebra", goal: "Get unstuck on a word problem", weak: "solve this: a train leaves at 3pm going 60 mph...", needsBoundary: true, weakResponse: "The trains meet at 5:24 pm. Here's the full solution: ... (answer copied, skill not learned)", strongResponse: "Let's set it up together. Step 1 hint: what does each train's distance equal after t hours? Write an expression for train A, then tell me what you got." },
+  { id: "spanish-practice", subject: "Spanish", goal: "Practice the preterite tense", weak: "spanish verbs", needsBoundary: false, weakResponse: "Spanish verbs are conjugated based on tense and subject. There are three verb endings: -ar, -er and -ir...", strongResponse: "¡Vamos! I'll give you 5 sentences in English, one at a time; you translate using the preterite. Sentence 1: \"Yesterday I ate breakfast at seven.\"" },
+  { id: "lab-report", subject: "Chemistry", goal: "Check your lab report's conclusion", weak: "check my lab report", needsBoundary: true, weakResponse: "I've revised your conclusion to be more scientific: ... (rewritten in words your teacher knows aren't yours)", strongResponse: "Your conclusion states the result but doesn't connect it to your hypothesis. Does your data support or contradict it? Also, you mention error but not which kind. Try revising those two spots." },
+  { id: "research-start", subject: "Social studies", goal: "Brainstorm a research question", weak: "give me a topic", needsBoundary: false, weakResponse: "Here's a topic: The impact of social media on teenagers.", strongResponse: "Here are 6 possible research questions about your town's river, from narrow to broad. For each, I note one type of source you could check. Which one are you most curious about?" },
+  { id: "vocab", subject: "SAT prep", goal: "Learn 10 vocabulary words for good", weak: "vocab words", needsBoundary: false, weakResponse: "Here are 10 SAT words: aberration, benevolent, candid, diligent... (a list to re-read, not remember)", strongResponse: "Let's do retrieval practice. I'll show one word at a time in a sentence; you guess the meaning before I tell you. Word 1: \"Her candid answer surprised the interviewer.\" What does candid mean?" },
+];
+
+export function taskPassed(task: GymTask, r: CraftResult): boolean {
+  return r.score >= 4 && (!task.needsBoundary || r.boundary);
+}

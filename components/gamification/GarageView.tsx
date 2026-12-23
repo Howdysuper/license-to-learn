@@ -1,0 +1,208 @@
+"use client";
+// components/gamification/GarageView.tsx: the progress dashboard. Stage, odometer, streak, route map, module gauges,
+// skills radar, Pit Stop reviews, badge wall, and export/import/reset. Everything reads local progress only.
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import QRCode from "qrcode";
+import { Flame } from "lucide-react";
+import { useProgress } from "@/lib/progress/store";
+import { STAGE_INFO, dueReviews, labsCompleted, modulePercent } from "@/lib/progress/rules";
+import { MODULES } from "@/content/catalog";
+import { BADGES } from "@/content/badges";
+import { ALL_LESSONS } from "@/content/lessons";
+import { exportCode, importCode } from "@/lib/progress/export";
+import { Odometer } from "./Odometer";
+import { RouteMap } from "./RouteMap";
+import { Gauge } from "./Gauge";
+import { SkillsRadar } from "./SkillsRadar";
+import { ContinueCard } from "./ContinueCard";
+import { Sign } from "@/components/signs/Sign";
+import { QuestionCard } from "@/components/lesson/QuestionCard";
+
+const TONES = { yellow: "yellow", blue: "blue", red: "red" } as const;
+
+export function GarageView() {
+  const p = useProgress((s) => s.progress);
+  const hydrated = useProgress((s) => s.hydrated);
+  const dispatch = useProgress((s) => s.dispatch);
+  const replace = useProgress((s) => s.replace);
+  const reset = useProgress((s) => s.reset);
+  const [code, setCode] = useState<string | null>(null);
+  const [qr, setQr] = useState<string | null>(null);
+  const [importText, setImportText] = useState("");
+  const [importMsg, setImportMsg] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const due = useMemo(() => (hydrated ? dueReviews(p, new Date()) : []), [p, hydrated]);
+  const dueQuestions = due
+    .map((r) => {
+      const lesson = ALL_LESSONS.find((l) => l.id === r.lessonId);
+      const q = lesson?.check.find((x) => x.id === r.questionId);
+      return q && lesson ? { q, lesson } : null;
+    })
+    .filter(Boolean) as { q: (typeof ALL_LESSONS)[number]["check"][number]; lesson: (typeof ALL_LESSONS)[number] }[];
+
+  if (!hydrated) return <div className="container-road py-24" aria-busy="true">Loading your garage...</div>;
+
+  const fresh = p.miles === 0 && Object.keys(p.lessons).length === 0;
+  const earned = new Set(p.badges.map((b) => b.id));
+
+  const makeCode = async () => {
+    const c = exportCode(p);
+    setCode(c);
+    try {
+      setQr(await QRCode.toDataURL(c, { margin: 1, width: 220, errorCorrectionLevel: "L" }));
+    } catch {
+      setQr(null); // very large progress may not fit in a QR; the text code still works
+    }
+  };
+  const doImport = () => {
+    const next = importCode(importText);
+    if (!next) {
+      setImportMsg("That code didn't check out. Make sure you copied the whole thing, starting with LTL1-.");
+      return;
+    }
+    replace(next);
+    setImportMsg("Progress imported. Welcome back.");
+    setImportText("");
+  };
+
+  return (
+    <div className="container-road py-12">
+      <div className="flex flex-wrap items-end justify-between gap-6 border-b-4 border-ink pb-8">
+        <div>
+          <h1 className="text-[clamp(2.6rem,6vw,4.4rem)] font-black">Garage</h1>
+          <p className="mt-2 text-xl">
+            Stage: <strong>{STAGE_INFO[p.stage].name}</strong>
+          </p>
+          <p className="mt-1 max-w-[52ch] text-ink-soft">{STAGE_INFO[p.stage].next}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
+          <Odometer value={p.miles} />
+          <p className="flex items-center gap-2 text-lg font-semibold">
+            <Flame size={22} className="text-red" aria-hidden /> {p.streak.current}-day drive
+          </p>
+        </div>
+      </div>
+
+      {fresh && (
+        <div className="mt-8 rounded-lg border-2 border-ink bg-yellow-tint p-6">
+          <h2 className="text-2xl">Your garage is empty. Let&apos;s get you on the road.</h2>
+          <p className="mt-2 max-w-[60ch]">Every lesson you finish adds miles, unlocks road-sign badges and moves you toward your license. Progress is saved on this device only; nobody needs to sign in.</p>
+          <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary mt-4">Start Lesson 1.1</Link>
+        </div>
+      )}
+      {!fresh && (
+        <div className="mt-8 max-w-xl">
+          <ContinueCard />
+        </div>
+      )}
+
+      <section className="mt-12" aria-labelledby="route-h">
+        <h2 id="route-h" className="text-3xl">Route map</h2>
+        <p className="mt-1 text-ink-soft">Each marker is a lesson. Green means finished; the car is your next stop.</p>
+        <div className="mt-5"><RouteMap p={p} /></div>
+      </section>
+
+      <section className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" aria-labelledby="gauges-h">
+        <div>
+          <h2 id="gauges-h" className="text-3xl">Fuel gauges</h2>
+          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {MODULES.map((m) => (
+              <li key={m.slug} className="rounded-lg border-2 border-rule-strong bg-sign-white p-3 text-center">
+                <Gauge value={modulePercent(p, m.slug)} size={96} label={m.title} tone={TONES[m.color]} />
+                <Link href={`/modules/${m.slug}/`} className="mt-1 block text-sm font-semibold">{m.title}</Link>
+              </li>
+            ))}
+            <li className="rounded-lg border-2 border-rule-strong bg-sign-white p-3 text-center">
+              <Gauge value={Math.round((labsCompleted(p) / 6) * 100)} size={96} label="Test Track labs" />
+              <Link href="/test-track/" className="mt-1 block text-sm font-semibold">Labs {labsCompleted(p)}/6</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-3xl">Skills radar</h2>
+          <div className="mt-5"><SkillsRadar p={p} /></div>
+        </div>
+      </section>
+
+      <section id="pit-stop" className="mt-14" aria-labelledby="pit-h">
+        <h2 id="pit-h" className="text-3xl">Pit Stop reviews</h2>
+        <p className="mt-1 max-w-[62ch] text-ink-soft">Questions you missed come back after 1, then 3, then 7 days. Spacing reviews out helps you remember. On-time reviews earn 30 miles.</p>
+        {dueQuestions.length === 0 ? (
+          <p className="mt-4 rounded-md bg-paper-2 px-4 py-3">No reviews due right now. {p.review.length > 0 ? `${p.review.length} scheduled for later.` : "Missed questions will show up here."}</p>
+        ) : (
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {dueQuestions.map(({ q, lesson }, i) => (
+              <div key={q.id}>
+                <p className="mb-2 text-sm text-ink-soft">From Lesson {lesson.id}, {lesson.title}</p>
+                <QuestionCard q={q} number={i + 1} onAttempt={(correct, revealed) => dispatch({ type: "review", questionId: q.id, correct: correct && !revealed })} />
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-14" aria-labelledby="badges-h">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="badges-h" className="text-3xl">Badge wall</h2>
+          <p className="text-ink-soft">{earned.size} of {BADGES.length} earned. Sign shape tells you the kind: diamond concept, rectangle tool, octagon ethics, shield lab, pennant streak.</p>
+        </div>
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {BADGES.map((b) => {
+            const got = earned.has(b.id);
+            return (
+              <li key={b.id} className="flex flex-col items-center rounded-lg border border-rule bg-sign-white p-3 text-center">
+                <Sign shape={b.shape} lines={b.signText} gold={b.gold} locked={!got} size={84} label={`${b.name}${got ? "" : " (locked)"}`} />
+                <p className="mt-2 font-display text-[0.95rem] font-extrabold leading-tight">{b.name}</p>
+                <p className="mt-1 text-sm text-ink-soft">{got ? b.why : <Link href={b.href}>How to earn it</Link>}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="mt-14 grid gap-8 border-t border-rule pt-10 lg:grid-cols-2" aria-labelledby="move-h">
+        <div>
+          <h2 id="move-h" className="text-3xl">Move to another device</h2>
+          <p className="mt-2 max-w-[56ch] text-ink-soft">There are no accounts, so your progress lives in this browser. Make a code, then paste it into the Garage on another device. It contains only course progress.</p>
+          <button type="button" onClick={makeCode} className="btn btn-secondary mt-4">Make my export code</button>
+          {code && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto]">
+              <label className="block">
+                <span className="text-sm font-semibold">Your code (copy all of it)</span>
+                <textarea readOnly className="field mt-1 font-code text-base sm:text-sm" value={code} onFocus={(e) => e.currentTarget.select()} />
+                <button type="button" className="btn btn-quiet btn-sm mt-2" onClick={() => navigator.clipboard?.writeText(code)}>Copy code</button>
+              </label>
+              {qr && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={qr} alt="QR code of your export code; scan it on another device" width={160} height={160} className="rounded-md border-2 border-ink" />
+              )}
+            </div>
+          )}
+          <label className="mt-6 block">
+            <span className="text-sm font-semibold">Paste a code to import</span>
+            <textarea className="field mt-1 font-code text-base sm:text-sm" value={importText} onChange={(e) => setImportText(e.target.value)} placeholder="LTL1-..." />
+          </label>
+          <button type="button" className="btn btn-primary btn-sm mt-2" onClick={doImport} disabled={!importText.trim()}>Import progress</button>
+          {importMsg && <p className="mt-2" aria-live="polite">{importMsg}</p>}
+        </div>
+        <div>
+          <h2 className="text-3xl">Start over</h2>
+          <p className="mt-2 max-w-[56ch] text-ink-soft">Resetting clears all miles, badges and answers on this device. Make an export code first if you might want them back.</p>
+          {!confirmReset ? (
+            <button type="button" onClick={() => setConfirmReset(true)} className="btn btn-quiet mt-4">Reset progress</button>
+          ) : (
+            <div className="mt-4 rounded-md border-2 border-red bg-red-tint p-4" role="alert">
+              <p className="font-semibold">Erase all progress on this device? This can&apos;t be undone.</p>
+              <div className="mt-3 flex gap-2">
+                <button type="button" className="btn btn-sm bg-red text-sign-white hover:bg-asphalt" onClick={() => { reset(); setConfirmReset(false); }}>Yes, erase it</button>
+                <button type="button" className="btn btn-quiet btn-sm" onClick={() => setConfirmReset(false)}>Keep my progress</button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

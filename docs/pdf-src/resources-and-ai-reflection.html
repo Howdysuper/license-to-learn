@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Resources and AI Reflection</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Resources and AI Reflection</h1>
+<p class="meta">License to Learn: AI driver's ed for high school. TSA High School Webmaster, 2026-27. Team ID pending.</p>
+<div class="draft">DRAFT. Prepared from the build log on December 22, 2026 so the team has an accurate starting point. Before submission the team must rewrite it in their own words, add their own decisions and reflections, and keep it to 4 pages.</div>
+
+<h2>1. Summary</h2>
+<p>License to Learn is a static AI-literacy portal built around a driver's-ed metaphor: three modules (how AI works, practical techniques, ethical use), six in-browser labs, four toolkit tools, a Road Test and a printable AI license. Generative AI is permitted in this event with disclosure. We used an AI coding assistant heavily: it wrote most of the code and drafted lesson text from our research and design plan. Our rule: <strong>AI assisted; humans decided, verified, and can explain every line.</strong></p>
+
+<h2>2. Tools used</h2>
+<table><tr><th>Tool (date)</th><th>Purpose</th><th>Part of the site</th><th>Human verification step</th></tr>
+<tr><td>Claude (Anthropic) in Claude Code, Dec 2026</td><td>Wrote code; drafted lessons, quiz items, glossary and lab scenarios from our plan</td><td>Whole site</td><td>Team reviews every file, runs the unit tests, rewrites lessons in student voice, checks every statistic at its source</td></tr>
+<tr><td>21st.dev component catalog (MCP)</td><td>Found an accessible command-palette component</td><td>Ctrl+K search</td><td>Rewritten to our tokens; team to test with keyboard</td></tr>
+<tr><td>Design-guidance skills and Better Design review rules</td><td>Checklists for typography, color, accessibility and anti-template design</td><td>Visual system</td><td>Team compares against the playbook brand and WCAG 2.2</td></tr>
+<tr><td>Open-source component (Sliding Number from Motion Primitives)</td><td>Odometer digits</td><td>Garage</td><td>Adapted, credited on the References page</td></tr>
+<tr><td>TensorFlow.js + MobileNet (non-generative AI)</td><td>Real image model for Lab L1</td><td>Teach a Machine</td><td>Built-in sample images and a fallback if the model can't load; team to test with a camera</td></tr>
+<tr><td>Vitest, browser testing (non-AI)</td><td>Unit tests for progress rules, decoder table, citations, lab math</td><td>Engine and tools</td><td>Tests must pass before every deploy</td></tr></table>
+
+<h2>3. How AI shaped decisions (with before/after)</h2>
+<ul>
+<li><strong>No live chatbot.</strong> A chatbot on an AI site is tempting, but it needs a server and an API key, costs money, raises privacy issues and could break after the submission freeze. We built the Prompt Gym as a deterministic rubric engine instead, so every judge sees identical results offline.</li>
+<li><strong>Synthetic and drawn data.</strong> Instead of photos we would need permission for, Lab L1 uses shapes drawn by code, Lab L2 trains on digits drawn by code in the browser, and the Bias Garage uses clearly labeled synthetic applicants.</li>
+<li><strong>Deepfake lab without fake images.</strong> We chose written scenarios focused on provenance and lateral reading rather than generating realistic fake images, which teaches the more reliable skill and avoids creating misleading media.</li>
+<li><strong>Caught and fixed:</strong> an early version let the "break it" step of Lab L1 count toward the goal, and a citation-detective badge could be earned without catching both fake citations. Both were fixed after review. <em>[Team: add your own examples here.]</em></li>
+</ul>
+
+<h2>4. Where we chose not to use AI</h2>
+<p><em>[Team to complete honestly: for example, final lesson wording, user-testing analysis, interview preparation.]</em> Statistics must be verified at the original source by a team member, not by AI.</p>
+
+<h2>5. Ethical reasoning</h2>
+<ul>
+<li><strong>Privacy:</strong> no accounts, no analytics, no uploads; progress and notes stay in the browser; webcam frames never leave the device.</li>
+<li><strong>Bias:</strong> synthetic data only; the Bias Garage shows that removing a sensitive column is not enough when proxies remain.</li>
+<li><strong>Accuracy:</strong> every statistic links to a reference entry; the Next-Word Engine states that it is a toy model.</li>
+<li><strong>Accessibility:</strong> WCAG 2.2 AA target, keyboard alternatives, read-aloud, dyslexia font and reduced motion.</li>
+<li><strong>Copyright:</strong> only original or openly licensed assets; no photographs.</li>
+<li><strong>Environment:</strong> a static site with small models; TensorFlow.js loads only on the one lab page that needs it.</li>
+</ul>
+
+<h2>6. What we learned</h2>
+<p><em>[Team to write: where AI saved time, where it was wrong, and how your own AI habits changed. Tie it back to the AI learning paradox.]</em></p>
+</body></html>

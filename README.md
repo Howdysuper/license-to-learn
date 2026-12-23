@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# License to Learn
 
-## Getting Started
+AI driver's ed for grades 9 to 12: three modules (18 lessons), six in-browser labs, four study tools, a Road Test and a printable AI license. Built for the 2026-27 TSA High School Webmaster event.
 
-First, run the development server:
+The site is fully static: no server, database, login, analytics or API keys. Progress is saved in the visitor's browser.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm test         # unit tests: progress rules, lab math, citations, content links
+npm run lint
+npm run build    # writes the finished site to out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Folder | What it holds |
+| --- | --- |
+| `app/` | Pages (Next.js App Router) and `globals.css` (design tokens) |
+| `content/` | Lessons, glossary, references, badges, Road Test bank, Policy Decoder table |
+| `components/` | Header and search, lesson view, widgets, labs, Garage, road signs |
+| `lib/progress/` | Progress model, rules (miles, stages, badges, streaks), storage, export codes |
+| `lib/labs/` | Lab algorithms: n-gram model, logistic regression, digit recognizer, kNN, bias lab |
+| `docs/pdf-src/` | HTML sources for the two PDFs in `public/pdf/` (open in Chrome and print to PDF) |
+| `scripts/` | Post-build step that fixes prefetch file names when building on Windows |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+```bash
+npm run build
+npx netlify-cli deploy --prod --dir out --no-build --site <site id>
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Before submission
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Set the real TSA team ID: `teamId` in `lib/site.ts`, and in both files in `docs/pdf-src/`.
+2. Replace `public/pdf/student-copyright-checklist.pdf` with the completed official TSA form.
+3. Rewrite the Resources and AI Reflection in the team's own words (4 pages at most) and re-print it.
+4. Run user testing and add the results to the About page.
+5. Do the manual keyboard, screen-reader, Safari and iPad checks, then update the Accessibility page.
