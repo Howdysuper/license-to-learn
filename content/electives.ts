@@ -57,9 +57,9 @@ export const ELECTIVES: Elective[] = [
       },
     ],
     check: [
-      { id: "E1-a", prompt: "How does AI usually change a job first?", options: ["It replaces the whole job overnight", "It changes some tasks inside the job", "It has no effect on any job", "It only affects tech jobs"], answer: 1, why: "Jobs are bundles of tasks; AI usually changes some tasks first." },
-      { id: "E1-b", prompt: "Which skill becomes more valuable as AI spreads?", options: ["Memorizing phone numbers", "Judgment about when an answer is wrong", "Typing speed only", "Avoiding all technology"], answer: 1, why: "Judgment is what lets people direct and check AI." },
-      { id: "E1-c", prompt: "Why does domain expertise still matter?", options: ["AI never makes mistakes", "You need real knowledge of a field to spot AI errors in it", "Experts don't use AI", "It doesn't matter anymore"], answer: 1, why: "Only someone who knows the field can tell when AI output is subtly wrong." },
+      { id: "E1-a", prompt: "A clinic buys AI that reads X-rays. What is most likely to change first for the radiologist?", options: ["Who is to blame when a scan is misread", "Which scans they look at first each day", "Whether patients need X-rays any longer", "Whether the clinic still needs a doctor"], answer: 1, why: "AI usually changes tasks inside a job before it changes the job." },
+      { id: "E1-b", prompt: "You can practice one skill this year. Which gains the most value as AI spreads?", options: ["Spotting when an answer in your field is wrong", "Memorizing prompts that work in one chatbot", "Doing by hand what a calculator does quickly", "Typing so fast that you can keep up with AI"], answer: 0, why: "Judgment and real knowledge are what let you direct and check AI." },
+      { id: "E1-c", prompt: "A lawyer uses AI to find past cases. What must the lawyer still do?", options: ["Use only the cases that sound the newest", "Read each case to confirm that it is real", "Ask the AI to promise that each is real", "Cite the AI and let the judge check them"], answer: 1, why: "AI has put made-up cases into real court filings. The person who files is responsible." },
     ],
   },
   {
@@ -97,9 +97,9 @@ export const ELECTIVES: Elective[] = [
       },
     ],
     check: [
-      { id: "E2-a", prompt: "According to the U.S. Copyright Office, purely AI-generated images are...", options: ["Owned by whoever typed the prompt", "Not protected by copyright", "Owned by the government", "Protected for 100 years"], answer: 1, why: "Copyright needs a human author; purely AI output is not protected." },
-      { id: "E2-b", prompt: "What's a responsible way to use AI for a poster project?", options: ["Generate the whole poster and sign your name", "Use AI for a mood board, design the poster yourself and label any AI parts", "Copy a famous artist's style and claim it", "Use a classmate's face without asking"], answer: 1, why: "You keep the creative decisions and disclose AI-made parts." },
-      { id: "E2-c", prompt: "Where do your creative choices matter most?", options: ["Nowhere; AI decides", "Choosing ideas, editing and deciding why", "Only in the file name", "Only in the font size"], answer: 1, why: "Selection, arrangement and editing are where your voice and authorship live." },
+      { id: "E2-a", prompt: "You type one prompt and sell the AI image as a print. Someone copies it. What is likely true in the United States?", options: ["The first person to sell it owns the image", "You own it, because you typed the prompt", "You may have no copyright in it to enforce", "The AI owns it, because it made the image"], answer: 2, why: "The U.S. Copyright Office says purely AI-generated material is not protected." },
+      { id: "E2-b", prompt: "You used an AI background in a poster for a contest that restricts AI. What should you do?", options: ["Check the contest rules and label that part", "Enter it, because you made the rest yourself", "Blur the background, so it looks handmade", "Enter it, and mention AI only if you win"], answer: 0, why: "Rules differ, and hiding the AI part is the real problem." },
+      { id: "E2-c", prompt: "You want help with a song and still want it to be yours. Which use fits?", options: ["Ask for the lyrics, then change one line", "Ask for a song in a living artist's style", "Ask for a full song, then add your name", "Ask for 12 titles, then write it yourself"], answer: 3, why: "Use AI to explore ideas early. Keep the creative choices for yourself." },
     ],
   },
 ];
