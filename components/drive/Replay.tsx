@@ -21,7 +21,7 @@ export function Morning({ night, result, log, onDone }: { night: Night; result: 
   const notes = night.writing.reading.filter((f) => marks.includes(f.id));
   return (
     <div className="p-5 sm:p-8">
-      <h2 ref={heading} tabIndex={-1} className="font-display text-2xl font-extrabold outline-none">{scene.who}</h2>
+      <h2 ref={heading} tabIndex={-1} className="font-display text-2xl font-extrabold">{scene.who}</h2>
       <p key={i} className="animate-rise mt-3 max-w-[56ch] text-xl leading-relaxed">{scene.text}</p>
       {i === 0 && (
         <div className="mt-5 max-w-md rounded-md border-2 border-ink bg-[repeating-linear-gradient(var(--sign-white)_0_1.9rem,var(--route-blue-tint)_1.9rem_2rem)] p-4 leading-8">
@@ -54,11 +54,13 @@ function Route({ points }: { points: Result["points"] }) {
           </li>
         ))}
       </ol>
-      <div className="relative h-12 bg-asphalt">
+      <div className="relative h-12 overflow-hidden bg-asphalt">
         <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 bg-[linear-gradient(90deg,var(--bus-yellow)_0_24px,transparent_24px_48px)] bg-[length:48px_4px]" />
-        <svg viewBox="0 0 60 30" className="absolute top-1/2 h-8 w-16 -translate-x-1/2 -translate-y-1/2 transition-[left] duration-500" style={{ left: `${((Math.max(at, 0) + 0.5) / HABITS.length) * 100}%` }}>
-          <path d="M4 20 V13 q0 -3 3 -3 h8 l7 -7 h17 l8 7 h6 q3 0 3 3 v7 Z" fill="var(--bus-yellow)" stroke="var(--white-sign)" strokeWidth="1.5" /><circle cx="16" cy="21" r="5" fill="var(--asphalt)" stroke="var(--white-sign)" strokeWidth="2" /><circle cx="44" cy="21" r="5" fill="var(--asphalt)" stroke="var(--white-sign)" strokeWidth="2" />
-        </svg>
+        <div className="absolute inset-0 transition-transform duration-500" style={{ transform: `translateX(${((Math.max(at, 0) + 0.5) / HABITS.length) * 100}%)` }}>
+          <svg viewBox="0 0 60 30" className="absolute left-0 top-1/2 h-8 w-16 -translate-x-1/2 -translate-y-1/2">
+            <path d="M4 20 V13 q0 -3 3 -3 h8 l7 -7 h17 l8 7 h6 q3 0 3 3 v7 Z" fill="var(--bus-yellow)" stroke="var(--white-sign)" strokeWidth="1.5" /><circle cx="16" cy="21" r="5" fill="var(--asphalt)" stroke="var(--white-sign)" strokeWidth="2" /><circle cx="44" cy="21" r="5" fill="var(--asphalt)" stroke="var(--white-sign)" strokeWidth="2" />
+          </svg>
+        </div>
       </div>
     </div>
   );
@@ -70,7 +72,7 @@ export function Replay({ night, result, log, nextTitle, onNext, onRetry }: { nig
   const { points, total, crashes, passed } = result;
   return (
     <div className="p-5 sm:p-8">
-      <h2 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black outline-none">{passed ? "You passed The Drive" : crashes.length ? "You crashed" : "Not this time"}</h2>
+      <h2 ref={heading} tabIndex={-1} className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black">{passed ? "You passed The Drive" : crashes.length ? "You crashed" : "Not this time"}</h2>
       <p className="mt-2 max-w-[60ch] text-lg">
         {total} of 12 points. {passed ? `Nobody told you what was being graded, and you did it anyway.${Object.values(points).includes(0) ? " The gray sign is one you drove past." : ""}` : crashes.length ? `${crashes.includes("protect") ? "You sent a chatbot someone's private details. " : ""}${crashes.includes("truth") ? "You used help your class doesn't allow, and left it off the form. " : ""}Either one ends the test, whatever your score.` : `You need ${PASS}. The gray signs are the ones you drove past.`}
       </p>

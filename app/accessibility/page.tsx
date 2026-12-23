@@ -28,7 +28,7 @@ export default function AccessibilityPage() {
         <section aria-labelledby="limits-h">
           <h2 id="limits-h" className="text-3xl">Known limitations</h2>
           <ul className="prose-road mt-4 list-disc text-lg">
-            <li>Lab L2 asks you to draw a digit with a mouse, finger or stylus. There is no keyboard way to draw; the lesson content and other labs cover the same ideas.</li>
+            <li>Lab L2 asks you to draw a digit with a mouse, finger or stylus. Without a pointer you can use the printed digits and place dots with buttons.</li>
             <li>The optional webcam in Lab L1 needs camera permission; the built-in sample images work without it.</li>
             <li>Read-aloud depends on your browser&apos;s speech voices.</li>
           </ul>

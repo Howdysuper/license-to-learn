@@ -82,7 +82,7 @@ export function Drive() {
           <div className="grid gap-x-6 gap-y-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:grid-rows-[auto_1fr]">
             <div className="min-w-0">
               <p className="text-ink-soft">{night.title}, {at + 1} of 5</p>
-              <h2 ref={heading} tabIndex={-1} className="mt-1 max-w-[32ch] font-display text-[clamp(1.4rem,2.6vw,2rem)] font-extrabold leading-tight outline-none">{info.title}</h2>
+              <h2 ref={heading} tabIndex={-1} className="mt-1 max-w-[32ch] font-display text-[clamp(1.4rem,2.6vw,2rem)] font-extrabold leading-tight">{info.title}</h2>
               <p className="mt-2 max-w-[62ch]">{info.sub}</p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><Backpack key={`${night.id}-${s.stop}`} night={night} s={s} act={act} /></div>

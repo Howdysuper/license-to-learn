@@ -32,6 +32,8 @@ export function BreakModel() {
   const [verdict, setVerdict] = useState<Verdict>("same");
   const [erasing, setErasing] = useState(false);
   const [wins, setWins] = useState<Win[]>([]);
+  const [dots, setDots] = useState<string[]>([]); // dots placed on the current digit
+  const [spent, setSpent] = useState<string[]>([]); // dots that already won once, so three wins take three ideas
   const dispatch = useProgress((s) => s.dispatch);
 
   const context = () => canvasRef.current!.getContext("2d", { willReadFrequently: true })!;
@@ -61,7 +63,7 @@ export function BreakModel() {
   const locked = !model || digit === null || won || (finished && !original);
 
   /** Read the canvas again after any change to it. */
-  const reread = () => {
+  const reread = (placed?: string) => {
     if (!model || digit === null || !canvasRef.current) return;
     const v = normalize(canvasRef.current);
     const p = v ? predict(model, v) : null;
@@ -76,6 +78,7 @@ export function BreakModel() {
       const win = { digit, said: topOf(p), conf: Math.max(...p), changed: share, before: original.url, after: canvasRef.current.toDataURL() };
       const next = [...wins, win].slice(0, GOAL);
       setWins(next);
+      setSpent([...spent, ...dots, ...(placed ? [placed] : [])]);
       dispatch({ type: "lab", labId: "break-the-model", score: next.length, goalReached: next.length >= GOAL });
     }
   };
@@ -120,6 +123,7 @@ export function BreakModel() {
     setChanged(0);
     setVerdict("same");
     setErasing(false);
+    setDots([]);
   };
   const print = () => {
     printDigit(context(), digit!);
@@ -132,6 +136,7 @@ export function BreakModel() {
   const undo = () => {
     if (!original) return;
     context().putImageData(original.pixels, 0, 0);
+    setDots([]);
     reread();
   };
 
@@ -214,8 +219,9 @@ export function BreakModel() {
                 <div className="mt-1 h-3 overflow-hidden rounded-sm bg-paper-3" aria-hidden><div className={cx("h-full origin-left", changed > CHANGE_LIMIT ? "bg-red" : "bg-green")} style={{ transform: `scaleX(${Math.min(1, changed / CHANGE_LIMIT)})` }} /></div>
                 <p className="mt-3 text-sm font-semibold">Draw on it, or drop a stray dot:</p>
                 <div className="mt-1 flex flex-wrap gap-2">
-                  {DOTS.map(([name, x, y]) => <button key={name} type="button" className="btn btn-quiet btn-sm" onClick={() => { stroke({ x, y }, { x, y }, false); reread(); }}>{name}</button>)}
+                  {DOTS.map(([name, x, y]) => <button key={name} type="button" className="btn btn-quiet btn-sm" disabled={spent.includes(name)} onClick={() => { stroke({ x, y }, { x, y }, false); setDots([...dots, name]); reread(name); }}>{name}</button>)}
                 </div>
+                {spent.length > 0 && <p className="mt-2 text-sm text-ink-soft">A spot that has worked once is used up. Find another weak point.</p>}
               </div>
             )}
             {won && !finished && <button type="button" className="btn btn-primary mt-3" onClick={() => begin(null)}>Break another digit</button>}

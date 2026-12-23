@@ -70,7 +70,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
 
       <div id="lesson-body" className="container-road mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
         <div className="min-w-0">
-          <section aria-labelledby="hook-h" className="border-l-[6px] border-yellow bg-sign-white px-6 py-5">
+          <section aria-labelledby="hook-h" className="border-l-[0.375rem] border-yellow bg-sign-white px-6 py-5">
             <h2 id="hook-h" className="text-base font-bold text-ink-soft">The question</h2>
             <p className="mt-1 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-extrabold leading-snug">{l.hook}</p>
           </section>

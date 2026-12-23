@@ -11,6 +11,7 @@ import { cx } from "@/lib/site";
 type Turn = { checks: CheckId[]; answer: Answer | null };
 type Summary = { right: number; firstCheck: number };
 
+const PASS = 8; // always giving the same answer gets 4
 const nameOf = (a: Answer) => ANSWERS.find((x) => x.id === a)!.label;
 
 function summarize(posts: Post[], turns: Turn[]): Summary {
@@ -90,10 +91,12 @@ export function SpotFakeLab() {
   const dispatch = useProgress((s) => s.dispatch);
   const [result, setResult] = useState<Summary | null>(null);
   const [guideRead, setGuideRead] = useState(false);
+  const [round, setRound] = useState(0);
+  const enough = result !== null && result.right >= PASS;
   const tally = CHECKS.map((c) => ({ ...c, n: POSTS.filter((p) => p.settles.includes(c.id)).length })).sort((a, b) => b.n - a.n);
   const complete = () => {
     setGuideRead(true);
-    if (result) dispatch({ type: "lab", labId: "spot-the-fake", score: Math.round((result.right / POSTS.length) * 100), goalReached: true });
+    if (enough) dispatch({ type: "lab", labId: "spot-the-fake", score: Math.round((result.right / POSTS.length) * 100), goalReached: true });
   };
   return (
     <LabShell
@@ -109,7 +112,7 @@ export function SpotFakeLab() {
         </>
       }
     >
-      <Deck posts={POSTS} onFinish={setResult} />
+      <Deck key={round} posts={POSTS} onFinish={setResult} />
       {result && (
         <section className="mt-6 rounded-lg border-2 border-ink bg-yellow-tint p-5" aria-labelledby="guide-h">
           <h2 id="guide-h" className="text-2xl">Which checks settled the 12 posts?</h2>
@@ -123,7 +126,14 @@ export function SpotFakeLab() {
             ))}
           </ul>
           <p className="mt-4 max-w-[62ch]">Pause when a post is built to shock you, then check in that order. And never accuse a person because of an AI detector or a writing style.</p>
-          <button type="button" className="btn btn-primary mt-4" onClick={complete} disabled={guideRead}>{guideRead ? "Lab complete" : "Got it, finish the lab"}</button>
+          {enough ? (
+            <button type="button" className="btn btn-primary mt-4" onClick={complete} disabled={guideRead}>{guideRead ? "Lab complete" : "Got it, finish the lab"}</button>
+          ) : (
+            <>
+              <p className="mt-4 font-semibold">You got {result.right} right. You need {PASS} of 12 to finish the lab.</p>
+              <button type="button" className="btn btn-primary mt-3" onClick={() => { setResult(null); setRound(round + 1); }}>Try the posts again</button>
+            </>
+          )}
         </section>
       )}
     </LabShell>

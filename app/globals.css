@@ -304,6 +304,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--guide-green); 
 }
 
 /* prose rhythm for lessons and long pages */
+ul.prose-road { padding-left: 1.4rem; }
 .prose-road > * + * { margin-top: 1em; }
 .prose-road h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 1.6em; }
 .prose-road h3 { font-size: 1.3rem; margin-top: 1.4em; }
