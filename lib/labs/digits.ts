@@ -65,6 +65,45 @@ function drawDigit(digit: number, rand: () => number): HTMLCanvasElement {
   return c;
 }
 
+/** The most a student may change a drawing (share of its ink) and still call it the same digit. */
+export const CHANGE_LIMIT = 0.15;
+
+export type Verdict = "same" | "too-much" | "unsure" | "fooled";
+
+/**
+ * Did a small change fool the model? The model must have read the original correctly, so claiming a different
+ * digit can't win, and the change must be small, so drawing a new digit on top can't win either.
+ */
+export function judgeChange(digit: number, before: number[], after: number[], changed: number): Verdict {
+  const top = (p: number[]) => p.indexOf(Math.max(...p));
+  if (top(before) !== digit || top(after) === digit) return "same";
+  if (changed > CHANGE_LIMIT) return "too-much";
+  return after[top(after)] >= 0.5 ? "fooled" : "unsure";
+}
+
+/** Changed pixels as a share of the original drawing's ink. Both are RGBA pixels of the same size. */
+export function changedShare(before: ArrayLike<number>, after: ArrayLike<number>): number {
+  let ink = 0;
+  let diff = 0;
+  for (let i = 0; i < before.length; i += 4) {
+    if (before[i] < 128) ink++;
+    if (before[i] < 128 !== after[i] < 128) diff++;
+  }
+  return ink ? diff / ink : 1;
+}
+
+/** Draws a clean printed digit, for anyone who can't or doesn't want to draw one. */
+export function printDigit(ctx: CanvasRenderingContext2D, digit: number) {
+  const S = ctx.canvas.width;
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, S, S);
+  ctx.fillStyle = "#000";
+  ctx.font = `${S * 0.68}px Verdana, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(digit), S / 2, S / 2 + S * 0.03);
+}
+
 export type SoftmaxModel = { W: Float32Array; classes: number; dim: number };
 
 export function softmax(z: number[]) {

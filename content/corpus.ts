@@ -1,18 +1,22 @@
-// content/corpus.ts: original school-life sentences written by the team for the Next-Word Engine (Lab L3).
+// content/corpus.ts: original school and driving sentences written for the Next-Word Engine (Lab L3).
 // The trigram model counts which word follows each pair of words in these sentences. Nothing here is copied.
 export const CORPUS = `
-The student opened the book and started reading the first chapter.
-The student opened the book to the page about cells.
-The student opened the door and walked into the classroom.
-The student opened the laptop and logged in to check the assignment.
-The student opened the locker and grabbed a pencil.
-The student opened the book before the bell rang.
-The student opened the window because the room was warm.
-The student opened the laptop to finish the lab report.
-The student opened the door for the teacher.
-The student opened the book and took careful notes.
-The student opened the fridge and found a cold sandwich.
-The student opened the folder and found the missing homework.
+The light turned green and the bus pulled out.
+The light turned green and the driver waved us across.
+The light turned green so we crossed the street.
+The light turned green before I finished my sentence.
+The light turned green and nobody moved for a second.
+The light turned green as the rain stopped.
+The light turned red and the bus stopped.
+The light turned red so we waited on the corner.
+The light turned red just as we got close.
+The light turned red and I checked my mirrors.
+The light turned yellow and my instructor said slow down.
+The light turned yellow so the driver slowed down.
+The light turned yellow a moment too soon.
+The light turned off when we left the lab.
+The light turned on and the class cheered.
+The light turned blue when we added the filter in science class.
 The teacher opened the door and smiled at the class.
 The teacher opened the laptop and showed a short video.
 The teacher asked the class to read the next chapter.
@@ -197,8 +201,9 @@ I got a bad grade on the quiz so I studied more.
 I got the answer right on the second try.
 The second try was easier because I learned from my mistake.
 Mistakes help you learn if you look at them.
-The student opened the notebook and drew a map.
-The student opened the notebook to a blank page.
 The student closed the book and went to lunch.
 The student closed the laptop when the bell rang.
 `;
+
+/** How many sentences the model has read. Pages use this number, so the text can't drift from the data. */
+export const SENTENCE_COUNT = CORPUS.trim().split("\n").length;

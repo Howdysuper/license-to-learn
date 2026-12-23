@@ -2,7 +2,11 @@
 import { describe, expect, it } from "vitest";
 import { runBiasLab } from "@/lib/labs/bias";
 import { buildModel, generate, nextProbs, seeded, applyTemperature } from "@/lib/labs/ngram";
-import { CORPUS } from "@/content/corpus";
+import { CORPUS, SENTENCE_COUNT } from "@/content/corpus";
+import { ANSWERS, POSTS } from "@/content/posts";
+import { CHANGE_LIMIT, changedShare, judgeChange } from "@/lib/labs/digits";
+import { argmax, carelessHelper, knnPredict } from "@/lib/labs/knn";
+import { outlineFeatures } from "@/lib/labs/shapes";
 import { logLoss, train } from "@/lib/labs/logreg";
 import { scorePrompt, GYM_TASKS, taskPassed } from "@/lib/labs/craft";
 import { apa, mla, disclosure } from "@/lib/tools/citation";
@@ -12,25 +16,94 @@ import { REFERENCES, refById, shortCite } from "@/content/references";
 import { termById } from "@/content/glossary";
 import { ALL_LESSONS } from "@/content/lessons";
 
+const START = { useZip: true, shareGroup2: 0.15, fairLabels: false };
+
 describe("bias lab", () => {
-  it("starts unfair and can be fixed below a 5-point gap", () => {
-    const start = runBiasLab({ useZip: true, shareGroup2: 0.15, fairLabels: false });
-    console.log("start", start);
-    expect(start.gap).toBeGreaterThan(20);
-    const noZip = runBiasLab({ useZip: false, shareGroup2: 0.15, fairLabels: false });
-    console.log("noZip", noZip);
-    const fair = runBiasLab({ useZip: true, shareGroup2: 0.5, fairLabels: true });
-    console.log("fair", fair);
-    expect(Math.min(noZip.gap, fair.gap)).toBeLessThan(5);
+  it("adding more Group 2 students does not close the gap, because the old decisions are still unfair", () => {
+    const gaps = [0.15, 0.3, 0.5].map((shareGroup2) => runBiasLab({ ...START, shareGroup2 }).gap);
+    expect(gaps).toEqual([37, 37, 37]);
+    expect(runBiasLab(START)).toMatchObject({ rate1: 63, rate2: 26 }); // the numbers quoted in the lab
+  });
+  it("fixing the labels, or removing the zip-code proxy, does", () => {
+    expect(runBiasLab({ ...START, fairLabels: true }).gap).toBeLessThan(5);
+    expect(runBiasLab({ ...START, useZip: false }).gap).toBeLessThan(5);
+  });
+});
+
+/** Raw RGBA pixels of a random shape, so the backup model can be tested without a browser. */
+function shapePixels(cls: number, rand: () => number, n = 96): number[] {
+  const size = n * (0.18 + rand() * 0.2);
+  const cx = n * (0.4 + rand() * 0.2);
+  const cy = n * (0.4 + rand() * 0.2);
+  const t = rand() * Math.PI * 2;
+  const out: number[] = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = ((x - cx) * Math.cos(t) + (y - cy) * Math.sin(t)) / size;
+    const v = (-(x - cx) * Math.sin(t) + (y - cy) * Math.cos(t)) / size;
+    const inside = cls === 0 ? u * u + v * v < 1 : cls === 1 ? v < 0.75 && v > -1 + Math.abs(u) * (1.75 / 0.95) : Math.max(Math.abs(u), Math.abs(v)) < 0.85;
+    const speck = rand() * 14;
+    out.push(...(inside ? [30, 90, 168] : [247 - speck, 245 - speck, 240 - speck]), 255);
+  }
+  return out;
+}
+
+describe("teach a machine", () => {
+  const sample = (cls: number, rand: () => number) => ({ vec: outlineFeatures(shapePixels(cls, rand), 96, 96), label: cls });
+  it("a careless helper drops accuracy below 75% every time, and only by changing labels", () => {
+    for (let seed = 1; seed <= 8; seed++) {
+      const rand = seeded(seed * 101);
+      const training = [0, 1, 2].flatMap((c) => Array.from({ length: 20 }, () => sample(c, rand)));
+      const test = Array.from({ length: 12 }, (_, i) => sample(i % 3, rand));
+      const accuracy = (examples: typeof training) => test.filter((t) => argmax(knnPredict(examples, t.vec, 3)) === t.label).length / test.length;
+      const bad = carelessHelper(training, 2, 1);
+      expect(bad.filter((e, i) => e.label !== training[i].label)).toHaveLength(18);
+      expect(bad.map((e) => e.vec)).toEqual(training.map((e) => e.vec));
+      expect(accuracy(training), `seed ${seed}`).toBeGreaterThanOrEqual(0.8);
+      expect(accuracy(bad), `seed ${seed}`).toBeLessThan(0.75);
+    }
+  });
+});
+
+describe("break the model", () => {
+  const says = (d: number, p: number) => Array.from({ length: 10 }, (_, i) => (i === d ? p : (1 - p) / 9));
+  it("can't be won by claiming a different digit", () => {
+    expect(judgeChange(8, says(3, 0.9), says(3, 0.9), 0)).toBe("same");
+  });
+  it("can't be won by drawing a new digit over the old one", () => {
+    expect(judgeChange(3, says(3, 0.9), says(8, 0.9), CHANGE_LIMIT + 0.01)).toBe("too-much");
+  });
+  it("is won by a small change that makes it wrong and sure", () => {
+    expect(judgeChange(3, says(3, 0.9), says(8, 0.7), 0.05)).toBe("fooled");
+    expect(judgeChange(3, says(3, 0.9), says(8, 0.4), 0.05)).toBe("unsure");
+  });
+  it("measures change as a share of the original ink", () => {
+    const px = (bits: number[]) => bits.flatMap((b) => [b ? 0 : 255, 0, 0, 255]);
+    expect(changedShare(px([1, 1, 1, 1, 0]), px([1, 1, 1, 0, 1]))).toBe(0.5);
+  });
+});
+
+describe("real or rendered", () => {
+  it("has four of each answer, and zooming in never settles a post", () => {
+    for (const a of ANSWERS) expect(POSTS.filter((p) => p.answer === a.id), a.id).toHaveLength(4);
+    expect(POSTS.find((p) => p.id === "flood")!.answer).toBe("misleading");
+    for (const p of POSTS) {
+      expect(p.settles.length, p.id).toBeGreaterThan(0);
+      expect(p.settles, p.id).not.toContain("zoom");
+    }
   });
 });
 
 describe("next-word engine", () => {
   const model = buildModel(CORPUS);
-  it("predicts book as the top word after 'the student opened the'", () => {
-    const { probs, source } = nextProbs(model, "The student opened the");
+  it("gives the odds that Lesson 1.5 quotes for 'the light turned'", () => {
+    const { probs, source } = nextProbs(model, "The light turned");
     expect(source).toBe("trigram");
-    expect(probs[0].word).toBe("book");
+    const example = ALL_LESSONS.find((l) => l.id === "1.5")!.example.body.join(" ");
+    for (const p of probs.slice(0, 3)) expect(example).toContain(`${p.word} ${Math.round(p.p * 100)}%`);
+    expect(probs.slice(0, 3).map((p) => p.word)).toEqual(["green", "red", "yellow"]);
+  });
+  it("counts its sentences instead of guessing", () => {
+    expect(SENTENCE_COUNT).toBe(new Set(CORPUS.trim().split("\n")).size);
   });
   it("temperature 0 is deterministic and probabilities sum to 1", () => {
     const a = generate(model, "The teacher", 8, 0, seeded(1)).join(" ");

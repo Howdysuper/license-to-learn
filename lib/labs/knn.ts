@@ -2,6 +2,9 @@
 // Each example is a list of numbers (an embedding). To classify a new one, find the k most similar examples
 // (cosine similarity) and let them vote. "Training" is just remembering examples, which is why it is instant.
 
+/** How many stored examples vote on each new image. */
+export const VOTES = 5;
+
 export type Example = { vec: Float32Array | number[]; label: number };
 
 function norm(v: ArrayLike<number>) {
@@ -17,7 +20,7 @@ export function cosine(a: ArrayLike<number>, b: ArrayLike<number>) {
 }
 
 /** Returns a confidence per class (share of the k votes, weighted by similarity). */
-export function knnPredict(examples: Example[], vec: ArrayLike<number>, classes: number, k = 3): number[] {
+export function knnPredict(examples: Example[], vec: ArrayLike<number>, classes: number, k = VOTES): number[] {
   const scores = new Array(classes).fill(0);
   if (!examples.length) return scores;
   const nearest = examples
@@ -34,3 +37,15 @@ export function knnPredict(examples: Example[], vec: ArrayLike<number>, classes:
 }
 
 export const argmax = (xs: number[]) => xs.reduce((best, x, i) => (x > xs[best] ? i : best), 0);
+
+/**
+ * The "careless helper" from Lab L1: relabels most of one class as another and leaves the pictures alone.
+ * 18 of 20 is on purpose. In 1,000 simulated labs per setting, 15 of 20 left accuracy above 75% in some runs;
+ * 18 of 20 with five votes brought it below 75% in all but a handful.
+ */
+export function carelessHelper<E extends Example>(examples: E[], from: number, to: number, share = 0.9): E[] {
+  const total = examples.filter((e) => e.label === from).length;
+  const flips = Math.ceil(total * share);
+  let seen = 0;
+  return examples.map((e) => (e.label === from && seen++ < flips ? { ...e, label: to } : e));
+}

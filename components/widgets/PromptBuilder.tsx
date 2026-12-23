@@ -21,8 +21,8 @@ export default function PromptBuilder() {
   const r = useMemo(() => scorePrompt(assembled), [assembled]);
 
   useEffect(() => {
-    if (r.score === 5) dispatch({ type: "flag", flag: "prompt-perfect" });
-  }, [r.score, dispatch]);
+    if (r.score === 5 && !r.doesWork) dispatch({ type: "flag", flag: "prompt-perfect" });
+  }, [r.score, r.doesWork, dispatch]);
 
   return (
     <div className="rounded-lg border-2 border-ink bg-sign-white p-4 sm:p-5">
@@ -53,6 +53,7 @@ export default function PromptBuilder() {
             </li>
           </ul>
           <p className="mt-3 font-display text-2xl font-black" aria-live="polite">{r.score}/5</p>
+          {r.doesWork && <p className="mt-1 rounded-md bg-red-tint px-3 py-2">{r.doesWork} Ask for a quiz, a hint or a critique instead.</p>}
           {r.tips[0] && assembled && <p className="mt-1 text-sm text-ink-soft">Tip: {r.tips[0]}</p>}
         </div>
       </div>

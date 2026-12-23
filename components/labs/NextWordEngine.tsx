@@ -16,7 +16,7 @@ type Props = {
   onWord?: (info: { word: string; rank: number; temperature: number; text: string; picked: boolean }) => void;
 };
 
-export function NextWordEngine({ variant = "mini", start = "The student opened the", onWord }: Props) {
+export function NextWordEngine({ variant = "mini", start = "The light turned", onWord }: Props) {
   const model = useMemo(() => getModel(), []);
   const [text, setText] = useState(start);
   const [temp, setTemp] = useState(variant === "hero" ? 0.8 : 1);

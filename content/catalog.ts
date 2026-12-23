@@ -68,11 +68,11 @@ export const ELECTIVES_META = [
 
 export const LABS = [
   { id: "teach-a-machine", code: "L1", title: "Teach a Machine", goal: "Train an image model to 80% accuracy", minutes: 8 },
-  { id: "break-the-model", code: "L2", title: "Break the Model", goal: "Fool a digit recognizer 3 times", minutes: 6 },
+  { id: "break-the-model", code: "L2", title: "Break the Model", goal: "Make a tiny change that breaks a digit reader, on 3 digits", minutes: 6 },
   { id: "next-word", code: "L3", title: "Next-Word Engine", goal: "Generate text and watch the odds", minutes: 6 },
-  { id: "spot-the-fake", code: "L4", title: "Real or Rendered?", goal: "Play 12 rounds and learn what really works", minutes: 8 },
+  { id: "spot-the-fake", code: "L4", title: "Real or Rendered?", goal: "Judge 12 posts and find out which checks really work", minutes: 8 },
   { id: "prompt-gym", code: "L5", title: "Prompt Gym", goal: "Coach 8 weak prompts into strong ones", minutes: 10 },
-  { id: "bias-lab", code: "L6", title: "Bias Garage", goal: "Shrink an unfair approval gap below 5 points", minutes: 8 },
+  { id: "bias-lab", code: "L6", title: "Bias Garage", goal: "Predict, test and explain what closes an unfair gap", minutes: 8 },
 ] as const;
 
 export const TOOLS = [

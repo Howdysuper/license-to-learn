@@ -21,8 +21,8 @@ export function PromptGym() {
   const passCount = passed.filter(Boolean).length;
 
   useEffect(() => {
-    if (r.score === 5) dispatch({ type: "flag", flag: "prompt-perfect" });
-  }, [r.score, dispatch]);
+    if (r.score === 5 && !r.doesWork) dispatch({ type: "flag", flag: "prompt-perfect" });
+  }, [r.score, r.doesWork, dispatch]);
   useEffect(() => {
     if (passCount > 0) dispatch({ type: "lab", labId: "prompt-gym", score: passCount, goalReached: passCount >= GOAL });
   }, [passCount, dispatch]);
@@ -37,7 +37,9 @@ export function PromptGym() {
       explain={
         <>
           <p>The gym doesn&apos;t use a chatbot. A small <strong>rubric engine</strong> looks for the five C.R.A.F.T. parts with word patterns: context words like &ldquo;I&apos;m in 10th grade,&rdquo; a role like &ldquo;act as a tutor,&rdquo; an action verb, a format, and a tone.</p>
-          <p>That&apos;s deliberate: no API keys, no cost, it works offline, and every student (and judge) sees the same results. The sample responses were written by the team to show the typical difference a strong prompt makes.</p>
+          <p>That&apos;s deliberate. There&apos;s no account, no cost, and the same prompt always gets the same score. The sample responses were written for this lab to show the typical difference a strong prompt makes.</p>
+          <p>Word patterns can be wrong. If the gym misses something you wrote, that&apos;s a real limit of rules people write by hand (Lesson 1.1).</p>
+          <p>A prompt can have all five parts and still ask the AI to do your homework. The gym fails those, whatever else they say.</p>
           <p>Tasks marked <em>learning boundary</em> also need a line like &ldquo;don&apos;t give me the answer,&rdquo; because those tasks are where AI most easily replaces your thinking.</p>
         </>
       }
@@ -71,7 +73,10 @@ export function PromptGym() {
               <span className={r.boundary ? "font-semibold" : "text-ink-soft"}>Learning boundary{task.needsBoundary ? " (required)" : " (optional)"}</span>
             </li>
             <li className="mt-2 font-display text-2xl font-black" aria-live="polite">{r.score}/5 {taskPassed(task, r) ? <span className="text-green">Passed</span> : null}</li>
-            {drafts[i] && r.tips[0] && <li className="text-sm text-ink-soft">Tip: {r.tips[0]}</li>}
+            {r.doesWork && <li className="rounded-md bg-red-tint px-3 py-2"><strong>Not yet.</strong> {r.doesWork} Ask for a quiz, a hint or a critique instead.</li>}
+            {!r.doesWork && r.score >= 4 && drafts[i] && !task.topic.test(drafts[i]) && <li className="rounded-md bg-paper-2 px-3 py-2">Good shape, but it isn&apos;t about this task yet.</li>}
+            {!r.doesWork && r.score >= 4 && task.needsBoundary && !r.boundary && <li className="rounded-md bg-paper-2 px-3 py-2">Add a learning boundary about the answer, like &ldquo;don&apos;t tell me until I try.&rdquo;</li>}
+            {drafts[i] && !r.doesWork && r.tips[0] && <li className="text-sm text-ink-soft">Tip: {r.tips[0]}</li>}
           </ul>
           <div>
             <div className="flex gap-2" role="tablist" aria-label="Sample responses">
