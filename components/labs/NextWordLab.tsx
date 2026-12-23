@@ -2,7 +2,9 @@
 // components/labs/NextWordLab.tsx: Lab L3, the Next-Word Engine. Build sentences word by word, compare temperatures,
 // and complete three experiments. Honesty note: this is a trigram model, a toy version of a real LLM.
 import { useEffect, useState } from "react";
+import { ForkRoad } from "@/components/road/ForkRoad";
 import { NextWordEngine } from "./NextWordEngine";
+import { TruthCheck } from "./TruthCheck";
 import { LabShell } from "./LabShell";
 import { SENTENCE_COUNT } from "@/content/corpus";
 import { useProgress } from "@/lib/progress/store";
@@ -12,6 +14,8 @@ const EXPERIMENTS = [
   { id: "high", text: "Generate a word at temperature 1.5 or higher (wild mode)." },
   { id: "pick", text: "Pick a word yourself that was NOT the model's top choice." },
 ];
+
+const EXTRAS = { Road: ForkRoad, Truth: TruthCheck };
 
 export function NextWordLab() {
   const [done, setDone] = useState<string[]>([]);
@@ -37,6 +41,7 @@ export function NextWordLab() {
     >
       <NextWordEngine
         variant="full"
+        extras={EXTRAS}
         onWord={({ rank, temperature, picked }) => {
           if (!picked && temperature <= 0.3) mark("low");
           if (!picked && temperature >= 1.5) mark("high");
@@ -53,7 +58,7 @@ export function NextWordLab() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-ink-soft">Tip: &ldquo;Predict next word&rdquo; samples at the current temperature. Clicking a word in the odds list picks it yourself.</p>
+        <p className="mt-3 text-sm text-ink-soft">Tip: &ldquo;Predict next word&rdquo; samples at the current temperature. To pick a word yourself, press its button. A wider road means better odds.</p>
       </section>
     </LabShell>
   );

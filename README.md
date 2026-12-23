@@ -9,7 +9,7 @@ The site is fully static: no server, database, login, analytics or API keys. Pro
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # questions, license rules, labs, prompts, The Drive, citations, links
+npm test         # questions, license rules, labs, prompts, The Drive, the road, citations, links
 npm run lint
 npm run build    # writes the finished site to out/
 ```
@@ -24,6 +24,8 @@ npm run build    # writes the finished site to out/
 | `lib/progress/` | Progress model, rules (miles, stages, badges, streaks), storage, export codes |
 | `lib/labs/` | Lab algorithms: n-gram model, logistic regression, digit recognizer, kNN, bias lab |
 | `lib/drive/`, `content/drive/` | The Drive: the scoring engine, and one data file for each night |
+| `components/road/` | The road: the 3D replay, the 3D fork in Lab L3 and their flat versions. Start with `docs/explain/road.md` |
+| `design/missed-sign/` | Three versions of one moment, for the team to compare and vote on |
 | `public/models/` | MobileNet v2 (Google, Apache 2.0), so Lab 1 needs no other server |
 | `docs/pdf-src/` | HTML sources for the two PDFs in `public/pdf/` (open in Chrome and print to PDF) |
 | `scripts/` | Post-build step that fixes prefetch file names when building on Windows |
@@ -37,6 +39,7 @@ npx netlify-cli deploy --prod --dir out --no-build --site <site id>
 
 ## Before submission
 
+0. Vote on the missed sign (`design/missed-sign/README.md`), and take turns with `docs/explain/road-quiz.md`.
 1. Set the real TSA team ID: `teamId` in `lib/site.ts`, and in both files in `docs/pdf-src/`.
 2. Replace `public/pdf/student-copyright-checklist.pdf` with the completed official TSA form.
 3. Rewrite the Resources and AI Reflection in the team's own words (4 pages at most) and re-print it.

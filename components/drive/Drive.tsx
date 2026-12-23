@@ -1,7 +1,7 @@
 "use client";
 // components/drive/Drive.tsx: runs The Drive. It keeps one thing, the log of what the student did, and works out every
 // screen from it. The score goes to the license only when the night is over.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { TUESDAY } from "@/content/drive/tuesday";
 import { THURSDAY } from "@/content/drive/thursday";
@@ -26,6 +26,8 @@ export function Drive() {
   const night = NIGHTS.find((n) => n.id === nightId) ?? TUESDAY;
   const other = NIGHTS.find((n) => n.id !== night.id)!;
   const s = play(night, log);
+  const morning = s.stop === "morning";
+  const result = useMemo(() => (morning ? score(night, log) : null), [morning, night, log]);
 
   useEffect(() => {
     if (!nightId) return;
@@ -41,11 +43,9 @@ export function Drive() {
   const act = (e: DriveEvent) => {
     if (s.stop !== "morning") setLog([...log, e]);
   };
-  // Saved when the replay opens, so the "+300 mi" message can't give away the result during the morning scenes.
-  const finish = () => {
-    const r = score(night, log);
-    dispatch({ type: "drive", night: night.id, score: r.total, passed: r.passed });
-    setReplay(true);
+  // Saved when morning comes in the replay (or the student leaves it), so "+300 mi" can't give away the ending.
+  const save = () => {
+    if (result) dispatch({ type: "drive", night: night.id, score: result.total, passed: result.passed });
   };
 
   if (!nightId) {
@@ -67,17 +67,16 @@ export function Drive() {
     );
   }
 
-  const morning = s.stop === "morning";
   const at = STOPS.indexOf(s.stop);
   const info = stopTitle(night, s);
-  const result = morning ? score(night, log) : null;
+  // The replay leaves the desk: it fills the page from edge to edge.
+  if (result && replay) return <div ref={top} className="-scroll-mt-[4.5rem]"><Replay key={night.id} night={night} result={result} log={log} nextTitle={other.title} onSave={save} onNext={() => start(other.id)} onRetry={() => start(night.id)} /></div>;
   return (
     <div ref={top} className="scroll-mt-28">
       <NightWindow stop={s.stop} time={morning ? "The next day" : clock(night, log)} />
       <div className="rounded-b-lg border-2 border-ink bg-paper">
         {result ? (
-          replay ? <Replay night={night} result={result} log={log} nextTitle={other.title} onNext={() => start(other.id)} onRetry={() => start(night.id)} />
-            : <Morning night={night} result={result} log={log} onDone={finish} />
+          <Morning night={night} result={result} log={log} onDone={() => setReplay(true)} />
         ) : (
           <div className="grid gap-x-6 gap-y-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:grid-rows-[auto_1fr]">
             <div className="min-w-0">
