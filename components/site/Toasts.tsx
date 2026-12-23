@@ -1,5 +1,6 @@
 "use client";
 // components/site/Toasts.tsx: announces miles, badges, stage changes and endorsements.
+// They appear at the top, under the header, so they never cover the buttons people are about to press.
 // Toasts sit in an aria-live region so screen readers hear rewards too; badges get the stamp animation.
 import { useEffect } from "react";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export function Toasts() {
   }, [toasts, dismiss]);
 
   return (
-    <div aria-live="polite" aria-atomic="false" className="no-print pointer-events-none fixed bottom-16 right-4 z-50 flex w-[min(22.5rem,calc(100vw-2rem))] flex-col gap-2">
+    <div aria-live="polite" aria-atomic="false" className="no-print pointer-events-none fixed right-4 top-[calc(var(--header-h)+0.75rem)] z-50 flex w-[min(22.5rem,calc(100vw-2rem))] flex-col gap-2">
       {toasts.slice(0, MAX_VISIBLE).map((t) => {
         let body: React.ReactNode;
         if (t.kind === "miles") {
@@ -56,7 +57,7 @@ export function Toasts() {
           body = <p className="font-display font-extrabold">Endorsement added: {t.endorsement}</p>;
         }
         return (
-          <div key={t.key} className="animate-rise pointer-events-auto relative rounded-md border-2 border-ink bg-sign-white p-3 pr-10 shadow-[4px_4px_0_var(--asphalt)]">
+          <div key={t.key} className="animate-rise pointer-events-auto relative rounded-md border-2 border-ink bg-sign-white p-3 pr-10 shadow-[0.25rem_0.25rem_0_var(--asphalt)]">
             {body}
             <button type="button" onClick={() => dismiss(t.key)} aria-label="Dismiss" className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-sm text-ink-soft hover:bg-paper-2 hover:text-ink">
               <X size={16} aria-hidden />

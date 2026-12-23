@@ -135,7 +135,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
             {l.sources.map((id) => {
               const r = refById(id);
               return r ? (
-                <li key={id}><Link href={`/references/#${id}`}>{shortCite(r)}</Link><span className="block text-ink-soft">{r.note.split(". ")[0]}.</span></li>
+                <li key={id}><Link href={`/references/#${id}`}>{shortCite(r)}</Link><span className="block text-ink-soft">{r.note.split(". ")[0].replace(/\.$/, "")}.</span></li>
               ) : null;
             })}
           </ul>

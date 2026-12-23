@@ -1,5 +1,6 @@
 // components/lesson/Diagram.tsx: one drawing per lesson where a picture explains more than the text, in the site's
 // road-sign style. Each has a caption and a text description, and every number comes from the lesson or the lab.
+import Link from "next/link";
 import type { Lesson } from "@/content/types";
 
 type Id = NonNullable<Lesson["diagram"]>;
@@ -30,8 +31,10 @@ const FORK = [
   { word: "yellow", pct: 19, y: 204, color: yellow },
   { word: "blue", pct: 6, y: 268, color: blue },
 ];
+/** Pixels of road for each percent. Every road uses the same number, so green really is about six times as wide as blue. */
+const ROAD = 1.5;
 
-const DIAGRAMS: Record<Id, { h: number; title: string; desc: string; caption: string; art: React.ReactNode }> = {
+const DIAGRAMS: Record<Id, { h: number; title: string; desc: string; caption: string; more?: { href: string; label: string }; art: React.ReactNode }> = {
   variety: {
     h: 330,
     title: "What the model studied and what it met",
@@ -69,11 +72,12 @@ const DIAGRAMS: Record<Id, { h: number; title: string; desc: string; caption: st
     title: "Next-word odds as a fork in the road",
     desc: `The words "The light turned" sit on a road that splits into four. The width of each road shows its odds: ${FORK.map((f) => `${f.word} ${f.pct} percent`).join(", ")}.`,
     caption: "Wider road, better odds. Low temperature always takes the widest one. High temperature sometimes takes the narrow one. No sign anywhere says which road is true.",
+    more: { href: "/test-track/next-word/", label: "Drive it in Lab L3" },
     art: (
       <>
-        {[...FORK].reverse().map((f) => <path key={f.word} d={`M150 156 C230 156 220 ${f.y} 306 ${f.y} H340`} fill="none" stroke={ink} strokeWidth={8 + f.pct} />)}
+        {[...FORK].reverse().map((f) => <path key={f.word} d={`M150 156 C230 156 220 ${f.y} 306 ${f.y} H340`} fill="none" stroke={ink} strokeWidth={f.pct * ROAD} />)}
         <rect x="0" y="128" width="160" height="56" fill={ink} />
-        {FORK.map((f) => <path key={f.word} d={`M150 156 C230 156 220 ${f.y} 306 ${f.y} H340`} fill="none" stroke={yellow} strokeWidth="2.5" strokeDasharray="10 9" />)}
+        {FORK.map((f) => <path key={f.word} d={`M150 156 C230 156 220 ${f.y} 306 ${f.y} H340`} fill="none" stroke={yellow} strokeWidth={f.pct > 10 ? 2.5 : 1.5} strokeDasharray="10 9" />)}
         <rect x="10" y="134" width="138" height="44" rx="6" fill={green} stroke={white} strokeWidth="2.5" /><T x={79} y={162} fill={white} size={16}>The light turned</T>
         {FORK.map((f) => <g key={f.word}><rect x="344" y={f.y - 21} width="126" height="42" rx="6" fill={f.color} {...S} /><T x={356} y={f.y + 6} anchor="start" fill={f.word === "yellow" ? ink : white}>{f.word}</T><T x={460} y={f.y + 6} anchor="end" fill={f.word === "yellow" ? ink : white}>{f.pct}%</T></g>)}
       </>
@@ -139,7 +143,7 @@ export function Diagram({ id }: { id: Id }) {
         <desc id={`dg-${id}-d`}>{d.desc}</desc>
         {d.art}
       </svg>
-      <figcaption className="mt-3 text-lg">{d.caption}</figcaption>
+      <figcaption className="mt-3 text-lg">{d.caption}{d.more && <> <Link href={d.more.href}>{d.more.label}</Link></>}</figcaption>
     </figure>
   );
 }

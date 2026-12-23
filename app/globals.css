@@ -28,6 +28,8 @@
   --placeholder: #6b717d;
   --white-sign: #fdfcf9;
   --sign-gold: #d9a520;
+  --sign-brown: #75500a;
+  --sign-unlit: #0e1015;
   --shimmer-a: rgb(255 201 60 / 0.2);
   --shimmer-b: rgb(30 90 168 / 0.16);
   --ink: var(--asphalt);
@@ -96,6 +98,7 @@
   --color-rule-strong: var(--rule-strong);
   --color-rule-dark: var(--rule-on-dark);
   --color-sign-white: var(--white-sign);
+  --color-sign-brown: var(--sign-brown);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-code: var(--font-code);
@@ -180,6 +183,8 @@ html[data-dyslexia="true"] h3 {
   padding-inline: clamp(var(--space-md), 4vw, var(--space-xl));
 }
 .measure { max-width: var(--measure); }
+/* a band that reaches both edges of the window from inside the page column */
+.full-bleed { margin-inline: calc(50% - 50vw); }
 
 .skip-link {
   position: absolute;

@@ -33,7 +33,7 @@ export function RouteMap({ p }: { p: Progress }) {
                             <circle cx="23" cy="16" r="3" fill="var(--white-sign)" />
                           </svg>
                         ) : (
-                          <span className={`grid h-7 w-7 place-items-center rounded-full border-2 font-code text-[0.7rem] font-bold ${done ? "border-white-sign bg-green text-sign-white" : "border-on-dark-soft bg-asphalt-2 text-on-dark"}`}>
+                          <span className={`grid h-7 w-7 place-items-center rounded-full border-2 font-code text-[0.7rem] font-bold ${done ? "border-sign-white bg-green text-sign-white" : "border-on-dark-soft bg-asphalt-2 text-on-dark"}`}>
                             {l.id.split(".")[1]}
                           </span>
                         )}
