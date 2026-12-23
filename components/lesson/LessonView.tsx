@@ -68,7 +68,7 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
             number={i + 1}
             onAttempt={(correct, revealed) => {
               dispatch({ type: "answer", lessonId, questionId: q.id, correct, revealed });
-              if (correct) setSolved((s) => (s.includes(q.id) ? s : [...s, q.id]));
+              if (correct && !revealed) setSolved((s) => (s.includes(q.id) ? s : [...s, q.id]));
             }}
           />
         ))}
@@ -76,7 +76,7 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
       {(alreadyDone || allSolved) && (
         <div className="animate-rise mt-6 rounded-lg border-2 border-green bg-green-tint p-5" aria-live="polite">
           <p className="font-display text-2xl font-black text-green">Lesson complete</p>
-          <p className="mt-1">Nice driving. Your miles and any badges are saved in your Garage.</p>
+          <p className="mt-1">Your miles and any badges are saved in your Garage.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {next && <Link href={next.href} className="btn btn-primary">{next.label}</Link>}
             <Link href="/garage/" className="btn btn-quiet">Open the Garage</Link>

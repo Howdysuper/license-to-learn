@@ -19,7 +19,7 @@ export function ContinueCard({ onDark = false }: { onDark?: boolean }) {
   if (!started) return null;
   const next = nextLesson((id) => !!p.lessons[id]?.done);
   const due = dueReviews(p, new Date()).length;
-  const target = p.lastVisited ?? (next ? { href: lessonHref(next.id), title: `${next.id} ${next.title}` } : p.roadTest?.passedAt ? { href: "/license/", title: "See your AI License" } : { href: "/road-test/", title: "Take the Road Test" });
+  const target = p.lastVisited ?? (next ? { href: lessonHref(next.id), title: `${next.id} ${next.title}` } : p.roadTest?.passedAt && !p.drive?.passedAt ? { href: "/the-drive/", title: "Take The Drive" } : p.roadTest?.passedAt ? { href: "/license/", title: "See your AI License" } : { href: "/road-test/", title: "Take the Road Test" });
   return (
     <div className={cx("rounded-lg border-2 p-4", onDark ? "border-yellow bg-asphalt-2 text-on-dark" : "border-ink bg-sign-white")}>
       <p className={cx("text-sm", onDark ? "text-on-dark-soft" : "text-ink-soft")}>Continue where you left off</p>

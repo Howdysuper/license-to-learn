@@ -2,7 +2,7 @@
 // lib/progress/store.ts: the one place React components read and change progress.
 // Zustand keeps it in memory; every change is saved to localStorage (key ltl.progress.v1) on this device only.
 import { create } from "zustand";
-import { applyEvent, type LearningEvent, type Reward } from "./rules";
+import { applyEvent, migrate, type LearningEvent, type Reward } from "./rules";
 import { emptyProgress, parseProgress, STORAGE_KEY, type Progress } from "./model";
 
 type Toast = Reward & { key: number };
@@ -42,15 +42,12 @@ export const useProgress = create<Store>((set, get) => ({
     } catch {
       loaded = null;
     }
-    set({ progress: loaded ?? emptyProgress(), hydrated: true });
+    set({ progress: migrate(loaded ?? emptyProgress()), hydrated: true });
   },
   dispatch: (e) => {
-    const firstVisit = e.type === "visit" && !get().progress.streak.lastDay;
     const { next, rewards } = applyEvent(get().progress, e, new Date());
     save(next);
-    // A brand-new visitor hasn't done anything yet, so don't cover the page with a reward.
-    const shown = firstVisit ? [] : rewards;
-    set((s) => ({ progress: next, toasts: [...s.toasts, ...shown.map((r) => ({ ...r, key: ++toastKey }))].slice(-6) }));
+    set((s) => ({ progress: next, toasts: [...s.toasts, ...rewards.map((r) => ({ ...r, key: ++toastKey }))].slice(-6) }));
     return rewards;
   },
   update: (fn) => {
@@ -58,12 +55,13 @@ export const useProgress = create<Store>((set, get) => ({
     save(next);
     set({ progress: next });
   },
-  replace: (p) => {
+  replace: (imported) => {
+    const p = migrate(imported);
     save(p);
     set({ progress: p });
   },
   reset: () => {
-    const fresh = emptyProgress();
+    const fresh = migrate(emptyProgress());
     fresh.settings = get().progress.settings;
     save(fresh);
     set({ progress: fresh, toasts: [] });

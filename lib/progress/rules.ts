@@ -4,7 +4,7 @@ import { BADGES } from "@/content/badges";
 import type { BadgeRule } from "@/content/types";
 import { MODULE_KEYS, MODULE_LESSONS, STAGES, type Endorsement, type LabId, type ModuleKey, type Progress, type ReviewItem, type Stage } from "./model";
 
-/** Miles table (playbook section 10.1). */
+/** Miles are a record of study. They never unlock a stage, and opening the site earns none. */
 export const MILES = {
   lessonDone: 50,
   firstTryCorrect: 10,
@@ -15,15 +15,13 @@ export const MILES = {
   toolUsePerDay: 3,
   roadTestPass: 300,
   roadTestHonors: 100,
-  streakPerDay: 10,
-  streakCap: 70,
+  drivePass: 300,
 } as const;
 
 export const PASS_MARK = 80;
 export const REVIEW_GAPS_DAYS: Record<1 | 2 | 3, number> = { 1: 1, 2: 3, 3: 7 };
 
 export type LearningEvent =
-  | { type: "visit" }
   | { type: "answer"; lessonId: string; questionId: string; correct: boolean; revealed?: boolean }
   | { type: "lessonDone"; lessonId: string }
   | { type: "moduleCheck"; module: ModuleKey; score: number; total: number }
@@ -31,7 +29,8 @@ export type LearningEvent =
   | { type: "flag"; flag: string; value?: number }
   | { type: "tool"; tool: string }
   | { type: "review"; questionId: string; correct: boolean }
-  | { type: "roadTest"; score: number };
+  | { type: "roadTest"; score: number }
+  | { type: "drive"; night: string; score: number; passed: boolean };
 
 export type Reward =
   | { kind: "miles"; amount: number; reason: string }
@@ -82,10 +81,47 @@ export function modulePercent(p: Progress, m: ModuleKey): number {
 export function computeStage(p: Progress): Stage {
   const [m1, m2, m3] = MODULE_KEYS.map((m) => isModuleDone(p, m));
   const labs = labsCompleted(p);
-  if (m1 && m2 && m3 && labs >= 3 && (p.roadTest?.best ?? 0) >= PASS_MARK) return "full";
+  if (m1 && m2 && m3 && labs >= 3 && (p.roadTest?.best ?? 0) >= PASS_MARK && p.drive?.passedAt) return "full";
   if (m1 && m2 && labs >= 2) return "provisional";
-  if (m1 || p.miles >= 600) return "permit";
+  if (m1) return "permit";
   return "student";
+}
+
+/** The Road Test counts once all 18 lessons are finished. Before that it is a practice run. */
+export function roadTestCounts(p: Progress): boolean {
+  return MODULE_KEYS.every((m) => lessonsDone(p, MODULE_LESSONS[m]) === MODULE_LESSONS[m].length);
+}
+
+/** Today's streak: zero if the student has missed more days than the weekly rest day covers. */
+export function liveStreak(p: Progress, now: Date): number {
+  if (!p.streak.lastDay) return 0;
+  const gap = daysBetween(p.streak.lastDay, dayKey(now));
+  return gap <= 1 || (gap === 2 && p.streak.restUsedWeek !== weekKey(now)) ? p.streak.current : 0;
+}
+
+/** Did this event show real study? Opening a page, a wrong answer or a revealed answer does not. */
+function isStudy(e: LearningEvent): boolean {
+  if (e.type === "answer") return e.correct && !e.revealed;
+  if (e.type === "lab") return e.goalReached;
+  if (e.type === "review") return e.correct;
+  return e.type === "lessonDone" || e.type === "moduleCheck" || e.type === "roadTest" || e.type === "drive";
+}
+
+/**
+ * Bring a save from an older version up to today's rules. Lessons, labs, miles and badges are kept.
+ * Two things change once: a permit bought with miles goes back to Student Driver, and a Road Test taken
+ * before the lessons becomes a practice run.
+ */
+export function migrate(old: Progress): Progress {
+  if (old.flags["rules-v2"]) return old;
+  const p = structuredClone(old);
+  p.flags["rules-v2"] = 1;
+  if (p.stage === "permit" && !isModuleDone(p, "under-the-hood")) p.stage = "student";
+  if (p.roadTest && !roadTestCounts(p)) {
+    p.practiceTest = { best: p.roadTest.best, takenAt: p.roadTest.takenAt, attempts: p.roadTest.attempts };
+    delete p.roadTest;
+  }
+  return p;
 }
 
 export function computeEndorsements(p: Progress): Endorsement[] {
@@ -127,12 +163,10 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
     rewards.push({ kind: "miles", amount, reason });
   };
   const today = dayKey(now);
-
-  switch (e.type) {
-    case "visit": {
-      const s = p.streak;
-      if (s.lastDay === today) break;
-      const gap = s.lastDay ? daysBetween(s.lastDay, today) : Infinity;
+  if (isStudy(e)) {
+    const s = p.streak;
+    const gap = s.lastDay ? daysBetween(s.lastDay, today) : Infinity;
+    if (gap > 0) {
       const week = weekKey(now);
       if (gap === 1) s.current += 1;
       else if (gap === 2 && s.restUsedWeek !== week) {
@@ -141,9 +175,10 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
       } else s.current = 1;
       s.lastDay = today;
       s.best = Math.max(s.best, s.current);
-      award(Math.min(MILES.streakPerDay * s.current, MILES.streakCap), `Daily drive: day ${s.current}`);
-      break;
     }
+  }
+
+  switch (e.type) {
     case "answer": {
       const l = (p.lessons[e.lessonId] ??= { done: false, firstTryCorrect: 0, attempts: 0, answered: [] });
       if (l.answered.includes(e.questionId)) break; // already solved: no farming
@@ -151,12 +186,13 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
       l.attempts += 1;
       if (e.correct && !e.revealed) {
         l.answered.push(e.questionId);
+        if (p.flags[`shown:${e.questionId}`]) break; // the answer was on screen first: solved, but no miles
         if (!triedBefore) {
           l.firstTryCorrect += 1;
           award(MILES.firstTryCorrect, "Correct on the first try");
         } else award(MILES.retryCorrect, "Correct on a retry");
       } else if (e.revealed) {
-        l.answered.push(e.questionId); // answer shown: no miles, but it counts as seen
+        p.flags[`shown:${e.questionId}`] = 1; // seeing the answer does not solve it; the question comes back shuffled
       } else {
         p.flags[`tried:${e.questionId}`] = 1;
         if (!p.review.some((r) => r.questionId === e.questionId)) {
@@ -218,6 +254,11 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
       break;
     }
     case "roadTest": {
+      if (!roadTestCounts(p)) {
+        const prev = p.practiceTest;
+        p.practiceTest = { best: Math.max(prev?.best ?? 0, e.score), takenAt: now.toISOString(), attempts: (prev?.attempts ?? 0) + 1 };
+        break;
+      }
       const prevRt = p.roadTest;
       const wasPassed = (prevRt?.best ?? 0) >= PASS_MARK;
       const best = Math.max(prevRt?.best ?? 0, e.score);
@@ -231,6 +272,20 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
         award(MILES.roadTestHonors, "Road Test with honors (90%+)");
       }
       break;
+    }
+  }
+
+  if (e.type === "drive") {
+    const prev = p.drive;
+    p.drive = {
+      best: Math.max(prev?.best ?? 0, e.score),
+      attempts: (prev?.attempts ?? 0) + 1,
+      nights: { ...prev?.nights, [e.night]: Math.max(prev?.nights[e.night] ?? 0, e.score) },
+      passedAt: prev?.passedAt,
+    };
+    if (e.passed && !prev?.passedAt) {
+      p.drive.passedAt = now.toISOString();
+      award(MILES.drivePass, "Passed The Drive");
     }
   }
 
@@ -256,8 +311,8 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
 }
 
 export const STAGE_INFO: Record<Stage, { name: string; next: string }> = {
-  student: { name: "Student Driver", next: "Finish Module 1 (or drive 600 miles) for your Learner's Permit." },
+  student: { name: "Student Driver", next: "Finish the six lessons in Module 1 and pass its check for your Learner's Permit." },
   permit: { name: "Learner's Permit", next: "Finish Modules 1 and 2 and two labs for your Provisional License." },
-  provisional: { name: "Provisional License", next: "Finish all three modules, three labs and pass the Road Test for your Full AI License." },
+  provisional: { name: "Provisional License", next: "Finish all three modules, three labs, the Road Test and The Drive for your Full AI License." },
   full: { name: "Full AI License", next: "You're licensed. Add endorsements with electives and labs." },
 };

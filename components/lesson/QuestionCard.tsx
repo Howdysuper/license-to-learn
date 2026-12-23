@@ -1,22 +1,25 @@
 "use client";
 // components/lesson/QuestionCard.tsx: one multiple-choice check question with instant feedback.
 // Reports each attempt (first try, retry or revealed) so the engine can award miles fairly and schedule Pit Stops.
+// Choices are shuffled. Seeing the answer does not finish the question: it comes back in a new order to answer.
 import { useId, useState } from "react";
 import { Check, X } from "lucide-react";
 import type { Question } from "@/content/types";
+import { useShuffledQuestion } from "@/lib/quiz";
 import { cx } from "@/lib/site";
 
 type Props = {
   q: Question;
   number?: number;
   onAttempt?: (correct: boolean, revealed: boolean) => void;
-  solved?: boolean;
 };
 
-export function QuestionCard({ q, number, onAttempt, solved = false }: Props) {
+export function QuestionCard({ q: source, number, onAttempt }: Props) {
   const uid = useId();
+  const [round, setRound] = useState(0);
+  const q = useShuffledQuestion(source, round);
   const [choice, setChoice] = useState<number | null>(null);
-  const [submitted, setSubmitted] = useState<number | null>(solved ? q.answer : null);
+  const [submitted, setSubmitted] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [wrongs, setWrongs] = useState<number[]>([]);
   const correct = submitted === q.answer;
@@ -34,6 +37,13 @@ export function QuestionCard({ q, number, onAttempt, solved = false }: Props) {
     setSubmitted(q.answer);
     setChoice(q.answer);
     onAttempt?.(true, true);
+  };
+  const askAgain = () => {
+    setRound((r) => r + 1);
+    setChoice(null);
+    setSubmitted(null);
+    setRevealed(false);
+    setWrongs([]);
   };
 
   return (
@@ -68,11 +78,16 @@ export function QuestionCard({ q, number, onAttempt, solved = false }: Props) {
             Show me the answer (no miles)
           </button>
         )}
+        {revealed && (
+          <button type="button" className="btn btn-primary btn-sm" onClick={askAgain}>
+            Now you try it, shuffled
+          </button>
+        )}
       </div>
       <div aria-live="polite">
         {submitted !== null && (
           <p className={cx("mt-3 rounded-md px-3 py-2", correct && !revealed ? "bg-green-tint" : revealed ? "bg-paper-2" : "bg-red-tint")}>
-            <strong>{correct && !revealed ? (wrongs.length ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. Try another option. "}</strong>
+            <strong>{correct && !revealed ? (wrongs.length || round > 0 ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. Try another option. "}</strong>
             {finished ? q.why : "It's saved for a Pit Stop review later, so you'll see it again."}
           </p>
         )}

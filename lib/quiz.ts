@@ -33,8 +33,11 @@ function mix(seed: number, text: string): () => number {
   };
 }
 
-/** Choices in a new order on every page load. The prerendered page shows the source order until React takes over. */
-export function useShuffledQuestion(q: Question): Question {
+/**
+ * Choices in a new order on every page load, and again whenever `round` changes.
+ * The prerendered page shows the source order until React takes over.
+ */
+export function useShuffledQuestion(q: Question, round = 0): Question {
   const s = useSyncExternalStore(never, clientSalt, () => 0);
-  return useMemo(() => (s === 0 ? q : shuffledOptions(q, mix(s, q.id))), [q, s]);
+  return useMemo(() => (s === 0 ? q : shuffledOptions(q, mix(s + round, q.id))), [q, s, round]);
 }

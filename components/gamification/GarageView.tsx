@@ -1,12 +1,12 @@
 "use client";
 // components/gamification/GarageView.tsx: the progress dashboard. Stage, odometer, streak, route map, module gauges,
 // skills radar, Pit Stop reviews, badge wall, and export/import/reset. Everything reads local progress only.
-import { useMemo, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { Flame } from "lucide-react";
 import { useProgress } from "@/lib/progress/store";
-import { STAGE_INFO, dueReviews, labsCompleted, modulePercent } from "@/lib/progress/rules";
+import { STAGE_INFO, dueReviews, labsCompleted, liveStreak, modulePercent } from "@/lib/progress/rules";
 import { MODULES } from "@/content/catalog";
 import { BADGES } from "@/content/badges";
 import { ALL_LESSONS } from "@/content/lessons";
@@ -21,10 +21,44 @@ import { QuestionCard } from "@/components/lesson/QuestionCard";
 
 const TONES = { yellow: "yellow", blue: "blue", red: "red" } as const;
 
+/** The list is fixed when the page opens, so a card stays put after you answer it and you can read why. */
+function PitStops() {
+  const p = useProgress((s) => s.progress);
+  const dispatch = useProgress((s) => s.dispatch);
+  const [due] = useState(() =>
+    dueReviews(p, new Date()).flatMap((r) => {
+      const lesson = ALL_LESSONS.find((l) => l.id === r.lessonId);
+      const q = lesson?.check.find((x) => x.id === r.questionId);
+      return q && lesson ? [{ q, lesson }] : [];
+    }),
+  );
+  const answered = useRef(new Set<string>());
+  if (due.length === 0) {
+    return <p className="mt-4 rounded-md bg-paper-2 px-4 py-3">No reviews due right now. {p.review.length > 0 ? `${p.review.length} scheduled for later.` : "Missed questions will show up here."}</p>;
+  }
+  return (
+    <div className="mt-5 grid gap-4 md:grid-cols-2">
+      {due.map(({ q, lesson }, i) => (
+        <div key={q.id}>
+          <p className="mb-2 text-sm text-ink-soft">From Lesson {lesson.id}, {lesson.title}</p>
+          <QuestionCard
+            q={q}
+            number={i + 1}
+            onAttempt={(correct, revealed) => {
+              if (answered.current.has(q.id)) return; // only the first try decides when it comes back
+              answered.current.add(q.id);
+              dispatch({ type: "review", questionId: q.id, correct: correct && !revealed });
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function GarageView() {
   const p = useProgress((s) => s.progress);
   const hydrated = useProgress((s) => s.hydrated);
-  const dispatch = useProgress((s) => s.dispatch);
   const replace = useProgress((s) => s.replace);
   const reset = useProgress((s) => s.reset);
   const [code, setCode] = useState<string | null>(null);
@@ -32,15 +66,6 @@ export function GarageView() {
   const [importText, setImportText] = useState("");
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
-
-  const due = useMemo(() => (hydrated ? dueReviews(p, new Date()) : []), [p, hydrated]);
-  const dueQuestions = due
-    .map((r) => {
-      const lesson = ALL_LESSONS.find((l) => l.id === r.lessonId);
-      const q = lesson?.check.find((x) => x.id === r.questionId);
-      return q && lesson ? { q, lesson } : null;
-    })
-    .filter(Boolean) as { q: (typeof ALL_LESSONS)[number]["check"][number]; lesson: (typeof ALL_LESSONS)[number] }[];
 
   if (!hydrated) return <div className="container-road py-24" aria-busy="true">Loading your garage...</div>;
 
@@ -80,7 +105,7 @@ export function GarageView() {
         <div className="flex flex-wrap items-center gap-6">
           <Odometer value={p.miles} />
           <p className="flex items-center gap-2 text-lg font-semibold">
-            <Flame size={22} className="text-red" aria-hidden /> {p.streak.current}-day drive
+            <Flame size={22} className="text-red" aria-hidden /> {liveStreak(p, new Date())}-day drive
           </p>
         </div>
       </div>
@@ -88,7 +113,7 @@ export function GarageView() {
       {fresh && (
         <div className="mt-8 rounded-lg border-2 border-ink bg-yellow-tint p-6">
           <h2 className="text-2xl">Your garage is empty. Let&apos;s get you on the road.</h2>
-          <p className="mt-2 max-w-[60ch]">Every lesson you finish adds miles, unlocks road-sign badges and moves you toward your license. Progress is saved on this device only; nobody needs to sign in.</p>
+          <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Progress is saved on this device only; nobody needs to sign in.</p>
           <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary mt-4">Start Lesson 1.1</Link>
         </div>
       )}
@@ -129,18 +154,7 @@ export function GarageView() {
       <section id="pit-stop" className="mt-14" aria-labelledby="pit-h">
         <h2 id="pit-h" className="text-3xl">Pit Stop reviews</h2>
         <p className="mt-1 max-w-[62ch] text-ink-soft">Questions you missed come back after 1, then 3, then 7 days. Spacing reviews out helps you remember. On-time reviews earn 30 miles.</p>
-        {dueQuestions.length === 0 ? (
-          <p className="mt-4 rounded-md bg-paper-2 px-4 py-3">No reviews due right now. {p.review.length > 0 ? `${p.review.length} scheduled for later.` : "Missed questions will show up here."}</p>
-        ) : (
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {dueQuestions.map(({ q, lesson }, i) => (
-              <div key={q.id}>
-                <p className="mb-2 text-sm text-ink-soft">From Lesson {lesson.id}, {lesson.title}</p>
-                <QuestionCard q={q} number={i + 1} onAttempt={(correct, revealed) => dispatch({ type: "review", questionId: q.id, correct: correct && !revealed })} />
-              </div>
-            ))}
-          </div>
-        )}
+        <PitStops key={p.createdAt} />
       </section>
 
       <section className="mt-14" aria-labelledby="badges-h">

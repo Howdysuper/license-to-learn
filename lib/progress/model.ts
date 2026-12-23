@@ -62,6 +62,10 @@ export const progressSchema = z.object({
     best: z._default(count, 0),
   }),
   roadTest: z.optional(z.object({ score: z.number(), best: z.number(), takenAt: z.string(), attempts: z.number(), passedAt: z.optional(z.string()) })),
+  // a Road Test taken before the 18 lessons are finished: a score to learn from, never a pass
+  practiceTest: z.optional(z.object({ best: z.number(), takenAt: z.string(), attempts: z.number() })),
+  // The Drive: best score out of 12 per night, and whether any night was passed without a crash
+  drive: z.optional(z.object({ best: z.number(), attempts: z.number(), nights: z.record(z.string(), z.number()), passedAt: z.optional(z.string()) })),
   flags: z._default(z.record(z.string(), z.number()), {}),
   toolUse: z._default(z.object({ day: z.string(), count: z.number() }), { day: "", count: 0 }),
   lastVisited: z.optional(z.object({ href: z.string(), title: z.string() })),

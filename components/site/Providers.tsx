@@ -1,5 +1,5 @@
 "use client";
-// components/site/Providers.tsx: loads saved progress once, logs today's "daily drive", applies reading settings,
+// components/site/Providers.tsx: loads saved progress once, applies reading settings,
 // remembers the last lesson or lab for "Continue where you left off", and renders reward toasts.
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -9,16 +9,11 @@ import { Toasts } from "./Toasts";
 export function Providers({ children }: { children: React.ReactNode }) {
   const hydrate = useProgress((s) => s.hydrate);
   const hydrated = useProgress((s) => s.hydrated);
-  const dispatch = useProgress((s) => s.dispatch);
   const settings = useProgress((s) => s.progress.settings);
   const update = useProgress((s) => s.update);
   const pathname = usePathname();
 
   useEffect(() => hydrate(), [hydrate]);
-
-  useEffect(() => {
-    if (hydrated) dispatch({ type: "visit" });
-  }, [hydrated, dispatch]);
 
   useEffect(() => {
     const html = document.documentElement;
