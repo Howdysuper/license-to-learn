@@ -10,7 +10,7 @@ export function SampleBar() {
   return (
     <div role="status" className="no-print border-b-2 border-ink bg-yellow-tint">
       <div className="container-road flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
-        <p><strong>You are looking at a made-up student.</strong> They finished 13 of 18 lessons and hold a Provisional License. Nothing you do now is saved.</p>
+        <p><strong>This is a made-up student</strong> with 13 of 18 lessons done. Nothing you do now is saved.</p>
         <button type="button" onClick={stop} className="btn btn-primary btn-sm min-h-11">Go back to my progress</button>
       </div>
     </div>

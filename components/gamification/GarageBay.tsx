@@ -69,7 +69,7 @@ export function GarageBay() {
       <div className="container-road pointer-events-none flex min-h-[min(44rem,calc(100svh-var(--header-h)))] flex-col justify-between gap-64 py-8 lg:grid lg:grid-cols-[minmax(0,27rem)_1fr] lg:items-center lg:gap-8 lg:py-10">
         <div>
           <h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">Garage</h1>
-          <p className="mt-3 text-xl">You are a <strong className="text-yellow">{STAGE_INFO[p.stage].name}</strong>.</p>
+          <p className="mt-3 text-xl">{p.stage === "student" ? "You are a" : "You have a"} <strong className="text-yellow">{STAGE_INFO[p.stage].name}</strong>.</p>
           <p className="mt-1 max-w-[40ch] text-on-dark-soft">{STAGE_INFO[p.stage].next}</p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Odometer value={p.miles} />
