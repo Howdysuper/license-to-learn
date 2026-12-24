@@ -87,6 +87,7 @@ const PAGES: Record<string, Help> = {
   "/garage/": { what: "This is your progress page: your miles, badges, license stage and any questions to review.", todo: "Check what's next, then keep going. You can paint the car too." },
   "/glossary/": { what: "AI words, explained in plain English.", todo: "Search for a word you don't know. In lessons, you can also press any word with dots under it." },
   "/educators/": { what: "This page is for teachers: ready lesson plans, worksheets and a standards map.", todo: "Student? You can skip this one." },
+  "/judges/": { what: "A five-minute path through the site, and where each part of the challenge is.", todo: "Start with the sample student. It fills the Garage so you can see what progress looks like." },
   "/about/": { what: "Who this site is for and how it was made.", todo: "Read it if you're curious, or go back to your lessons." },
   "/references/": { what: "Every source we used. The small numbers in lessons link here.", todo: "Check one. Looking up sources is part of the course." },
   "/accessibility/": { what: "How the site is built to work for everyone, and what we haven't tested yet.", todo: "Need bigger text or less motion? Use the settings button at the top of any page." },

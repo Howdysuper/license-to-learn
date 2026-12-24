@@ -11,6 +11,10 @@ type Store = {
   progress: Progress;
   hydrated: boolean;
   toasts: Toast[];
+  /** While the sample student is showing, the visitor's own progress waits here and nothing is saved. */
+  mine: Progress | null;
+  showSample: () => Promise<void>;
+  hideSample: () => void;
   hydrate: () => void;
   dispatch: (e: LearningEvent) => Reward[];
   update: (fn: (p: Progress) => Progress) => void;
@@ -22,6 +26,7 @@ type Store = {
 let toastKey = 0;
 
 function save(p: Progress) {
+  if (useProgress.getState().mine) return; // the sample student is only ever in memory
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
   } catch {
@@ -33,6 +38,19 @@ export const useProgress = create<Store>((set, get) => ({
   progress: emptyProgress(),
   hydrated: false,
   toasts: [],
+  mine: null,
+  showSample: async () => {
+    const { sampleProgress } = await import("./sample"); // it needs every lesson, so it loads only when asked for
+    const { mine, progress } = get();
+    if (!mine) set({ mine: progress, progress: { ...sampleProgress(), settings: progress.settings }, toasts: [] });
+  },
+  hideSample: () => {
+    const { mine, progress } = get();
+    if (!mine) return;
+    const back = { ...mine, settings: progress.settings };
+    set({ progress: back, mine: null, toasts: [] });
+    save(back);
+  },
   hydrate: () => {
     if (get().hydrated) return;
     let loaded: Progress | null = null;
@@ -57,12 +75,14 @@ export const useProgress = create<Store>((set, get) => ({
   },
   replace: (imported) => {
     const p = migrate(imported);
+    set({ mine: null }); // importing or starting over is about your own progress, so the sample steps aside
     save(p);
     set({ progress: p });
   },
   reset: () => {
     const fresh = migrate(emptyProgress());
     fresh.settings = get().progress.settings;
+    set({ mine: null });
     save(fresh);
     set({ progress: fresh, toasts: [] });
   },

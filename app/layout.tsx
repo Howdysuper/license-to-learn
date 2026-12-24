@@ -7,6 +7,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { AskDot } from "@/components/guide/AskDot";
 import { Providers } from "@/components/site/Providers";
+import { SampleBar } from "@/components/site/SampleBar";
 import { SITE } from "@/lib/site";
 
 const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">Skip to main content</a>
         <Providers>
           <Header />
+          <SampleBar />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>

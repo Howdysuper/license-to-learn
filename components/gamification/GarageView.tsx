@@ -5,7 +5,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useProgress } from "@/lib/progress/store";
-import { dueReviews, labsCompleted, modulePercent } from "@/lib/progress/rules";
+import { dueReviews, labsCompleted, MILES, modulePercent } from "@/lib/progress/rules";
+import { SampleButton } from "@/components/site/SampleBar";
 import { MODULES } from "@/content/catalog";
 import { BADGES } from "@/content/badges";
 import { ALL_LESSONS } from "@/content/lessons";
@@ -17,6 +18,18 @@ import { SkillsRadar } from "./SkillsRadar";
 import { ContinueCard } from "./ContinueCard";
 import { Sign } from "@/components/signs/Sign";
 import { QuestionCard } from "@/components/lesson/QuestionCard";
+
+/** The numbers come from the rules themselves, so this list can't fall behind them. */
+const EARN: [string, number][] = [
+  ["Finish a lesson", MILES.lessonDone],
+  ["Get a question right on the first try", MILES.firstTryCorrect],
+  ["Get it right on a retry", MILES.retryCorrect],
+  ["Answer a Pit Stop review on time", MILES.pitStop],
+  ["Reach the goal in a lab", MILES.labDone],
+  ["Use a Toolkit tool (up to 3 a day)", MILES.toolUse],
+  ["Pass the Road Test", MILES.roadTestPass],
+  ["Pass The Drive", MILES.drivePass],
+];
 
 const TONES = { yellow: "yellow", blue: "blue", red: "red" } as const;
 
@@ -103,7 +116,10 @@ export function GarageView() {
         <div className="rounded-lg border-2 border-ink bg-yellow-tint p-6">
           <h2 className="text-2xl">Your garage is empty. Let&apos;s get you on the road.</h2>
           <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Progress is saved on this device only; nobody needs to sign in.</p>
-          <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary mt-4">Start Lesson 1.1</Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary">Start Lesson 1.1</Link>
+            <SampleButton />
+          </div>
         </div>
       )}
       {!fresh && (
@@ -163,6 +179,18 @@ export function GarageView() {
             );
           })}
         </ul>
+      </section>
+
+      <section className="mt-14 grid gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" aria-labelledby="miles-h">
+        <div>
+          <h2 id="miles-h" className="scroll-mt-28 text-3xl">What earns miles</h2>
+          <p className="mt-2 max-w-[48ch]">Miles count what you showed you know, not time on the page. Seeing an answer first earns nothing. Miles never unlock a license stage: only lessons, labs and tests do.</p>
+        </div>
+        <dl className="border-t-2 border-ink">
+          {EARN.map(([what, miles]) => (
+            <div key={what} className="flex justify-between gap-4 border-b border-rule py-2"><dt>{what}</dt><dd className="shrink-0 font-code font-bold">{miles} mi</dd></div>
+          ))}
+        </dl>
       </section>
 
       <section className="mt-14 grid gap-8 border-t border-rule pt-10 lg:grid-cols-2" aria-labelledby="move-h">

@@ -61,8 +61,8 @@ export const MODULE3: Lesson[] = [
       "- **One chat you quoted:** give the full date, the chat's title, [Generative AI chat], the tool and the share link. OpenAI. (2026, March 3). Causes of the Dust Bowl [Generative AI chat]. ChatGPT. https://chatgpt.com/share/...",
       "- **The tool in general:** give the year, the tool, [Large language model] and its web address. OpenAI. (2026). ChatGPT [Large language model]. https://chatgpt.com",
       "## Citing AI in MLA 9",
-      "MLA puts a description of the prompt in the title position, then the tool, version, company, date and URL {{mla-genai}}.",
-      "Example: \"Explain the causes of the Dust Bowl\" prompt. ChatGPT, GPT-5 version, OpenAI, 3 Mar. 2027, chatgpt.com.",
+      "MLA updated its guidance in August 2025 {{mla-genai}}. A description of the prompt goes first, then the tool, the model, the company, the date and the chat's share link. If the tool has no share link, use its web address.",
+      "Example: \"Explain the causes of the Dust Bowl\" prompt. ChatGPT, model GPT-5, OpenAI, 3 Mar. 2027, chatgpt.com/share/...",
       "Your teacher's rules beat any style guide. If they want a different format, use theirs.",
     ],
     example: {
@@ -76,7 +76,7 @@ export const MODULE3: Lesson[] = [
     takeaways: [
       "Disclose how you used AI; cite specific AI output you quote or paraphrase.",
       "APA for one chat: company, full date, chat title, [Generative AI chat], tool, share link.",
-      "MLA: \"prompt description\" prompt, tool, version, company, date, URL.",
+      "MLA: \"prompt description\" prompt, tool, model, company, date, share link.",
     ],
     check: [
       { id: "3.2-a", prompt: "You quoted one chatbot sentence and also used it to quiz yourself. What do you owe your reader?", options: ["A citation for the quote, and nothing else", "A note that says \"AI was used for this paper\"", "A citation for each question that it asked you", "A citation for the quote, and a disclosure"], answer: 3, why: "Cite the exact words you borrowed. Disclose how you used the tool." },
@@ -98,8 +98,8 @@ export const MODULE3: Lesson[] = [
     explain: [
       "Remember Lesson 1.2: a model learns whatever patterns are in its data. If the data reflects unfair history, the model learns the unfairness too, and then repeats it at scale. That's [[bias]] in AI.",
       "## Three real cases",
-      "- **Hiring.** A résumé screener trained on a company's past hires learned to downgrade résumés that mentioned \"women's,\" because past hires were mostly men {{dastin-2018}}.",
-      "- **Face analysis.** Commercial systems had error rates up to 34.7% for darker-skinned women and 0.8% for lighter-skinned men; the data used to train and test such systems had far fewer faces like theirs {{gender-shades}}.",
+      "- **Hiring.** A résumé screener trained on the résumés a company had received over 10 years learned to downgrade ones that mentioned \"women's,\" because most of those résumés came from men {{dastin-2018}}.",
+      "- **Face analysis.** Commercial systems had error rates up to 34.7% for darker-skinned women and 0.8% for lighter-skinned men. Widely used test sets for these systems had far fewer faces like theirs, so the problem was easy to miss {{gender-shades}}.",
       "- **Health care.** An algorithm used past health spending to guess who needed extra care. Because less money had historically been spent on Black patients, it under-identified them {{obermeyer-2019}}.",
       "## Why deleting a column doesn't fix it",
       "In the health case, race wasn't even an input. Spending acted as a [[proxy]], a feature that indirectly stands in for another. Zip code can stand in for race or income; a club name can stand in for gender.",

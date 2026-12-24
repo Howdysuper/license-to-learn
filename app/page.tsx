@@ -36,18 +36,18 @@ export default function Home() {
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>
 
-        <JourneyStop id="why" className="mt-[55svh]">
+        <JourneyStop id="why" className="mt-[18svh] lg:mt-[55svh]">
           <GuideSign tone="white">
             <h2 id="why-title" className={TITLE}>More than half of teens use chatbots for schoolwork</h2>
             <p className="mt-3 text-lg"><Inline text="In a late 2025 survey, 54% of U.S. teens had used one for school, and about 1 in 10 did all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
-            <p className="mt-3 text-lg"><Inline text="A New York Times headline called AI literacy the new drivers' ed {{nyt-2026}}. This course is free, and it ends with a real test." /></p>
+            <a href="#guess" className="btn btn-dark mt-5">Does it help them learn? Take a guess <ArrowRight size={18} aria-hidden /></a>
           </GuideSign>
         </JourneyStop>
 
         {MODULES.map((m) => {
           const lessons = lessonsIn(m.slug), tone = m.color as Tone;
           return (
-            <JourneyStop key={m.slug} id={m.slug} className="mt-[60svh]">
+            <JourneyStop key={m.slug} id={m.slug} className="mt-[18svh] lg:mt-[60svh]">
               <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
                 <p className="font-semibold">{m.requirement}: {lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
                 <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
@@ -61,7 +61,7 @@ export default function Home() {
           );
         })}
 
-        <JourneyStop id="test-track" className="mt-[60svh]">
+        <JourneyStop id="test-track" className="mt-[18svh] lg:mt-[60svh]">
           <GuideSign tone="blue" tab="LABS">
             <h2 id="test-track-title" className={TITLE}>Test Track: train and break real models</h2>
             <p className="mt-3 text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
@@ -69,7 +69,7 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="tests" className="mt-[60svh]">
+        <JourneyStop id="tests" className="mt-[18svh] lg:mt-[60svh]">
           <GuideSign tone="dark">
             <h2 id="tests-title" className={`${TITLE} text-on-dark`}>Two tests, like any license</h2>
             <h3 className="mt-5 text-xl text-yellow">The Road Test</h3>
@@ -83,7 +83,7 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="license" className="mt-[60svh]">
+        <JourneyStop id="license" className="mt-[18svh] lg:mt-[60svh]">
           <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
           <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
             <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>
@@ -108,9 +108,10 @@ export default function Home() {
       <section className="defer-paint border-y border-rule bg-paper-2 py-[var(--space-3xl)]" aria-labelledby="labs-title">
         <div className="container-road">
           <h2 id="labs-title" className="text-[clamp(2rem,4vw,3.2rem)]">Six labs, real models</h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* On a phone the six labs sit side by side and slide, so the page stays short. */}
+          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {LABS.map((lab) => (
-              <li key={lab.id}>
+              <li key={lab.id} className="w-[78%] shrink-0 snap-center sm:w-auto">
                 <Link href={`/test-track/${lab.id}/`} className="lift group flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-sign-white text-ink no-underline">
                   <span className="block border-b-2 border-ink"><LabPicture id={lab.id} /></span>
                   <span className="flex flex-1 flex-col p-5">

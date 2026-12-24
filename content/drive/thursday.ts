@@ -71,7 +71,7 @@ export const THURSDAY: Night = {
     task: "Your report asks if phones should be put away all day at school. You need sources.",
     hello: "Three sources, coming right up! Any of these will impress your teacher.",
     items: [
-      { id: "brain", kind: "misquoted", cite: "Ward, A. F., et al. (2017). Brain drain. Journal of the Association for Consumer Research, 2(2).", claim: "A phone in the room lowers a student's grades by 40%.", record: "Found. People did worse on tests of attention and thinking when their own phone was nearby. The study didn't measure school grades." },
+      { id: "brain", kind: "misquoted", cite: "Ward, A. F., et al. (2017). Brain drain. Journal of the Association for Consumer Research, 2(2).", claim: "A phone in the room lowers a student's grades by 40%.", record: "Found. People did worse on tests of thinking capacity, such as working memory, when their own phone was nearby. The study didn't measure school grades." },
       { id: "common", kind: "real", cite: "Common Sense Media. (2023). Constant companion: A week in the life of a young person's smartphone use.", claim: "In one study, 97% of kids used their phones during school hours, for about 43 minutes.", record: "Found. During school hours, 97% of the kids in the study used their phones. The middle amount was 43 minutes a day." },
       { id: "pockets", kind: "fake", cite: "Okafor, L., & Stein, M. (2022). Empty pockets, full minds. Classroom Attention Quarterly, 9(1).", claim: "Phone-free schools have half as many fights.", record: "No results. The library has no article with this title, and no journal with this name." },
     ],

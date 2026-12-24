@@ -113,7 +113,7 @@ export const MODULE2: Lesson[] = [
     },
     yourTurn: { widget: "study-coach", intro: "Pick a subject and topic. You'll get three learning-safe prompt cards you can copy or save to your Toolkit." },
     takeaways: [
-      "Self-quizzing beats re-reading, and mixing topics helps even more.",
+      "Self-quizzing beats re-reading, and mixing topics helps too.",
       "Spaced review (1, 3, 7 days) makes memories stick.",
       "Use AI to ask you questions, not to give you answers.",
     ],
@@ -157,7 +157,7 @@ export const MODULE2: Lesson[] = [
       "You decide which feedback to use, including ignoring weak advice.",
     ],
     check: [
-      { id: "2.4-a", prompt: "Your essay is due tomorrow and feels weak. Which request keeps you the author?", options: ["\"Swap my plain words for more advanced ones.\"", "\"Write a stronger ending in my own style.\"", "\"Name my two weakest points and say why.\"", "\"Make it flow better, but keep my ideas.\""], answer: 2, why: "Only the first one leaves every word to you. The rest have AI write." },
+      { id: "2.4-a", prompt: "Your essay is due tomorrow and feels weak. Which request keeps you the author?", options: ["\"Swap my plain words for more advanced ones.\"", "\"Write a stronger ending in my own style.\"", "\"Name my two weakest points and say why.\"", "\"Make it flow better, but keep my ideas.\""], answer: 2, why: "Asking for your weakest points leaves every word to you. The others have AI write." },
       { id: "2.4-b", prompt: "AI rewrote your paragraph, and your teacher allows AI. What have you still lost?", options: ["Your right to turn in the paragraph at all", "Nothing, because the teacher has allowed it", "The facts that were in your first paragraph", "Practice at the skill you are being graded on"], answer: 3, why: "Allowed is not the same as useful. You get better at writing by writing." },
       { id: "2.4-c", prompt: "AI says your funny opening is \"too informal.\" You chose it on purpose for a speech. What should you do?", options: ["Keep it, since you know who will be listening", "Ask again until the AI agrees with your choice", "Cut the opening, to be safe with your teacher", "Change it, since AI has read more speeches"], answer: 0, why: "Feedback is advice. You know the audience, and you are the author." },
     ],

@@ -41,6 +41,7 @@ export function Footer() {
           <ul className="mt-3 grid gap-2">
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/about/">About and process</Link></li>
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/educators/">For educators</Link></li>
+            <li><Link className="text-on-dark-soft hover:text-on-dark" href="/judges/">For judges</Link></li>
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/references/">References</Link></li>
             <li><Link className="text-on-dark-soft hover:text-on-dark" href="/accessibility/">Accessibility</Link></li>
           </ul>

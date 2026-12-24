@@ -32,6 +32,7 @@ export function BreakModel() {
   const [verdict, setVerdict] = useState<Verdict>("same");
   const [erasing, setErasing] = useState(false);
   const [wins, setWins] = useState<Win[]>([]);
+  const [tip, setTip] = useState("");
   const [dots, setDots] = useState<string[]>([]); // dots placed on the current digit
   const [spent, setSpent] = useState<string[]>([]); // dots that already won once, so three wins take three ideas
   const dispatch = useProgress((s) => s.dispatch);
@@ -65,6 +66,7 @@ export function BreakModel() {
   /** Read the canvas again after any change to it. */
   const reread = (placed?: string) => {
     if (!model || digit === null || !canvasRef.current) return;
+    setTip("");
     const v = normalize(canvasRef.current);
     const p = v ? predict(model, v) : null;
     setProbs(p);
@@ -87,8 +89,7 @@ export function BreakModel() {
     const r = e.currentTarget.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * SIZE, y: ((e.clientY - r.top) / r.height) * SIZE };
   };
-  const stroke = (from: { x: number; y: number }, to: { x: number; y: number }, erase = erasing) => {
-    const ctx = context();
+  const stroke = (from: { x: number; y: number }, to: { x: number; y: number }, erase = erasing, ctx = context()) => {
     ctx.strokeStyle = erase ? "#fff" : "#000";
     ctx.lineWidth = 20;
     ctx.lineCap = "round";
@@ -124,6 +125,7 @@ export function BreakModel() {
     setVerdict("same");
     setErasing(false);
     setDots([]);
+    setTip("");
   };
   const print = () => {
     printDigit(context(), digit!);
@@ -138,6 +140,22 @@ export function BreakModel() {
     context().putImageData(original.pixels, 0, 0);
     setDots([]);
     reread();
+  };
+
+  /** Tries every unused dot on a copy of the drawing and asks the real model, so the hint is a test and not a guess. */
+  const hint = () => {
+    if (!original || !model || digit === null) return;
+    const works = DOTS.find(([name, x, y]) => {
+      if (spent.includes(name)) return false;
+      const copy = document.createElement("canvas");
+      copy.width = copy.height = SIZE;
+      const ctx = copy.getContext("2d", { willReadFrequently: true })!;
+      ctx.drawImage(canvasRef.current!, 0, 0);
+      stroke({ x, y }, { x, y }, false, ctx);
+      const v = normalize(copy);
+      return !!v && judgeChange(digit, original.probs, predict(model, v), changedShare(original.pixels.data, ctx.getImageData(0, 0, SIZE, SIZE).data)) === "fooled";
+    });
+    setTip(works ? `Try a dot at the ${works[0].toLowerCase()}. I just tested it on a copy, and it works.` : "No single corner dot works from here. Undo your changes, or draw a thin tail that sticks out from the digit.");
   };
 
   const top = probs ? topOf(probs) : null;
@@ -221,6 +239,8 @@ export function BreakModel() {
                 <div className="mt-1 flex flex-wrap gap-2">
                   {DOTS.map(([name, x, y]) => <button key={name} type="button" className="btn btn-quiet btn-sm" disabled={spent.includes(name)} onClick={() => { stroke({ x, y }, { x, y }, false); setDots([...dots, name]); reread(name); }}>{name}</button>)}
                 </div>
+                <div className="mt-3"><button type="button" className="btn btn-quiet btn-sm" onClick={hint}>Give me a hint</button></div>
+                <p aria-live="polite" className={cx("font-semibold", tip && "mt-2 rounded-md bg-yellow-tint px-3 py-2")}>{tip}</p>
                 {spent.length > 0 && <p className="mt-2 text-sm text-ink-soft">A spot that has worked once is used up. Find another weak point.</p>}
               </div>
             )}

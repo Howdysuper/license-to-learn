@@ -1,5 +1,5 @@
 // lib/tools/citation.ts: formats citations for AI output (APA 7 and MLA 9) and writes disclosure statements.
-// Follows the APA Style blog's September 2025 formats for generative AI and the MLA Style Center guidance on generative AI.
+// Follows the APA Style blog's September 2025 formats for generative AI and the MLA Style Center's August 2025 update.
 
 export type CitationInput = {
   tool: string; // ChatGPT
@@ -40,10 +40,11 @@ export function apaInText(c: CitationInput): string {
   return `(${clean(c.company)}, ${parts(c.date).y})`;
 }
 
+/** MLA 9 works-cited entry. MLA prefers the chat's share link, and accepts the tool's address if there is none. */
 export function mla(c: CitationInput): string {
   const { y, m, d } = parts(c.date);
   const prompt = clean(c.prompt).replace(/[.?!]+$/, "");
-  return `"${prompt}" prompt. ${clean(c.tool)}, ${clean(c.version)} version, ${clean(c.company)}, ${d} ${MLA_MONTHS[m - 1]} ${y}, ${stripProtocol(clean(c.url))}.`;
+  return `"${prompt}" prompt. ${clean(c.tool)}, model ${clean(c.version)}, ${clean(c.company)}, ${d} ${MLA_MONTHS[m - 1]} ${y}, ${stripProtocol(clean(c.shareUrl) || clean(c.url))}.`;
 }
 
 export function mlaInText(c: CitationInput): string {

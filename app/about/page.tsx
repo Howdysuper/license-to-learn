@@ -35,7 +35,7 @@ export default function AboutPage() {
           <div className="prose-road mt-4 text-lg">
             <p><Inline text="In a late 2025 survey, 54% of U.S. teens said they had used chatbots for schoolwork, and about 1 in 10 said they do all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
             <p><Inline text="The OECD describes a paradox: AI can improve the work students hand in without improving what they learn {{oecd-2026}}. In one experiment, students who practiced with plain GPT-4 did 48% better in practice and 17% worse on the exam {{bastani-2025}}. Researchers also separate using AI to get answers from using AI for help without the answer {{csm-2026}}. Module 2 is built on that difference." /></p>
-            <p><Inline text="A meta-analysis found small positive effects of gamification on learning, and that a story around the game elements helped shape behavior {{sailer-2020}}. That's why there is one story, driver's ed. Miles reward correct first tries, labs and spaced reviews, not time spent clicking. There is no leaderboard." /></p>
+            <p><Inline text="A meta-analysis found small positive effects of gamification on learning, and that a story around the game elements helped shape behavior {{sailer-2020}}. That's why there is one story, driver's ed. We were not the first to compare the two: a New York Times article did in February 2026 {{nyt-2026}}. Miles reward correct first tries, labs and spaced reviews, not time spent clicking. There is no leaderboard." /></p>
           </div>
         </div>
         <div>

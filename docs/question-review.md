@@ -27,11 +27,11 @@ Read ten at a time. Tick the box when your team agrees with a question, or write
   - *Why:* Learned behavior follows the data, so it can change. It is neither perfect nor random.
 
 - [ ] **4. (rt-4)** A model reads worksheets well at school but badly at home. Which test best shows whether lighting is the cause?
-  - **RIGHT:** Photograph one sheet in both places and compare
+  - **RIGHT:** Photograph one sheet in one spot, lamp on and lamp off
   - Try one sheet at school and a different one at home
   - Ask the model how sure it is about each photo
   - Train it longer on the same school photos again
-  - *Why:* Only the place changes, so any difference comes from the place.
+  - *Why:* Only the light changes, so any difference comes from the light.
 
 - [ ] **5. (rt-5)** A model that finds cracks in bridges was trained on 5,000 photos, all taken in summer. What should the team collect next?
   - **RIGHT:** Photos of bridges in snow, rain and low light
@@ -513,7 +513,7 @@ Read ten at a time. Tick the box when your team agrees with a question, or write
   - "Write a stronger ending in my own style."
   - **RIGHT:** "Name my two weakest points and say why."
   - "Make it flow better, but keep my ideas."
-  - *Why:* Only the first one leaves every word to you. The rest have AI write.
+  - *Why:* Asking for your weakest points leaves every word to you. The others have AI write.
 
 - [ ] **71. (2.4-b)** AI rewrote your paragraph, and your teacher allows AI. What have you still lost?
   - Your right to turn in the paragraph at all

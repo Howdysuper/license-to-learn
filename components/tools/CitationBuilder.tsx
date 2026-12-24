@@ -51,12 +51,12 @@ export function CitationBuilder() {
         </label>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block"><span className="text-sm font-semibold">Company</span><input className="field mt-1" value={c.company} onChange={(e) => set({ company: e.target.value })} /></label>
-          <label className="block"><span className="text-sm font-semibold">Version or model</span><input className="field mt-1" value={c.version} onChange={(e) => set({ version: e.target.value })} /></label>
+          <label className="block"><span className="text-sm font-semibold">Model</span><input className="field mt-1" value={c.version} onChange={(e) => set({ version: e.target.value })} /></label>
           <label className="block"><span className="text-sm font-semibold">Date you used it</span><input type="date" className="field mt-1" value={c.date} onChange={(e) => set({ date: e.target.value || today() })} /></label>
           <label className="block"><span className="text-sm font-semibold">Web address</span><input className="field mt-1" value={c.url} onChange={(e) => set({ url: e.target.value })} /></label>
         </div>
         <label className="block"><span className="text-sm font-semibold">Title of the chat (for APA)</span><input className="field mt-1" value={c.chatTitle} onChange={(e) => set({ chatTitle: e.target.value })} /></label>
-        <label className="block"><span className="text-sm font-semibold">Share link to the chat (for APA)</span><input className="field mt-1" value={c.shareUrl} placeholder="https://chatgpt.com/share/..." onChange={(e) => set({ shareUrl: e.target.value })} /></label>
+        <label className="block"><span className="text-sm font-semibold">Share link to the chat</span><input className="field mt-1" value={c.shareUrl} placeholder="https://chatgpt.com/share/..." onChange={(e) => set({ shareUrl: e.target.value })} /></label>
         <label className="block"><span className="text-sm font-semibold">Your prompt (for MLA)</span><input className="field mt-1" value={c.prompt} onChange={(e) => set({ prompt: e.target.value })} /></label>
         <fieldset>
           <legend className="text-sm font-semibold">How did you use it? (for the disclosure)</legend>
@@ -77,7 +77,7 @@ export function CitationBuilder() {
         <CopyRow label="MLA 9 works-cited entry" text={mla(c)} />
         <CopyRow label="MLA in-text citation" text={mlaInText(c)} />
         <CopyRow label="Disclosure statement" text={disclosure(c, uses, own)} />
-        <p className="text-sm text-ink-soft">A share link lets anyone who has it read that chat, so check it for private details first. In APA, chat titles and tool names are in italics. Your teacher&apos;s format rules come first.</p>
+        <p className="text-sm text-ink-soft">A share link lets anyone who has it read that chat, so check it for private details first. In APA, put the chat title and tool name in italics. In MLA, only the tool name. Your teacher&apos;s format rules come first.</p>
       </div>
     </div>
   );
@@ -93,9 +93,9 @@ export function CitationGuided() {
       { text: "Anthropic. (2027). Claude [Large language model]. https://claude.ai", ok: false, why: "That cites the tool in general. You quoted one chat, so point your reader to that chat." },
     ],
     mla: [
-      { text: mla(base), ok: true, why: "Prompt description, tool, version, company, date, URL." },
+      { text: mla(base), ok: true, why: "Prompt description, tool, model, company, date, share link." },
       { text: "Anthropic. Claude. 3 Mar. 2027, claude.ai.", ok: false, why: "MLA starts with a description of your prompt in quotation marks." },
-      { text: "\"Summarize the main causes of the Dust Bowl.\" Claude, 2027.", ok: false, why: "Missing the word prompt, the version, the company, the full date and the URL." },
+      { text: "\"Summarize the main causes of the Dust Bowl.\" Claude, 2027.", ok: false, why: "Missing the word prompt, the model, the company, the full date and the link." },
     ],
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [pick, setPick] = useState<{ apa: number | null; mla: number | null }>({ apa: null, mla: null });

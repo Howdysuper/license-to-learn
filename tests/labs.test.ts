@@ -141,7 +141,8 @@ describe("citation builder (golden outputs)", () => {
   it("APA 7, one chat", () => expect(apaChat(c)).toBe("OpenAI. (2027, March 3). Causes of the Dust Bowl [Generative AI chat]. ChatGPT. https://chatgpt.com/share/abc"));
   it("APA 7, one chat with no link yet", () => expect(apaChat({ ...c, shareUrl: "" })).toContain("[paste the chat's share link]"));
   it("APA 7, the tool", () => expect(apaTool(c)).toBe("OpenAI. (2027). ChatGPT [Large language model]. https://chatgpt.com"));
-  it("MLA 9", () => expect(mla(c)).toBe('"Explain the causes of the Dust Bowl" prompt. ChatGPT, GPT-5 version, OpenAI, 3 Mar. 2027, chatgpt.com.'));
+  it("MLA 9", () => expect(mla(c)).toBe('"Explain the causes of the Dust Bowl" prompt. ChatGPT, model GPT-5, OpenAI, 3 Mar. 2027, chatgpt.com/share/abc.'));
+  it("MLA 9, a tool with no share link", () => expect(mla({ ...c, shareUrl: "" })).toBe('"Explain the causes of the Dust Bowl" prompt. ChatGPT, model GPT-5, OpenAI, 3 Mar. 2027, chatgpt.com.'));
   it("disclosure", () => expect(disclosure(c, ["brainstorm topics", "quiz me"], "")).toBe("I used ChatGPT (OpenAI) on March 3, 2027 to brainstorm topics and quiz me. All writing and final decisions are my own."));
 });
 

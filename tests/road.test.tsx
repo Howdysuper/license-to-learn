@@ -127,6 +127,11 @@ describe("the labs", () => {
   it("opens the explanation once the goal is reached", () => {
     expect(renderToStaticMarkup(<Explain open>Because.</Explain>)).toContain("Because.");
     expect(renderToStaticMarkup(<Explain open={false}>Because.</Explain>)).not.toContain("Because.");
+    // Someone who is stuck has a way in, and is told that it does not count as finishing.
+    const stuck = renderToStaticMarkup(<Explain open={false} onStuck={() => undefined}>Because.</Explain>);
+    expect(stuck).toContain("Open it now");
+    expect(stuck).toContain("finish the lab for the miles");
+    expect(stuck).not.toContain("Because.");
   });
 });
 
