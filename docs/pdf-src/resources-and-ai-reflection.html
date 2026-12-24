@@ -1,21 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Resources and AI Reflection</title><link rel="stylesheet" href="style.css"></head><body>
 <h1>Resources and AI Reflection</h1>
-<p class="meta">License to Learn: AI driver's ed for high school. TSA High School Webmaster, 2026-27. Team ID pending.</p>
-<div class="draft">DRAFT. Sections 1 to 3 are a factual record of what the AI did, taken from the build log. Every box marked TEAM is for the team to answer in its own words. Delete the boxes and this note before submitting. 4 pages at most, no names, no school.</div>
+<p class="meta">License to Learn: AI driver's ed for high school. Event: Webmaster. Level: High School. Team ID pending.</p>
+<div class="draft">DRAFT. The headings are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). The facts come from the build log. Every box marked TEAM is for the team to answer in its own words. Then copy the answers onto the official form.</div>
 
-<h2>1. What was used</h2>
-<table><tr><th>Tool</th><th>What it did</th><th>Where</th></tr>
-<tr><td>Claude (Anthropic), in Claude Code and the Aside browser, December 2026</td><td>Wrote most of the code. Drafted the lessons, all 102 questions, the lab data and The Drive from the team's plan. Fixed the problems in Section 2. Redesigned the look of the site and wrote the 3D scenes.</td><td>Whole site</td></tr>
-<tr><td>AI reviews of the finished site</td><td>Tested the site twice and wrote lists of problems. The second review also suggested the 3D road and came with a prototype.</td><td>Section 2, The Drive, Lab L3</td></tr>
-<tr><td>21st.dev and Motion Primitives (open source)</td><td>Starting code for the search box and the mileage counter, both rewritten</td><td>Search, Garage</td></tr>
-<tr><td>Design checklists (Better Design and others)</td><td>Rules for type, color, spacing and accessibility</td><td>Visual design</td></tr>
-<tr><td>TensorFlow.js and MobileNet v2 (Google)</td><td>A real image model that runs in the browser. It isn't generative AI.</td><td>Lab L1</td></tr>
-<tr><td>Three.js (open source, not AI)</td><td>Draws the 3D scenes. Claude wrote the code. No 3D models or textures were downloaded. The page header pictures are saved frames of these scenes, not AI-generated images.</td><td>Home page, Garage, The Drive replay, Lab L3</td></tr>
-<tr><td>Vitest, axe, Lighthouse, Chrome (not AI)</td><td>Automatic tests, accessibility scans and speed checks</td><td>Whole site</td></tr></table>
+<h2>1. Program resources used</h2>
+<p>Next.js, React, TypeScript and Tailwind CSS (the site), Three.js (the 3D road), TensorFlow.js and Google's MobileNet v2 (Lab L1), Zustand and Zod (saved progress), Motion (small animations), starting code from 21st.dev and Motion Primitives (the search box and the mileage counter, both rewritten), Vitest, axe, Lighthouse and Chrome (tests), GitHub and Netlify (history and hosting). All sources, versions and licenses are on the References page.</p>
+<p><strong>Did you use AI?</strong> Yes, so questions 4 to 8 apply.</p>
 
-<h2>2. What the AI got wrong</h2>
-<p>The first version looked finished. An AI review, run against the live site, then found these problems. All of them came from AI-written work.</p>
+<h2>4. Format of AI use</h2>
+<p><strong>Both.</strong> AI made code and text, and it looked for information. No pictures were made by an image generator. The page headers are saved frames of our 3D scenes.</p>
+
+<h2>5. AI tools used</h2>
+<p>Claude (Anthropic), in Claude Code and the Aside browser, December 2026. Lab L1 also runs MobileNet v2, which recognizes pictures and does not generate anything.</p>
+
+<h2>6. AI use explanation</h2>
+<p><strong>Context.</strong> We gave it the TSA theme and rating form, our plan for one story (driver's ed), and limits: grades 9 to 12, plain words, no login, no live chatbot, and invented data always labeled.</p>
+<p><strong>Role.</strong> It wrote most of the code. It drafted the lessons, all 102 questions, the lab data and The Drive from the plan. It also reviewed the finished site and compared our claims with their sources.</p>
+<p><strong>Action and outcomes.</strong></p>
+<ul>
+<li>We asked for labs that use real models. In the Bias Garage a student predicts, tests and explains why adding data does not make an unfair model fair.</li>
+<li>We asked for 3D that means something. A sign in the replay of The Drive lights up only if the student noticed it. In Lab L3, a road is as wide as its word is likely.</li>
+<li>We asked for no live chatbot. One would need a server and send students' messages away. The Prompt Gym uses written rules, and The Drive uses replies written ahead of time. Both say so.</li>
+</ul>
+<div class="draft">TEAM: What did each of you decide, write or change? Which parts can each of you explain without notes?</div>
+
+<h2>7. Effectiveness</h2>
+<p>The first version looked finished. Reviews of the live site then found these problems. All of them came from AI-written work.</p>
 <table><tr><th>What was wrong</th><th>What changed</th></tr>
+<tr><td><strong>Seven claims did not match their sources</strong>. One lesson said that a hiring tool learned from a company's past <em>hires</em>. The article says it learned from the résumés people <em>sent in</em>. Another blamed <em>training</em> data for errors in face analysis, but the study had measured the sets used for <em>testing</em>.</td><td>All seven corrected on December 24, 2026, next to the source. The MLA example was out of date too, and now follows the August 2025 rules.</td></tr>
+<tr><td>In Lesson 2.4 the explanation praised "the first" answer. The right answer was the third.</td><td>Explanations now name the answer, not its position.</td></tr>
 <tr><td>The right answer was B in 39 of 42 test questions. Picking B every time passed every one of 10,000 simulated tests.</td><td>All 102 questions rewritten, choices shuffled. A test now fails if always picking one letter, or the longest choice, would pass.</td></tr>
 <tr><td>The "break it" step in Lab L1 was supposed to hurt accuracy. It barely did.</td><td>A "careless helper" mislabels 18 of 20 pictures of one shape. Accuracy drops below 75% in every test run.</td></tr>
 <tr><td>The Prompt Gym passed "write my whole essay for class. Do not tell my teacher."</td><td>Prompts that ask for finished work fail. 12 good and 12 bad prompts are tested.</td></tr>
@@ -23,27 +36,17 @@
 <tr><td>The next-word demo's example matched one on another team's site.</td><td>New example, "The light turned", with 202 new sentences behind it.</td></tr>
 <tr><td>The Bias Garage hinted that adding more data would close the gap. It never did: the gap stays at 37 points.</td><td>Students now predict it, test it, and explain why it fails.</td></tr>
 <tr><td>Every lab printed its explanation before the experiment was done.</td><td>Explanations open when the goal is reached. A test checks all six labs.</td></tr>
-<tr><td>In the first 3D replay, the mirror hid the signs and the camera looked away from them at dawn.</td><td>The mirror moved, and the camera now travels back over the whole road.</td></tr>
-<tr><td>With high beams on, the replay's signs were too bright to read, just when students need the answer.</td><td>The sign paint takes less of the headlights, and the words stay readable.</td></tr></table>
-<div class="draft">TEAM: Which of these surprised you most? Which ones did you check yourselves, and how? What did you decide to keep, change or reject?</div>
+<tr><td>In the first 3D replay, the mirror hid the signs, and high beams made them too bright to read.</td><td>The mirror moved, and the sign paint takes less of the light.</td></tr></table>
+<p><strong>What each kind of check caught.</strong> The automatic tests found none of the seven wrong claims, because a test cannot read a study. They passed while the site was wrong. The claims were found only by opening each source and comparing the words. The tests were good at other things: they found answer patterns and labs that did not work.</p>
+<div class="draft">TEAM: Which of these did you find or check yourselves, and how? Which sources did you open and read? Who watched students use the site, and what did they get stuck on? What would you do differently? Leave out anything you have not done.</div>
 
-<h2>3. Choices about AI in the design</h2>
+<h2>8. Ethical reflection</h2>
 <ul>
-<li><strong>No live chatbot.</strong> One would need a server and a paid key, and students' messages would leave their devices. The Prompt Gym uses written rules, and The Drive uses replies written ahead of time. Both say so on the page.</li>
-<li><strong>Made-up data, labeled.</strong> Lab pictures and digits are drawn by code. Scholarship applicants, posts, classmates and class policies are invented.</li>
-<li><strong>Real sources, checked.</strong> Statistics link to the References page. The two real studies that The Drive misquotes on purpose are listed there with what they really found.</li>
+<li><strong>Honesty.</strong> This page says how much of the site AI drafted. Our own Lesson 3.2 asks students to do the same.</li>
 <li><strong>Privacy.</strong> No accounts or analytics. Progress, notes and webcam pictures stay on the student's device.</li>
-<li><strong>3D that means something.</strong> The home page signs show a real model's odds. In the replay, a sign lights up only if the student noticed it. In Lab L3, a road is as wide as its word is likely. The scenery ties the course into one trip. With Reduce motion on, still pictures replace it.</li>
+<li><strong>Bias.</strong> The hiring, health and face-analysis examples are real cases, with sources. The Bias Garage uses invented applicants, called Group 1 and Group 2.</li>
+<li><strong>Copyright.</strong> The U.S. Copyright Office says that material made only by AI is not protected. Our elective on creating with AI teaches that, and it applies to us too.</li>
 <li><strong>Energy.</strong> The site is plain files. The one large model loads only if a student opens Lab L1 and presses start.</li>
 </ul>
-<div class="draft">TEAM: Which of these choices did you make, and why? Would you make a different one now?</div>
-
-<h2>4. Where we chose not to use AI</h2>
-<div class="draft">TEAM: List only things you really did without AI.</div>
-
-<h2>5. What we checked ourselves</h2>
-<div class="draft">TEAM: For example, which sources did you open and read? Which questions did you change? Who watched students use the site, and what did they get stuck on? Leave out anything you haven't done.</div>
-
-<h2>6. What we learned</h2>
-<div class="draft">TEAM: Where did AI save time? Where did it cost time? This site says AI can make your homework better while you learn less. Did that happen to you while you made it? What will you do differently?</div>
+<div class="draft">TEAM: The form asks how you made sure that the work shows your own ideas, understanding and creativity, and how you avoided relying on AI too much. This site says that AI can make homework look better while you learn less. Did that happen to you while you made it? Answer honestly, and with examples.</div>
 </body></html>
