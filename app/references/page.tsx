@@ -61,7 +61,12 @@ export default function ReferencesPage() {
 
       <section id="copyright-checklist" className="mt-8 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="cc-h">
         <h2 id="cc-h" className="text-3xl">3. Student Copyright Checklist</h2>
-        <p className="mt-3 max-w-[70ch] text-lg">The TSA Student Copyright Checklist (1 page).</p>
+        <p className="mt-3 max-w-[70ch] text-lg">The official one-page TSA form, with the answers marked. Student initials and the advisor&apos;s signatures are added before submission.</p>
+        <ul className="mt-3 grid max-w-[70ch] list-disc gap-1.5 pl-6">
+          <li><strong>Sound: yes, not copyrighted.</strong> Lessons can be read aloud by the voice built into the visitor&apos;s own device. The site has no music or sound files.</li>
+          <li><strong>Graphics: yes, not copyrighted by others.</strong> Every picture is a render of our own 3D scene or drawn in code, with open-license icons.</li>
+          <li><strong>Research by others: yes, cited.</strong> See the sources above.</li>
+        </ul>
         <a href="/pdf/student-copyright-checklist.pdf" className="btn btn-primary mt-4">Open the Student Copyright Checklist (PDF)</a>
       </section>
 

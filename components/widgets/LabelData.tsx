@@ -24,6 +24,8 @@ export default function LabelData() {
   }, [labels]);
   const acc = accuracy(model, POINTS.map((p) => [p.x / 9, (p.y - 3) / 7]), POINTS.map((p) => p.label));
 
+  const missed = Math.round((1 - acc) * POINTS.length); // students on the wrong side, going by their true labels
+
   // decision line: w0*nx + w1*ny + b = 0  →  ny = -(w0*nx + b)/w1
   const line = (() => {
     const [w0, w1] = model.w;
@@ -67,8 +69,8 @@ export default function LabelData() {
           </ul>
           <div className="mt-4 rounded-md bg-paper-2 p-3" aria-live="polite">
             <p><strong>{flipped}</strong> wrong {flipped === 1 ? "label" : "labels"} in the data.</p>
-            <p>The model agrees with the true labels on <strong>{Math.round(acc * 100)}%</strong> of students.</p>
-            {flipped >= 2 && <p className="mt-1 text-sm">See how the line tilted? A couple of bad labels teach the model the wrong boundary.</p>}
+            <p>The line now puts <strong>{missed}</strong> of the {POINTS.length} students on the wrong side.</p>
+            {flipped > 0 && <p className="mt-1 text-sm">{missed > 0 ? "The model believed the bad labels, so it learned the wrong boundary." : "The line moved, but it still sorts every student right. Good labels can outvote a few bad ones. Flip more and find out when it breaks."}</p>}
           </div>
           <button type="button" className="btn btn-quiet btn-sm mt-3" onClick={() => setLabels(POINTS.map((p) => p.label))}>Reset labels</button>
         </div>

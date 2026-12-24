@@ -13,8 +13,7 @@ export const NAV = [
   { href: "/test-track/", label: "Labs" },
   { href: "/road-test/", label: "Tests" },
   { href: "/toolkit/", label: "Toolkit" },
-  { href: "/educators/", label: "Educators" },
-  { href: "/judges/", label: "Judges" },
+  { href: "/about/", label: "More" }, // opens a list: see MORE in components/site/Header.tsx
 ];
 
 export function cx(...parts: (string | false | null | undefined)[]) {

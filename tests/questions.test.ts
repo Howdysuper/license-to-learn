@@ -34,6 +34,13 @@ describe("question bank", () => {
     }
   });
 
+  it("gives every lesson question a hint that does not contain the answer", () => {
+    for (const q of LESSON_QS) {
+      expect(q.hint?.length, q.id).toBeGreaterThan(20);
+      expect(q.hint!.toLowerCase(), q.id).not.toContain(q.options[q.answer].toLowerCase().replace(/"/g, ""));
+    }
+  });
+
   it.each(BANKS)("%s: each position is correct 20% to 30% of the time", (_, bank) => {
     for (let pos = 0; pos < 4; pos++) {
       const share = bank.filter((q) => q.answer === pos).length / bank.length;

@@ -1,6 +1,6 @@
 "use client";
 // components/site/Header.tsx: the top bar. Wordmark, five nav items with plain names (Lessons opens a panel with
-// each module's progress gauge, Tests opens the two tests), search, reading settings, and a link to your garage.
+// each module's progress gauge, Tests and More open lists), search, reading settings, and a link to your garage.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -34,6 +34,15 @@ const TESTS = [
   { href: "/the-drive/", title: "The Drive", note: "One school night with an AI. Your choices are the test." },
   { href: "/license/", title: "Your AI License", note: "See your card and print it." },
 ];
+
+const MORE = [
+  { href: "/judges/", title: "For judges", note: "The site in five minutes." },
+  { href: "/educators/", title: "For educators", note: "Lesson plans, worksheets and a standards map." },
+  { href: "/about/", title: "About and process", note: "The research, and what we got wrong first." },
+  { href: "/references/", title: "References", note: "Sources, permissions and the AI reflection." },
+];
+
+const LISTS: Record<string, typeof TESTS> = { Tests: TESTS, More: MORE };
 
 /** A nav item that opens a panel. It closes on Escape, on a click outside, and when the page changes. */
 function DropMenu({ label, active, width, children }: { label: string; active: boolean; width: string; children: React.ReactNode }) {
@@ -101,10 +110,10 @@ export function Header() {
                 </ul>
                 <div className="mt-2 flex gap-4 border-t border-rule px-2 pt-2"><Link href="/modules/">All 18 lessons</Link><Link href="/electives/">Extra lessons</Link></div>
               </DropMenu>
-            ) : item.label === "Tests" ? (
-              <DropMenu key={item.href} label="Tests" active={TESTS.some((t) => isActive(t.href))} width="w-[24rem]">
+            ) : item.label === "Tests" || item.label === "More" ? (
+              <DropMenu key={item.href} label={item.label} active={LISTS[item.label].some((t) => isActive(t.href))} width="w-[24rem]">
                 <ul className="grid gap-1">
-                  {TESTS.map((t) => (
+                  {LISTS[item.label].map((t) => (
                     <li key={t.href}>
                       <Link href={t.href} className="block rounded-md p-2.5 text-ink no-underline hover:bg-paper-2">
                         <span className="block font-display font-extrabold">{t.title}</span>
@@ -115,7 +124,7 @@ export function Header() {
                 </ul>
               </DropMenu>
             ) : (
-              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cx("min-h-11 items-center whitespace-nowrap rounded-md px-3 font-semibold no-underline hover:bg-asphalt-3", item.label === "Judges" ? "hidden xl:flex" : "flex", isActive(item.href) ? "text-yellow" : "text-on-dark")}>
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cx("min-h-11 items-center whitespace-nowrap rounded-md px-3 font-semibold no-underline hover:bg-asphalt-3", "flex", isActive(item.href) ? "text-yellow" : "text-on-dark")}>
                 {item.label}
               </Link>
             ),
@@ -144,10 +153,10 @@ export function Header() {
             {MODULES.map((m) => (
               <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>Module {m.number}: {m.title}<span className="block text-sm font-normal text-on-dark-soft">{m.requirement}</span></span></Link></li>
             ))}
-            {NAV.filter((n) => n.label !== "Lessons" && n.label !== "Tests").map((n) => (
+            {NAV.filter((n) => !["Lessons", "Tests", "More"].includes(n.label)).map((n) => (
               <li key={n.href}><Link href={n.href} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">{n.label}</Link></li>
             ))}
-            {TESTS.map((t) => (
+            {[...TESTS, ...MORE].map((t) => (
               <li key={t.href}><Link href={t.href} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">{t.title}</Link></li>
             ))}
           </ul>

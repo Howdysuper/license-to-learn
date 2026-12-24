@@ -19,6 +19,15 @@ type Props = {
   privacy?: string;
 };
 
+/** What the best score counts in each lab. The Bias Lab has no score: you find the cause or you don't. */
+const BEST: Partial<Record<LabId, (n: number) => string>> = {
+  "next-word": (n) => `${n} of 3 experiments done.`,
+  "break-the-model": (n) => `${n} of 3 digits broken.`,
+  "prompt-gym": (n) => `${n} prompts passed so far. The goal is 5.`,
+  "teach-a-machine": (n) => `Your best model got ${n}% right. The goal is 80%.`,
+  "spot-the-fake": (n) => `Your best round was ${n}% right.`,
+};
+
 /** The explanation gives the experiment away, so it stays closed until the goal is reached. A student who is stuck can still
  *  open it, because leaving without the idea is worse than spoiling the surprise. That earns no miles and no badge. */
 export function Explain({ open, onStuck, children }: { open: boolean; onStuck?: () => void; children: React.ReactNode }) {
@@ -73,7 +82,7 @@ export function LabShell({ id, steps, step, children, explain, reflection, priva
               {hydrated && state?.goalReached ? (
                 <p className="flex items-center gap-2 font-semibold text-green"><CheckCircle2 size={20} aria-hidden /> Goal reached (+100 mi)</p>
               ) : (
-                <p className="text-ink-soft">Goal not reached yet.{state?.best !== undefined ? ` Best so far: ${state.best}.` : ""}</p>
+                <p className="text-ink-soft">Goal not reached yet.{state?.best !== undefined && BEST[id] ? ` ${BEST[id](state.best)}` : ""}</p>
               )}
             </div>
           </div>

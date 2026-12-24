@@ -30,7 +30,9 @@ export type Question = {
   prompt: string;
   options: string[];
   answer: number;
-  /** Why the right answer is right; shown after any attempt. */
+  /** Shown after a wrong try. It points at the idea, and never gives the answer away. */
+  hint?: string;
+  /** Why the right answer is right; shown once the question is finished. */
   why: string;
 };
 

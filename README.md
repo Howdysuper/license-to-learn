@@ -30,7 +30,7 @@ npm run build    # writes the finished site to out/
 | `public/scenes/` | Still pictures of our own 3D scenes: page headers, and what visitors see without 3D |
 | `design/missed-sign/` | Three versions of one moment, for the team to compare and vote on |
 | `public/models/` | MobileNet v2 (Google, Apache 2.0), so Lab 1 needs no other server |
-| `docs/pdf-src/` | HTML sources for the two PDFs in `public/pdf/` (open in Chrome and print to PDF) |
+| `docs/pdf-src/` | HTML source for the AI reflection PDF in `public/pdf/` (open in Chrome and print to PDF) |
 | `scripts/` | Post-build step that fixes prefetch file names when building on Windows |
 
 ## Deploy
@@ -43,7 +43,7 @@ npx netlify-cli deploy --prod --dir out --no-build --site <site id>
 ## Before submission
 
 0. Vote on the missed sign (`design/missed-sign/README.md`), and take turns with `docs/explain/road-quiz.md`.
-1. Set the real TSA team ID: `teamId` in `lib/site.ts`, and in both files in `docs/pdf-src/`.
+1. Set the real TSA team ID: `teamId` in `lib/site.ts`, and in `docs/pdf-src/resources-and-ai-reflection.html`.
 2. Replace `public/pdf/student-copyright-checklist.pdf` with the completed official TSA form.
 3. Rewrite the Resources and AI Reflection in the team's own words (4 pages at most) and re-print it.
 4. Read through `docs/question-review.md` and approve or change each question.
