@@ -27,11 +27,11 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
   const lab = LABS.find((x) => x.id === m.lab)!;
   return (
     <>
-    <PageHead scene={m.slug} crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Lessons" }, { label: m.title }]} over={`Module ${m.number}, ${lessons.length} lessons, about ${minutes} minutes`} title={m.title} lead={<>Goal: {m.goal}</>}>
+    <PageHead scene={m.slug} crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Lessons" }, { label: m.title }]} over={`Module ${m.number}: ${m.requirement}`} title={m.title} lead={<>Goal: {m.goal}</>}>
       <Link href={lessonHref(lessons[0].id)} className="btn btn-yellow">Start with {lessons[0].id}</Link>
     </PageHead>
     <div className="container-road py-10">
-      <p className="text-ink-soft">Covers the theme requirement: {m.requirement}.</p>
+      <p className="text-ink-soft">{lessons.length} lessons, about {minutes} minutes in all.</p>
       <section className="mt-6" aria-labelledby="lessons-h">
         <h2 id="lessons-h" className="text-3xl">Lessons</h2>
         <div className="mt-5"><LessonList lessons={lessons} /></div>

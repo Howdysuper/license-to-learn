@@ -22,13 +22,14 @@ type Props = {
   roadTest?: number;
   badges?: number;
   drive?: number; // best score out of 12
+  sample?: boolean; // stamps SAMPLE across the card, so nobody takes the preview for their own
   id?: string;
   className?: string;
 };
 /** The wavy lines printed on banknotes and licenses: many copies of one curve, each a little further along. */
 const WAVES = Array.from({ length: 22 }, (_, k) => `M-10 ${20 + k * 9} ${Array.from({ length: 13 }, (_, i) => `Q${i * 32 + 6} ${(i % 2 ? 1 : -1) * (13 - k * 0.7) + 20 + k * 9} ${i * 32 + 22} ${20 + k * 9}`).join(" ")}`).join(" ");
 
-export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest, badges = 0, drive, id, className }: Props) {
+export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest, badges = 0, drive, sample, id, className }: Props) {
   const s = STAGE_STYLE[stage];
   const fact = (term: string, value: React.ReactNode, wide = "") => <div className={wide}><dt className="text-[0.86em] text-ink-soft">{term}</dt><dd className="font-code font-bold tabular-nums">{value}</dd></div>;
   return (
@@ -60,6 +61,7 @@ export function LicenseCard({ name, stage, endorsements, miles, issued, roadTest
           {fact("The Drive", drive !== undefined ? `${drive}/12` : "Not yet")}
         </dl>
       </div>
+      {sample && <span className="absolute bottom-[5%] right-[4%] -rotate-6 rounded-[1.2cqw] border-[0.6cqw] border-red bg-sign-white px-[2.4cqw] py-[1cqw] font-display text-[5cqw] font-black leading-none text-red">SAMPLE</span>}
     </div>
   );
 }

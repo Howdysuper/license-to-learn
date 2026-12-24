@@ -58,7 +58,7 @@ export default function ReferencesPage() {
 
       <section id="copyright-checklist" className="mt-8 rounded-lg border-2 border-ink bg-sign-white p-6" aria-labelledby="cc-h">
         <h2 id="cc-h" className="text-3xl">3. Student Copyright Checklist</h2>
-        <p className="mt-3 max-w-[70ch] text-lg">The completed TSA Student Copyright Checklist (1 page).</p>
+        <p className="mt-3 max-w-[70ch] text-lg">The TSA Student Copyright Checklist (1 page).</p>
         <a href="/pdf/student-copyright-checklist.pdf" className="btn btn-primary mt-4">Open the Student Copyright Checklist (PDF)</a>
       </section>
 

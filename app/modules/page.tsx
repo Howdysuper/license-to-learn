@@ -21,8 +21,8 @@ export default function ModulesPage() {
               <h2 id={`m-${m.slug}`} className="mt-4 text-[clamp(2rem,4vw,3rem)]">
                 <Link href={`/modules/${m.slug}/`} className="text-ink no-underline hover:underline">{m.number}. {m.title}</Link>
               </h2>
-              <p className="mt-2 text-lg">{m.goal}</p>
-              <p className="mt-1 text-ink-soft">Theme requirement: {m.requirement[0].toLowerCase() + m.requirement.slice(1)}.</p>
+              <p className="mt-2 text-xl font-semibold">{m.requirement}</p>
+              <p className="mt-1 text-lg">{m.goal}</p>
             </div>
             <LessonList lessons={lessonsIn(m.slug)} />
           </section>

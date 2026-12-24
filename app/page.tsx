@@ -49,7 +49,7 @@ export default function Home() {
           return (
             <JourneyStop key={m.slug} id={m.slug} className="mt-[60svh]">
               <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
-                <p className="font-semibold">{lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
+                <p className="font-semibold">{m.requirement}: {lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
                 <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
                 <p className="mt-2 text-lg font-semibold">{m.goal}</p>
                 <ul className="mt-4 grid gap-1.5 border-t-2 border-[var(--line)] pt-4">
@@ -84,7 +84,7 @@ export default function Home() {
         </JourneyStop>
 
         <JourneyStop id="license" className="mt-[60svh]">
-          <HoloCard strong><LicenseCard name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
+          <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
           <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
             <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>
             <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit, then two modules and two labs for a Provisional. Pass everything for the full license.</p>

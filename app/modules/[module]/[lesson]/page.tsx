@@ -46,11 +46,8 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
     <article className="pb-8">
       <RouteBar lessons={inModule} current={l.id} moduleTitle={m.title} />
 
-      <PageHead scene={m.slug} small crumbs={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} over={`Module ${m.number}: ${m.title}`} title={<><span className="text-yellow">{l.id}</span> {l.title}</>}>
+      <PageHead scene={m.slug} small crumbs={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} over={`Module ${m.number}: ${m.requirement}`} title={<><span className="text-yellow">{l.id}</span> {l.title}</>}>
               <span className="chip"><Clock size={14} aria-hidden /> {l.minutes} min</span>
-              {l.ailit.map((d) => <span key={d} className="chip">AILit: {d}</span>)}
-              <span className="chip">UNESCO: {l.unesco}</span>
-              {l.bigIdea && <span className="chip">AI4K12 {l.bigIdea.replace("Big Idea", "idea").replace("Big Ideas", "ideas")}</span>}
               <LessonStatus lessonId={l.id} />
               <ListenButton targetId="lesson-body" />
       </PageHead>
@@ -126,6 +123,9 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
               ) : null;
             })}
           </ul>
+          {/* Standards are for teachers, so they sit here and not above the lesson. */}
+          <h2 className="mt-6 font-display text-lg font-extrabold">For teachers</h2>
+          <p className="mt-2 text-sm text-ink-soft">AILit: {l.ailit.join(", ")}. UNESCO: {l.unesco}.{l.bigIdea && ` AI4K12: ${l.bigIdea}.`} <Link href="/educators/">See the standards map</Link></p>
           <p className="mt-5 text-sm text-ink-soft"><Inline text="Underlined words open short definitions from the Road Signs glossary." /></p>
         </aside>
       </div>

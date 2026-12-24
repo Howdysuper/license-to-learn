@@ -142,7 +142,7 @@ export function Header() {
           <ul className="container-road grid gap-1 py-3">
             <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My garage ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
             {MODULES.map((m) => (
-              <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">Module {m.number}: {m.title}</Link></li>
+              <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>Module {m.number}: {m.title}<span className="block text-sm font-normal text-on-dark-soft">{m.requirement}</span></span></Link></li>
             ))}
             {NAV.filter((n) => n.label !== "Lessons" && n.label !== "Tests").map((n) => (
               <li key={n.href}><Link href={n.href} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">{n.label}</Link></li>
