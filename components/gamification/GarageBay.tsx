@@ -2,7 +2,7 @@
 // components/gamification/GarageBay.tsx: the top of the Garage. Your car in 3D, your miles, and a paint shop. The color you
 // pick is saved with your progress and is the car you drive on the home page. Without 3D you get a picture and the same controls.
 import { useEffect, useRef, useState } from "react";
-import { Flame, Lightbulb } from "lucide-react";
+import { Award, Flame, Lightbulb } from "lucide-react";
 import { BADGES } from "@/content/badges";
 import { PAINT_VAR } from "@/components/home/Journey";
 import { prefersStill } from "@/components/road/Road";
@@ -74,6 +74,7 @@ export function GarageBay() {
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Odometer value={p.miles} />
             <p className="flex items-center gap-2 text-lg font-semibold"><Flame size={22} className="text-yellow" aria-hidden /> {liveStreak(p, new Date())}-day drive</p>
+            <p className="flex items-center gap-2 text-lg font-semibold"><Award size={22} className="text-yellow" aria-hidden /> {p.badges.length} of {BADGES.length} badges</p>
           </div>
         </div>
         <div className="pointer-events-auto rounded-xl bg-asphalt/90 p-4 lg:col-start-1 lg:row-start-2 lg:self-end">

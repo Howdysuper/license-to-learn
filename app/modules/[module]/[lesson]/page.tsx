@@ -1,5 +1,5 @@
 // app/modules/[module]/[lesson]/page.tsx: the lesson template, pre-rendered for all 18 lessons.
-// Hook, explain, worked example, your turn, takeaways, check, try this tonight, sources, previous and next.
+// Hook, goal, explain, worked example, your turn, takeaways, check, try this tonight, sources, previous and next.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -57,6 +57,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
           <section aria-labelledby="hook-h" className="border-l-[0.375rem] border-yellow bg-sign-white px-6 py-5">
             <h2 id="hook-h" className="text-base font-bold text-ink-soft">The question</h2>
             <p className="mt-1 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-extrabold leading-snug">{l.hook}</p>
+            <p className="mt-3 max-w-[60ch] text-lg"><strong>By the end you can</strong> {l.goal.replace(/\.$/, "")}.</p>
           </section>
 
           <section aria-labelledby="explain-h" className="prose-road measure mt-10">

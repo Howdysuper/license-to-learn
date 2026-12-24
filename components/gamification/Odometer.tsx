@@ -25,7 +25,8 @@ function Wheel({ mv, n }: { mv: MotionValue<number>; n: number }) {
 function Digit({ value, place }: { value: number; place: number }) {
   const digit = Math.floor(value / place) % 10;
   const mv = useSpring(motionValue(digit), SPRING);
-  useEffect(() => mv.set(digit), [mv, digit]);
+  // A tab in the background draws no frames, so the wheels would stop halfway and show old miles.
+  useEffect(() => { if (document.hidden) mv.jump(digit); else mv.set(digit); }, [mv, digit]);
   return (
     <span className="relative inline-block h-[1.25em] w-[0.95em] overflow-hidden rounded-[3px] bg-asphalt text-on-dark">
       {Array.from({ length: 10 }, (_, i) => (

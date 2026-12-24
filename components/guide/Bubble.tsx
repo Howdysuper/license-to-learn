@@ -7,7 +7,7 @@ import { Dot } from "./Dot";
 export function Bubble({ mood, talking, children, className }: { mood: Mood; talking?: boolean; children: React.ReactNode; className?: string }) {
   return (
     <div className={cx("flex flex-col lg:flex-row lg:items-end", className)}>
-      <Dot mood={mood} talking={talking} className="relative -mb-12 lg:z-10 ml-1 h-36 w-auto shrink-0 self-start sm:h-44 lg:-mr-7 lg:mb-0 lg:ml-0 lg:h-[clamp(14rem,40svh,19rem)] lg:self-end" />
+      <Dot mood={mood} talking={talking} className="relative -mb-10 lg:z-10 ml-1 h-28 w-auto shrink-0 self-start sm:h-44 lg:-mr-7 lg:mb-0 lg:ml-0 lg:h-[clamp(14rem,40svh,19rem)] lg:self-end" />
       <div className="relative w-full rounded-2xl bg-sign-white p-4 text-ink shadow-[0_24px_50px_-14px_rgb(0_0_0/0.7)] sm:p-5 lg:mb-[clamp(1.25rem,5svh,3rem)] lg:max-w-[27.5rem]">
         <span aria-hidden className="absolute bottom-[clamp(5rem,17svh,8rem)] left-0 hidden h-6 w-6 -translate-x-[45%] rotate-45 rounded-sm bg-sign-white lg:block" />
         <div className="relative">{children}</div>

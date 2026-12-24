@@ -11,6 +11,7 @@ export const MODULE3: Lesson[] = [
     minutes: 7,
     ailit: ["Engage", "Manage"],
     unesco: "Apply",
+    goal: "work out if AI is allowed on an assignment, and what to do when the rule is unclear",
     hook: "In first period, AI is banned. In third period, it's required. How are you supposed to know what's allowed?",
     explain: [
       "[[academic-integrity|Academic integrity]] means doing your own work honestly and giving credit for any help you used. AI didn't change that rule. It changed how many ways there are to break it by accident.",
@@ -52,6 +53,7 @@ export const MODULE3: Lesson[] = [
     minutes: 6,
     ailit: ["Manage"],
     unesco: "Apply",
+    goal: "write an AI disclosure, and cite a chat in APA or MLA style",
     hook: "If you quote a book, you cite it. If AI helped you write, what do you owe your reader?",
     explain: [
       "Two different things, both important. A [[disclosure|disclosure statement]] says **how** you used AI in your work. A [[citation]] credits **specific AI output** you quote or paraphrase.",
@@ -94,6 +96,7 @@ export const MODULE3: Lesson[] = [
     minutes: 7,
     ailit: ["Shape"],
     unesco: "Understand",
+    goal: "check an automated decision for bias, and explain why deleting a column is not enough",
     hook: "A computer has no opinions. So how can it be unfair?",
     explain: [
       "Remember Lesson 1.2: a model learns whatever patterns are in its data. If the data reflects unfair history, the model learns the unfairness too, and then repeats it at scale. That's [[bias]] in AI.",
@@ -135,6 +138,7 @@ export const MODULE3: Lesson[] = [
     minutes: 6,
     ailit: ["Engage"],
     unesco: "Apply",
+    goal: "take the private details out of a prompt before you send it",
     hook: "You'd never post your friend's address on social media. Would you paste it into a chatbot?",
     explain: [
       "Everything you type into an online AI tool is sent to a company's computers. Depending on the service and your settings, it may be stored, reviewed by people or used to improve future models. Policies differ and change, so the safe habit is to treat a prompt like a public post.",
@@ -175,6 +179,7 @@ export const MODULE3: Lesson[] = [
     minutes: 7,
     ailit: ["Engage"],
     unesco: "Apply",
+    goal: "check a suspicious video without relying on how it looks",
     hook: "A shocking video of a celebrity goes viral. It looks completely real. What's your first move?",
     explain: [
       "A [[deepfake]] is realistic fake media made with AI: a face swapped into a video, a cloned voice, a photo of an event that never happened. Sharing false information you believe is [[misinformation]]; spreading it on purpose is disinformation.",
@@ -215,6 +220,7 @@ export const MODULE3: Lesson[] = [
     minutes: 6,
     ailit: ["Shape", "Create"],
     unesco: "Create",
+    goal: "defend a position on AI in school that admits its costs",
     hook: "Should your school use AI to grade essays? You probably have an opinion. Can you defend it?",
     explain: [
       "AI isn't only something that happens to us. People decide how it gets built, used and limited, and you'll be one of those people sooner than you think. Shaping AI starts with weighing real trade-offs.",

@@ -43,6 +43,8 @@ export type Lesson = {
   ailit: AILitDomain[];
   unesco: UnescoLevel;
   bigIdea?: string; // AI4K12 idea for Module 1
+  /** Finishes the sentence "By the end you can ...". */
+  goal: string;
   hook: string;
   explain: string[];
   example: { title: string; body: string[] };

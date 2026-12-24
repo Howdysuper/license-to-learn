@@ -14,6 +14,7 @@ export const NAV = [
   { href: "/road-test/", label: "Tests" },
   { href: "/toolkit/", label: "Toolkit" },
   { href: "/educators/", label: "Educators" },
+  { href: "/judges/", label: "Judges" },
 ];
 
 export function cx(...parts: (string | false | null | undefined)[]) {

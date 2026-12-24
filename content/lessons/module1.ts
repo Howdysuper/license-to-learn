@@ -12,6 +12,7 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage"],
     unesco: "Understand",
     bigIdea: "Big Idea 1: Perception",
+    goal: "tell AI from an ordinary program, and say how you know",
     hook: "Your calculator does math faster than any human. Your phone recognizes your face in the dark. Only one of them is AI. Which one, and why?",
     explain: [
       "People call almost anything a computer does \"AI\" now. That makes it hard to think clearly about what AI is good at and where it fails. So let's draw the line.",
@@ -51,6 +52,7 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage"],
     unesco: "Understand",
     bigIdea: "Big Idea 2: Representation and reasoning",
+    goal: "spot the three data problems that make a model learn the wrong thing",
     hook: "If you only ever practiced driving in an empty parking lot on sunny days, how would you do on a highway in the rain?",
     explain: [
       "A machine learning model is only as good as the examples it learns from. Those examples are its [[training-data|training data]], and data is to a model what fuel is to a car.",
@@ -93,6 +95,7 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage"],
     unesco: "Understand",
     bigIdea: "Big Idea 3: Learning",
+    goal: "explain how a model gets better, using the words loss and gradient descent",
     hook: "Nobody tells a model the answer. So how does it get better? It plays a game of hot-and-cold, millions of times.",
     explain: [
       "[[training|Training]] a model is a loop with three steps: **guess, measure the error, adjust**. Then repeat.",
@@ -132,6 +135,7 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage"],
     unesco: "Understand",
     bigIdea: "Big Ideas 2 and 3: Representation and learning",
+    goal: "explain how layers of simple neurons can recognize a dog without a written rule",
     hook: "How could a computer recognize a dog when nobody can write down the rule for \"dog\"?",
     explain: [
       "Try writing rules for recognizing a dog: four legs (so do cats), fur (so do bears), a tail (sometimes)... You'll give up fast. A [[neural-network|neural network]] doesn't need the rules written down. It builds its own from examples.",
@@ -172,13 +176,14 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage"],
     unesco: "Understand",
     bigIdea: "Big Idea 4: Natural interaction",
+    goal: "explain why a chatbot can sound sure and still be wrong",
     hook: "Ask a chatbot for a source and it may give you a perfect-looking citation for a paper that does not exist. Why would a computer make something up, and sound so sure?",
     explain: [
-      "A [[llm|large language model (LLM)]] reads your prompt as [[token|tokens]], which are word pieces. Then it does one thing over and over: it predicts the most likely next token, adds it, and predicts again.",
-      "It learned those likelihoods from huge amounts of text. It is not looking facts up; it is **completing a pattern**. That is why it can write a believable citation: citations have a very predictable pattern (author, year, title, journal), so the model can produce one that looks perfect and is completely invented. That's called a [[hallucination]].",
+      "A [[llm|large language model (LLM)]] reads your prompt as [[token|tokens]], which are word pieces. Then it does one thing over and over: it works out how likely each possible next token is, picks one, adds it, and starts again.",
+      "It learned those likelihoods from huge amounts of text. On its own it is not looking facts up; it is **completing a pattern**. (Some chatbots can also search the web. Then you can open the page they found and check it.) That is why it can write a believable citation: citations have a very predictable pattern (author, year, title, journal), so the model can produce one that looks perfect and is completely invented. That's called a [[hallucination]].",
       "Modern LLMs use a design called a [[transformer]] {{vaswani-2017}} with billions of [[parameter|parameters]]. That scale makes their writing fluent and often correct. But fluent is not the same as true.",
       "## The temperature dial",
-      "When the model picks the next token, it doesn't always take the top choice. A setting called [[temperature]] controls how adventurous it is. Low temperature picks the safe, likely word. High temperature takes chances, which can be creative and can also be nonsense.",
+      "The model doesn't have to pick the likeliest token. A setting called [[temperature]] controls how adventurous it is. Low temperature picks the safe, likely word. High temperature takes chances, which can be creative and can also be nonsense.",
     ],
     diagram: "fork",
     example: {
@@ -211,6 +216,7 @@ export const MODULE1: Lesson[] = [
     ailit: ["Engage", "Shape"],
     unesco: "Understand",
     bigIdea: "Big Idea 5: Societal impact",
+    goal: "predict which tasks AI is likely to get wrong",
     hook: "If AI can pass hard exams, why does it sometimes fail at counting the letters in a word?",
     explain: [
       "AI tools can be amazing at tasks that look like their training data and surprisingly weak at tasks that don't. Knowing the limits is what keeps you in the driver's seat.",

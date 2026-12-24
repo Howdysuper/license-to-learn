@@ -7,7 +7,7 @@ import { NextWordEngine } from "@/components/labs/NextWordEngine";
 export default function NextWordMini() {
   return (
     <div>
-      <NextWordEngine variant="mini" start="The chatbot made up a" />
+      <NextWordEngine variant="mini" start="The light turned" />
       <p className="mt-3 text-ink-soft">Challenge: start with &ldquo;The answer to the question is on page&rdquo; and predict. The engine will happily name a page, sounding certain, without knowing anything. Want more? <Link href="/test-track/next-word/">Open Lab L3, the full Next-Word Engine</Link>.</p>
     </div>
   );

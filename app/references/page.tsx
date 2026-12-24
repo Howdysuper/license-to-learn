@@ -9,6 +9,9 @@ export const metadata: Metadata = { title: "References", description: "Sources, 
 
 const GROUPS = ["Research and statistics", "Frameworks and standards", "Style guides", "Rules and events", "Libraries and tools", "Fonts and icons", "Design inspiration", "Datasets"] as const;
 
+/** APA puts some titles in italics. In content/references.ts they stand between stars. */
+const Apa = ({ text }: { text: string }) => <>{text.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))}</>;
+
 export default function ReferencesPage() {
   let n = 0;
   const numbered = new Map(REFERENCES.map((r) => [r.id, ++n]));
@@ -38,7 +41,7 @@ export default function ReferencesPage() {
                     <li key={r.id} id={r.id} className="grid scroll-mt-40 grid-cols-[2.5rem_minmax(0,1fr)] gap-3">
                       <span className="font-code font-bold text-blue">{numbered.get(r.id)}</span>
                       <div>
-                        <p className="pl-6 -indent-6">{r.apa} {r.url && <a href={r.url} rel="noopener noreferrer" className="break-words">{r.url}</a>}</p>
+                        <p className="pl-6 -indent-6"><Apa text={r.apa} /> {r.url && <a href={r.url} rel="noopener noreferrer" className="break-words">{r.url}</a>}</p>
                         <p className="mt-1 text-[0.95rem] text-ink-soft">{r.note}</p>
                       </div>
                     </li>

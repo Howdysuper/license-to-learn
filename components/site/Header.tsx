@@ -115,7 +115,7 @@ export function Header() {
                 </ul>
               </DropMenu>
             ) : (
-              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cx("flex min-h-11 items-center whitespace-nowrap rounded-md px-3 font-semibold no-underline hover:bg-asphalt-3", isActive(item.href) ? "text-yellow" : "text-on-dark")}>
+              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cx("min-h-11 items-center whitespace-nowrap rounded-md px-3 font-semibold no-underline hover:bg-asphalt-3", item.label === "Judges" ? "hidden xl:flex" : "flex", isActive(item.href) ? "text-yellow" : "text-on-dark")}>
                 {item.label}
               </Link>
             ),

@@ -24,9 +24,9 @@ export function AskDot() {
   return (
     <div className="no-print fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
       {open && <Panel pathname={pathname} close={close} tour={() => { setOpenOn(null); start(); }} />}
-      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" onClick={() => setOpenOn(open ? null : pathname)} className="group flex items-center rounded-full bg-asphalt p-1 text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
+      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Dot" onClick={() => setOpenOn(open ? null : pathname)} className="group flex items-center rounded-full bg-asphalt p-1 text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
         <span className="block h-12 w-12 overflow-hidden rounded-full bg-yellow"><Dot face mood={open ? "happy" : "rest"} className="h-full w-full" /></span>
-        <span className="px-3 font-display font-extrabold max-sm:sr-only">Ask Dot</span>
+        <span className="px-3 font-display font-extrabold max-[1499px]:sr-only">Ask Dot</span>
       </button>
     </div>
   );

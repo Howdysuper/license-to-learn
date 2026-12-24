@@ -36,9 +36,9 @@ export default function Home() {
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>
 
-        <JourneyStop id="why" className="mt-[18svh] lg:mt-[55svh]">
+        <JourneyStop id="why" className="mt-[8svh] lg:mt-[30svh]">
           <GuideSign tone="white">
-            <h2 id="why-title" className={TITLE}>More than half of teens use chatbots for schoolwork</h2>
+            <h2 id="why-title" className={TITLE}>More than half of teens have used chatbots for schoolwork</h2>
             <p className="mt-3 text-lg"><Inline text="In a late 2025 survey, 54% of U.S. teens had used one for school, and about 1 in 10 did all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
             <a href="#guess" className="btn btn-dark mt-5">Does it help them learn? Take a guess <ArrowRight size={18} aria-hidden /></a>
           </GuideSign>
@@ -47,7 +47,7 @@ export default function Home() {
         {MODULES.map((m) => {
           const lessons = lessonsIn(m.slug), tone = m.color as Tone;
           return (
-            <JourneyStop key={m.slug} id={m.slug} className="mt-[18svh] lg:mt-[60svh]">
+            <JourneyStop key={m.slug} id={m.slug} className="mt-[8svh] lg:mt-[30svh]">
               <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
                 <p className="font-semibold">{m.requirement}: {lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
                 <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
@@ -61,7 +61,7 @@ export default function Home() {
           );
         })}
 
-        <JourneyStop id="test-track" className="mt-[18svh] lg:mt-[60svh]">
+        <JourneyStop id="test-track" className="mt-[8svh] lg:mt-[30svh]">
           <GuideSign tone="blue" tab="LABS">
             <h2 id="test-track-title" className={TITLE}>Test Track: train and break real models</h2>
             <p className="mt-3 text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
@@ -69,7 +69,7 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="tests" className="mt-[18svh] lg:mt-[60svh]">
+        <JourneyStop id="tests" className="mt-[8svh] lg:mt-[30svh]">
           <GuideSign tone="dark">
             <h2 id="tests-title" className={`${TITLE} text-on-dark`}>Two tests, like any license</h2>
             <h3 className="mt-5 text-xl text-yellow">The Road Test</h3>
@@ -83,7 +83,7 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="license" className="mt-[18svh] lg:mt-[60svh]">
+        <JourneyStop id="license" className="mt-[8svh] lg:mt-[30svh]">
           <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
           <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
             <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>

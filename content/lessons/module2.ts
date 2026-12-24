@@ -11,6 +11,7 @@ export const MODULE2: Lesson[] = [
     minutes: 5,
     ailit: ["Manage"],
     unesco: "Apply",
+    goal: "get help from AI on homework and still explain the work yourself",
     hook: "Have you ever finished homework fast with AI, then realized the next day you couldn't explain any of it?",
     explain: [
       "The OECD calls this a paradox: AI can improve the work students hand in without improving what they know or can do {{oecd-2026}}. We'll call it the **AI learning paradox**. In plain words, AI can make your homework better while you learn less.",
@@ -54,6 +55,7 @@ export const MODULE2: Lesson[] = [
     minutes: 6,
     ailit: ["Create"],
     unesco: "Apply",
+    goal: "turn a vague prompt into a useful one with C.R.A.F.T.",
     hook: "Why does the same chatbot give one student a vague answer and another a perfect study plan?",
     explain: [
       "A [[prompt]] is the instruction you give an AI. Since a language model completes patterns (Lesson 1.5), a vague prompt gets a generic, middle-of-the-road answer. A clear prompt narrows the pattern to what you actually need.",
@@ -94,6 +96,7 @@ export const MODULE2: Lesson[] = [
     minutes: 7,
     ailit: ["Create", "Manage"],
     unesco: "Apply",
+    goal: "plan spaced, mixed study sessions in which AI asks the questions",
     hook: "Re-reading your notes feels productive. Why do tests keep proving it isn't?",
     explain: [
       "Learning science has a clear winner over re-reading: [[retrieval-practice|retrieval practice]], which means pulling information out of your own memory, for example by quizzing yourself. Classroom studies show a reliable benefit from testing yourself and from [[interleaving]], mixing topics in one session {{retrieval-2026}}.",
@@ -133,6 +136,7 @@ export const MODULE2: Lesson[] = [
     minutes: 6,
     ailit: ["Manage"],
     unesco: "Apply",
+    goal: "ask AI for feedback that leaves every word to you",
     hook: "You ask AI to \"improve\" your essay. It comes back polished, but it doesn't sound like you anymore. Whose essay is it now?",
     explain: [
       "There's a big difference between asking for **feedback** and asking for a **rewrite**. A rewrite is [[ghostwriting]]: the AI writes and you take the credit. Feedback keeps you as the author: the AI points at problems and you fix them.",
@@ -172,6 +176,7 @@ export const MODULE2: Lesson[] = [
     minutes: 7,
     ailit: ["Engage"],
     unesco: "Apply",
+    goal: "trace a claim or a citation back to its original source",
     hook: "Professional fact-checkers often spend less time on a website than students do, and still judge it better. What do they know that we don't?",
     explain: [
       "When researchers watched professional fact-checkers, they found a habit called [[lateral-reading|lateral reading]]: instead of reading one page top to bottom, they quickly open new tabs to see what **other** sources say about the claim and who is behind it {{wineburg-2019}}.",
@@ -212,6 +217,7 @@ export const MODULE2: Lesson[] = [
     minutes: 7,
     ailit: ["Manage"],
     unesco: "Apply",
+    goal: "choose the right tool for a task, and say when that tool is not AI",
     hook: "Would you ask a chatbot what 17 × 389 is? You could. Should you?",
     explain: [
       "AI chatbots are flexible, which makes them tempting for everything. But a good driver picks the right vehicle for the trip. Many school tasks have a better tool, and some have no tool at all.",

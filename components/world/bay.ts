@@ -1,5 +1,5 @@
 // components/world/bay.ts: your garage in 3D. The car stands on a turntable you can drag, and every badge you earn hangs on the
-// back wall as a real sign. Badges you don't have yet are blank metal, so the empty places are something to fill.
+// back wall as a real sign. Badges you don't have yet are dark, so it is clear which ones are yours.
 import { AdditiveBlending, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PMREMGenerator, RepeatWrapping, RingGeometry, SpotLight, TorusGeometry, Vector3, type ShaderMaterial } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Reflector } from "three/addons/objects/Reflector.js";
@@ -183,7 +183,7 @@ export async function createBay(canvas: HTMLCanvasElement, all: Badge[], tooSlow
     made.beam.intensity = dark * 46;
     for (const h of hung) {
       h.on = ease(h.on, h.want, 3, seconds || 1);
-      h.sign.face.material.color.setScalar(mix(0.16, 1, h.on));
+      h.sign.face.material.color.setScalar(mix(0.022, 1, h.on));
       h.sign.face.material.emissiveIntensity = h.on * mix(0.12, 0.42, dark);
       h.sign.rotation.y = (1 - h.on) * h.want * 1.2; // a new badge swings into place
     }
