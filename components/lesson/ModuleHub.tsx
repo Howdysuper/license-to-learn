@@ -26,10 +26,12 @@ export function LessonList({ lessons }: { lessons: LessonMeta[] }) {
               <span className="font-display text-xl font-extrabold">{l.title}</span>
               <span className="text-sm text-ink-soft">{l.minutes} min</span>
               {badge ? (
-                <span className="hidden sm:block" title={`Badge: ${badge.name}`}>
+                // The words on a sign this small cannot be read, so its name is beside it.
+                <span className="hidden items-center justify-end gap-3 sm:flex sm:w-11 lg:w-60">
+                  <span aria-hidden className="hidden text-right text-sm text-ink-soft lg:block">{badge.name} badge</span>
                   <Sign shape={badge.shape} lines={badge.signText} size={44} label={`Earns the ${badge.name} badge`} />
                 </span>
-              ) : <span className="hidden sm:block w-11" />}
+              ) : <span className="hidden sm:block sm:w-11 lg:w-60" />}
             </Link>
           </li>
         );
