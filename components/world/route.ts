@@ -14,13 +14,11 @@ export const lane = (d: number) => (1 - wide(d)) * 1.85;
 
 export const STOPS: Stop[] = [
   { id: "start", label: "Start", at: 0, time: 0, wide: { eye: [-1.7, 2.5, 11.2], look: [0.1, 4.2, 16], fov: 37 }, tall: { eye: [-0.6, 2.7, 13], look: [0, 4.6, 16], fov: 50 } },
-  { id: "why", label: "Why learn this", at: 148, time: 0.14, wide: { eye: [-4.6, 2.5, 9.5], look: [6.2, 3.7, 14], fov: 36 }, tall: { eye: [-2.6, 2.8, 14], look: [6.4, 4.4, 14], fov: 46 } },
   { id: "under-the-hood", label: "Under the hood", at: 272, time: 0.3, wide: { eye: [-7.2, 2.7, 10.5], look: [7.6, 2.4, 9], fov: 36 }, tall: { eye: [-5.6, 3.6, 17], look: [6, 2.9, 9], fov: 48 } },
   { id: "behind-the-wheel", label: "Behind the wheel", at: 398, time: 0.46, wide: { eye: [-6.4, 4.7, 12.5], look: [7.6, 1.9, 13], fov: 36 }, tall: { eye: [-5, 6.2, 18], look: [6, 2.4, 12], fov: 48 } },
   { id: "rules-of-the-road", label: "Rules of the road", at: 524, time: 0.6, wide: { eye: [-7.0, 2.6, 10.5], look: [6.4, 3.1, 15], fov: 38 }, tall: { eye: [-4.4, 3.2, 16], look: [4.4, 3.8, 14], fov: 50 } },
   { id: "test-track", label: "Labs", at: 660, time: 0.74, wide: { eye: [-7.4, 4.4, 12], look: [8, 2.6, 17], fov: 37 }, tall: { eye: [-4.6, 5.4, 18], look: [6, 3.3, 17], fov: 50 } },
-  { id: "tests", label: "The two tests", at: 792, time: 0.91, wide: { eye: [-4.2, 2.1, 9], look: [3.4, 2.1, 18], fov: 38 }, tall: { eye: [-2, 2.7, 13], look: [2.6, 2.9, 18], fov: 50 } },
-  { id: "license", label: "Your license", at: 922, time: 1, wide: { eye: [-9.4, 3.1, 12.5], look: [10.4, 3.4, 13], fov: 38 }, tall: { eye: [-8, 4, 20], look: [10, 4, 12], fov: 50 } },
+  { id: "license", label: "Tests and license", at: 922, time: 1, wide: { eye: [-9.4, 3.1, 12.5], look: [10.4, 3.4, 13], fov: 38 }, tall: { eye: [-8, 4, 20], look: [10, 4, 12], fov: 50 } },
 ];
 export const FROM = -70, TO = 1130;
 

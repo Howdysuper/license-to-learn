@@ -1,6 +1,7 @@
 "use client";
 // components/site/Toasts.tsx: announces miles, badges, stage changes and endorsements.
-// They appear at the top, under the header, so they never cover the buttons people are about to press.
+// They appear at the top, under the header, so they never cover the buttons people are about to press. All the miles from
+// one moment are added up in one small line, so a finished lesson does not cover the page with cards.
 // Toasts sit in an aria-live region so screen readers hear rewards too; badges get the stamp animation.
 import { useEffect } from "react";
 import Link from "next/link";
@@ -10,30 +11,38 @@ import { badgeById } from "@/content/badges";
 import { STAGE_INFO } from "@/lib/progress/rules";
 import { Sign } from "@/components/signs/Sign";
 
-const MAX_VISIBLE = 3; // the rest wait their turn, so a burst of rewards never covers the page
+const MAX_VISIBLE = 2; // the rest wait their turn, so a burst of rewards never covers the page
 
 export function Toasts() {
   const toasts = useProgress((s) => s.toasts);
   const dismiss = useProgress((s) => s.dismissToast);
+  const miles = toasts.filter((t) => t.kind === "miles"), cards = toasts.filter((t) => t.kind !== "miles");
+  const total = miles.reduce((sum, t) => sum + t.amount, 0), latest = miles.at(-1);
 
   useEffect(() => {
-    if (!toasts.length) return;
-    const t = setTimeout(() => dismiss(toasts[0].key), toasts[0].kind === "miles" ? 3200 : 6000);
+    if (!latest) return;
+    const t = setTimeout(() => miles.forEach((m) => dismiss(m.key)), 2600);
     return () => clearTimeout(t);
-  }, [toasts, dismiss]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new mile starts the clock again
+  }, [latest?.key, dismiss]);
+  const first = cards[0]?.key;
+  useEffect(() => {
+    if (first === undefined) return;
+    const t = setTimeout(() => dismiss(first), 6000);
+    return () => clearTimeout(t);
+  }, [first, dismiss]);
 
   return (
     <div aria-live="polite" aria-atomic="false" className="no-print pointer-events-none fixed right-4 top-[calc(var(--header-h)+0.75rem)] z-50 flex w-[min(22.5rem,calc(100vw-2rem))] flex-col gap-2">
-      {toasts.slice(0, MAX_VISIBLE).map((t) => {
+      {latest && (
+        <p key={latest.key} className="animate-rise flex items-baseline gap-2 self-end rounded-full border-2 border-ink bg-sign-white px-3 py-0.5 text-sm">
+          <strong className="font-display font-black text-green">+{total} mi</strong>
+          <span className="text-ink-soft">{latest.reason}</span>
+        </p>
+      )}
+      {cards.slice(0, MAX_VISIBLE).map((t) => {
         let body: React.ReactNode;
-        if (t.kind === "miles") {
-          body = (
-            <p className="flex items-baseline gap-2">
-              <span className="font-display text-xl font-black text-green">+{t.amount} mi</span>
-              <span className="text-sm text-ink-soft">{t.reason}</span>
-            </p>
-          );
-        } else if (t.kind === "badge") {
+        if (t.kind === "badge") {
           const b = badgeById(t.id)!;
           body = (
             <div className="flex items-center gap-3">
@@ -65,7 +74,7 @@ export function Toasts() {
           </div>
         );
       })}
-      {toasts.length > MAX_VISIBLE && <p className="self-end rounded-md bg-asphalt px-3 py-1 text-sm font-semibold text-on-dark">{toasts.length - MAX_VISIBLE} more on the way</p>}
+      {cards.length > MAX_VISIBLE && <p className="self-end rounded-md bg-asphalt px-3 py-1 text-sm font-semibold text-on-dark">{cards.length - MAX_VISIBLE} more on the way</p>}
     </div>
   );
 }

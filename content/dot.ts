@@ -65,7 +65,7 @@ export const TOUR: Step[] = [
     ],
   },
   {
-    stop: "tests", mood: "think", title: "Then, two tests.",
+    stop: "license", mood: "think", title: "Then, two tests.",
     say: "The Road Test is 20 questions, and 80% passes. The Drive is one school night with an AI on your desk. I won't tell you what I'm grading.",
   },
   {

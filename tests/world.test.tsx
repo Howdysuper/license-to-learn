@@ -9,14 +9,14 @@ import { FROM, STOPS, TO, bend, half, lane, rise, tripAt } from "@/components/wo
 import { emptyProgress, PAINTS } from "@/lib/progress/model";
 import { STOPS as DESK } from "@/lib/drive/engine";
 
-const steps = Array.from({ length: 701 }, (_, i) => i / 100); // the whole drive, a hundredth of a stop at a time
+const steps = Array.from({ length: (STOPS.length - 1) * 100 + 1 }, (_, i) => i / 100); // the whole drive, a hundredth of a stop at a time
 
 describe("the drive down the home page", () => {
   it("visits the parts of the course in the order they are taught", () => {
     const ids = STOPS.map((s) => s.id);
     expect(ids.filter((id) => MODULES.some((m) => m.slug === id))).toEqual(MODULES.map((m) => m.slug));
     const page = fs.readFileSync("app/page.tsx", "utf8");
-    const written = ["start", "why", ...MODULES.map((m) => m.slug), ...[...page.matchAll(/<JourneyStop id="([a-z-]+)"/g)].map((m) => m[1]).filter((id) => id !== "why")];
+    const written = ["start", ...MODULES.map((m) => m.slug), ...[...page.matchAll(/<JourneyStop id="([a-z-]+)"/g)].map((m) => m[1])];
     expect(written).toEqual(ids);
   });
   it("parks exactly at each stop and never rolls backward", () => {

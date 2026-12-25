@@ -19,6 +19,9 @@ const LEARN: Record<string, string[]> = {
 const TITLE = "text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.02]";
 const button: Record<Tone, string> = { yellow: "btn-dark", blue: "btn-white", red: "btn-white", green: "btn-white", dark: "btn-yellow", white: "btn-primary" };
 
+/** A little open road between two stops. */
+const GAP = "mt-[3svh] lg:mt-[6svh]";
+
 export default function Home() {
   return (
     <>
@@ -35,18 +38,10 @@ export default function Home() {
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>
 
-        <JourneyStop id="why" className="mt-[3svh] lg:mt-[16svh]">
-          <GuideSign tone="white">
-            <h2 id="why-title" className={TITLE}>More than half of teens have used chatbots for schoolwork</h2>
-            <p className="mt-3 text-lg"><Inline text="In a late 2025 survey, 54% of U.S. teens had used one for school, and about 1 in 10 did all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
-            <a href="#guess" className="btn btn-dark mt-5">Does it help them learn? Take a guess <ArrowRight size={18} aria-hidden /></a>
-          </GuideSign>
-        </JourneyStop>
-
         {MODULES.map((m) => {
           const lessons = lessonsIn(m.slug), tone = m.color as Tone;
           return (
-            <JourneyStop key={m.slug} id={m.slug} className="mt-[3svh] lg:mt-[16svh]">
+            <JourneyStop key={m.slug} id={m.slug} className={GAP}>
               <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
                 <p className="font-semibold">{m.requirement}: {lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
                 <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
@@ -60,7 +55,7 @@ export default function Home() {
           );
         })}
 
-        <JourneyStop id="test-track" className="mt-[3svh] lg:mt-[16svh]">
+        <JourneyStop id="test-track" className={GAP}>
           <GuideSign tone="blue" tab="LABS">
             <h2 id="test-track-title" className={TITLE}>Six labs: train and break real models</h2>
             <p className="mt-3 text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
@@ -68,26 +63,15 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="tests" className="mt-[3svh] lg:mt-[16svh]">
-          <GuideSign tone="dark">
-            <h2 id="tests-title" className={`${TITLE} text-on-dark`}>Two tests, like any license</h2>
-            <h3 className="mt-5 text-xl text-yellow">The Road Test</h3>
-            <p className="mt-1">20 mixed scenario questions. Score 80% or more to pass.</p>
-            <h3 className="mt-4 text-xl text-yellow">The Drive</h3>
-            <p className="mt-1">It&apos;s 8:40 on a school night. Three assignments, one AI, nobody watching. What you do decides what happens in the morning.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
+        <JourneyStop id="license" className={GAP}>
+          <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
+          <div className="mt-3 rounded-xl bg-asphalt/90 p-4">
+            <h2 id="license-title" className="text-[clamp(1.6rem,2.6vw,2.1rem)] text-on-dark">Two tests, then your license</h2>
+            <p className="mt-2 text-on-dark-soft"><strong className="text-yellow">The Road Test</strong> is 20 scenario questions, and 80% passes. <strong className="text-yellow">The Drive</strong> is one school night with three assignments, one AI and nobody watching.</p>
+            <div className="mt-3 flex flex-wrap gap-3">
               <Link href="/the-drive/" className="btn btn-yellow">Take The Drive</Link>
               <Link href="/road-test/" className="btn btn-ghost-dark">See the Road Test</Link>
             </div>
-          </GuideSign>
-        </JourneyStop>
-
-        <JourneyStop id="license" className="mt-[3svh] lg:mt-[16svh]">
-          <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
-          <div className="mt-3 rounded-xl bg-asphalt/90 p-4">
-            <h2 id="license-title" className="text-[clamp(1.6rem,2.6vw,2.1rem)] text-on-dark">Earn a license you can print</h2>
-            <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit. Pass everything for the full license.</p>
-            <Link href="/garage/" className="btn btn-yellow mt-3">See your progress</Link>
           </div>
         </JourneyStop>
       </Journey>
@@ -97,7 +81,7 @@ export default function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 id="guess-title" className="text-[clamp(2.2rem,4.6vw,3.8rem)]">Does AI help you learn? It depends how you drive.</h2>
-            <p className="mt-5 max-w-[48ch] text-xl">In one experiment, about a thousand high school math students practiced with AI, then took the exam without it. Guess what happened, then see the result.</p>
+            <p className="mt-5 max-w-[48ch] text-xl"><Inline text="In a late 2025 survey, 54% of U.S. teens had used a chatbot for schoolwork {{pew-2026}}. Does it help them learn? One experiment tried it with about a thousand high school math students. Guess how they did." /></p>
             <Link href={lessonHref("2.1")} className="mt-5 inline-flex items-center gap-1 font-semibold">Read the lesson behind it <ArrowRight size={16} aria-hidden /></Link>
           </div>
           <ExamGuess source={<Inline text="Source: {{bastani-2025}}" />} />
