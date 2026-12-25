@@ -89,7 +89,7 @@ export function QuestionCard({ q: source, number, onAttempt }: Props) {
           <p className={cx("mt-3 rounded-md px-3 py-2", correct && !revealed ? "bg-green-tint" : revealed ? "bg-paper-2" : "bg-red-tint")}>
             <strong>{correct && !revealed ? (wrongs.length || round > 0 ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. "}</strong>
             {finished ? q.why : (q.hint ?? "Think about the idea in the lesson behind it.")}
-            {!finished && <span className="mt-1 block text-sm text-ink-soft">This one is saved for a Pit Stop review, so you&apos;ll see it again.</span>}
+            {!finished && <span className="mt-1 block text-sm text-ink-soft">You&apos;ll see this one again in a quick review.</span>}
           </p>
         )}
       </div>

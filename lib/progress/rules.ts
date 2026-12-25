@@ -222,7 +222,7 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
       if (e.goalReached && !lab.goalReached) {
         lab.goalReached = true;
         lab.completedAt = now.toISOString();
-        award(MILES.labDone, "Test Track lab complete");
+        award(MILES.labDone, "Lab complete");
       }
       break;
     }
@@ -244,7 +244,7 @@ export function applyEvent(prev: Progress, e: LearningEvent, now: Date = new Dat
       const item = p.review[i];
       const onTime = new Date(item.dueAt).getTime() <= now.getTime();
       if (e.correct) {
-        if (onTime) award(MILES.pitStop, "Pit Stop review on time");
+        if (onTime) award(MILES.pitStop, "Quick review on time");
         if (item.box === 3) p.review.splice(i, 1);
         else {
           const box = (item.box + 1) as 2 | 3;

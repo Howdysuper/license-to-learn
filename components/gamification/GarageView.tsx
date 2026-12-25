@@ -24,7 +24,7 @@ const EARN: [string, number][] = [
   ["Finish a lesson", MILES.lessonDone],
   ["Get a question right on the first try", MILES.firstTryCorrect],
   ["Get it right on a retry", MILES.retryCorrect],
-  ["Answer a Pit Stop review on time", MILES.pitStop],
+  ["Answer a quick review on time", MILES.pitStop],
   ["Reach the goal in a lab", MILES.labDone],
   ["Use a Toolkit tool (up to 3 a day)", MILES.toolUse],
   ["Pass the Road Test", MILES.roadTestPass],
@@ -81,7 +81,7 @@ export function GarageView() {
 
   if (!hydrated) return (
     <div className="on-dark min-h-[min(44rem,calc(100svh-var(--header-h)))] bg-asphalt text-on-dark" aria-busy="true">
-      <div className="container-road py-8 lg:py-10"><h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">Garage</h1><p className="mt-3 text-xl">Loading your miles...</p></div>
+      <div className="container-road py-8 lg:py-10"><h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">My progress</h1><p className="mt-3 text-xl">Loading your miles...</p></div>
     </div>
   );
 
@@ -114,7 +114,7 @@ export function GarageView() {
     <div className="container-road py-10">
       {fresh && (
         <div className="rounded-lg border-2 border-ink bg-yellow-tint p-6">
-          <h2 className="text-2xl">Your garage is empty. Let&apos;s get you on the road.</h2>
+          <h2 className="text-2xl">Nothing here yet. Let&apos;s get you on the road.</h2>
           <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Progress is saved on this device only; nobody needs to sign in.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary">Start Lesson 1.1</Link>
@@ -136,7 +136,7 @@ export function GarageView() {
 
       <section className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" aria-labelledby="gauges-h">
         <div>
-          <h2 id="gauges-h" className="text-3xl">Fuel gauges</h2>
+          <h2 id="gauges-h" className="text-3xl">Progress in each module</h2>
           <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {MODULES.map((m) => (
               <li key={m.slug} className="rounded-lg border-2 border-rule-strong bg-sign-white p-3 text-center">
@@ -145,7 +145,7 @@ export function GarageView() {
               </li>
             ))}
             <li className="rounded-lg border-2 border-rule-strong bg-sign-white p-3 text-center">
-              <Gauge value={Math.round((labsCompleted(p) / 6) * 100)} size={96} label="Test Track labs" />
+              <Gauge value={Math.round((labsCompleted(p) / 6) * 100)} size={96} label="Labs" />
               <Link href="/test-track/" className="mt-1 block text-sm font-semibold">Labs {labsCompleted(p)}/6</Link>
             </li>
           </ul>
@@ -157,7 +157,7 @@ export function GarageView() {
       </section>
 
       <section id="pit-stop" className="mt-14" aria-labelledby="pit-h">
-        <h2 id="pit-h" className="text-3xl">Pit Stop reviews</h2>
+        <h2 id="pit-h" className="text-3xl">Quick reviews</h2>
         <p className="mt-1 max-w-[62ch] text-ink-soft">Questions you missed come back after 1, then 3, then 7 days. Spacing reviews out helps you remember. On-time reviews earn 30 miles.</p>
         <PitStops key={p.createdAt} />
       </section>

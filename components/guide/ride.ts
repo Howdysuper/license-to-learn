@@ -1,4 +1,5 @@
 // components/guide/ride.ts: where the tour is right now. Home, the 3D road and the "Ask Dot" button all read it.
+// ASK_DOT is the event that the phone menu sends to open her panel.
 import { create } from "zustand";
 import { TOUR } from "@/content/dot";
 import type { LabId } from "@/lib/progress/model";
@@ -41,3 +42,6 @@ export function driveTo(id: string, jump: boolean) {
   ride = requestAnimationFrame(frame);
 }
 export const stopDriving = () => cancelAnimationFrame(ride);
+
+/** Sent by the phone menu to open Ask Dot. */
+export const ASK_DOT = "ltl:ask-dot";

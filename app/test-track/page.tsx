@@ -7,7 +7,7 @@ import { PageHead } from "@/components/site/PageHead";
 import { LabPicture } from "@/components/labs/LabPicture";
 import { LabStatus } from "@/components/labs/LabStatus";
 
-export const metadata: Metadata = { title: "Test Track", description: "Six labs where you train and break real models in your browser. No account, no uploads." };
+export const metadata: Metadata = { title: "Labs", description: "Six labs where you train and break real models in your browser. No account, no uploads." };
 
 const WHY: Record<string, string> = {
   "teach-a-machine": "Train an image model, then see what one careless helper does to it.",
@@ -21,7 +21,7 @@ const WHY: Record<string, string> = {
 export default function TestTrackPage() {
   return (
     <>
-    <PageHead scene="test-track" crumbs={[{ href: "/", label: "Home" }, { label: "Labs" }]} title="Test Track labs" lead="Six labs where you train and break real models. Everything runs in your browser: no account, no API keys, and nothing you make is uploaded." />
+    <PageHead scene="test-track" crumbs={[{ href: "/", label: "Home" }, { label: "Labs" }]} title="Labs" lead="Six labs where you train and break real models. Everything runs in your browser: no account, no API keys, and nothing you make is uploaded." />
     <div className="container-road py-2">
       {/* One grid for the whole list; each row borrows its columns, so every column starts at the same place. */}
       <ol className="mt-8 grid gap-y-2 py-3 grid-cols-[6.5rem_minmax(0,1fr)] gap-x-5 border-y-2 border-ink sm:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[12.5rem_minmax(0,1.15fr)_minmax(0,1fr)_auto]">

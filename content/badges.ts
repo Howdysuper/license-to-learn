@@ -24,8 +24,8 @@ export const BADGES: Badge[] = [
   { id: "rules-certified", name: "Rules Certified", shape: "octagon", gold: true, signText: ["RULES", "CERTIFIED"], when: { moduleDone: "rules-of-the-road" }, why: "You finished every Rules of the Road lesson and passed the module check.", href: "/modules/rules-of-the-road/" },
   { id: "route-80", name: "Route 80", shape: "shield", signText: ["ROUTE", "80"], when: { labGoal: "teach-a-machine" }, why: "Your own image model reached 80% accuracy on the test set.", href: labHref("teach-a-machine") },
   { id: "detour-ahead", name: "Detour Ahead", shape: "shield", signText: ["DETOUR", "AHEAD"], when: { labGoal: "break-the-model" }, why: "You changed three drawings the model could read until it failed.", href: labHref("break-the-model") },
-  { id: "test-track-regular", name: "Test Track Regular", shape: "shield", signText: ["TEST TRACK", "4"], when: { labsDone: 4 }, why: "You completed four Test Track labs.", href: "/test-track/" },
-  { id: "every-exit", name: "Every Exit", shape: "shield", gold: true, signText: ["EVERY", "EXIT"], when: { labsDone: 6 }, why: "You completed all six Test Track labs.", href: "/test-track/" },
+  { id: "test-track-regular", name: "Test Track Regular", shape: "shield", signText: ["TEST TRACK", "4"], when: { labsDone: 4 }, why: "You completed four labs.", href: "/test-track/" },
+  { id: "every-exit", name: "Every Exit", shape: "shield", gold: true, signText: ["EVERY", "EXIT"], when: { labsDone: 6 }, why: "You completed all six labs.", href: "/test-track/" },
   { id: "week-on-the-road", name: "Week on the Road", shape: "pennant", signText: ["7 DAY", "DRIVE"], when: { streak: 7 }, why: "You studied seven days in a row (a rest day still counts).", href: "/garage/" },
   { id: "licensed", name: "Road Ready", shape: "pennant", gold: true, signText: ["ROAD", "READY"], when: { roadTestPass: true }, why: "You passed the Road Test with 80% or more after finishing all 18 lessons.", href: "/road-test/" },
 ];

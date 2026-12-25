@@ -21,7 +21,7 @@ export default async function LabPage({ params }: { params: Promise<{ lab: strin
   if (!l) notFound();
   return (
     <>
-      <PageHead scene="test-track" small crumbs={[{ href: "/", label: "Home" }, { href: "/test-track/", label: "Labs" }, { label: `${l.code} ${l.title}` }]} over={`Test Track lab ${l.code.slice(1)}`} title={l.title} lead={`Goal: ${l.goal}.`} />
+      <PageHead scene="test-track" small crumbs={[{ href: "/", label: "Home" }, { href: "/test-track/", label: "Labs" }, { label: `${l.code} ${l.title}` }]} over={`Lab ${l.code.slice(1)}`} title={l.title} lead={`Goal: ${l.goal}.`} />
       <LabRouter id={l.id} />
     </>
   );

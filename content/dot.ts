@@ -56,7 +56,7 @@ export const TOUR: Step[] = [
   },
   {
     stop: "test-track", mood: "point", title: "Now you practice.",
-    say: "This is the Test Track: six labs where you try things on real AI models. It all runs in your browser, and nothing you make gets uploaded.",
+    say: "These are the six labs, where you try things on real AI models. It all runs in your browser, and nothing you make gets uploaded.",
     ask: "Which one sounds fun?",
     choices: [
       { label: "Train an AI", reply: "Good pick. You'll teach it with pictures. I'll have it ready for you at the end.", mood: "happy", lab: "teach-a-machine" },
@@ -87,7 +87,7 @@ const PAGES: Record<string, Help> = {
   "/garage/": { what: "This is your progress page: your miles, badges, license stage and any questions to review.", todo: "Check what's next, then keep going. You can paint the car too." },
   "/glossary/": { what: "AI words, explained in plain English.", todo: "Search for a word you don't know. In lessons, you can also press any word with dots under it." },
   "/educators/": { what: "This page is for teachers: ready lesson plans, worksheets and a standards map.", todo: "Student? You can skip this one." },
-  "/judges/": { what: "A five-minute path through the site, and where each part of the challenge is.", todo: "Start with the sample student. It fills the Garage so you can see what progress looks like." },
+  "/judges/": { what: "A five-minute path through the site, and where each part of the challenge is.", todo: "Start with the sample student. It fills in My progress so you can see what progress looks like." },
   "/about/": { what: "Who this site is for and how it was made.", todo: "Read it if you're curious, or go back to your lessons." },
   "/references/": { what: "Every source we used. The small numbers in lessons link here.", todo: "Check one. Looking up sources is part of the course." },
   "/accessibility/": { what: "How the site is built to work for everyone, and what we haven't tested yet.", todo: "Need bigger text or less motion? Use the settings button at the top of any page." },
@@ -112,6 +112,6 @@ export const FAQ: { ask: string; say: string }[] = [
   { ask: "What is this site?", say: "A free course that teaches high schoolers how AI works, how to use it for school, and how to use it honestly. It ends with a license you can print." },
   { ask: "How do I get the license?", say: "Finish all 18 lessons and the three module checks, any three labs, the Road Test and The Drive. You move up in stages along the way." },
   { ask: "What are miles?", say: "A record of what you've studied, like a car's odometer. A lesson is 50 miles and a lab is 100. Miles are for keeping track. They don't unlock anything." },
-  { ask: "Will I lose my progress?", say: "It saves in this browser on this device. If you clear your browser data, it's gone, so use the export code in your Garage to back it up." },
+  { ask: "Will I lose my progress?", say: "It saves in this browser on this device. If you clear your browser data, it's gone, so use the export code under My progress to back it up." },
   { ask: "Are you an AI?", say: "No. I'm a drawing with a script. Everything I say was written ahead of time, so I can't answer a question that isn't on this list." },
 ];

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "AI License", description: "Your prin
 export default function LicensePage() {
   return (
     <>
-      <PageHead scene="license" className="no-print" crumbs={[{ href: "/", label: "Home" }, { href: "/garage/", label: "Garage" }, { label: "AI License" }]} title="Your AI License" lead="Earned by learning, not by clicking. The card updates as you move from Student Driver to a Full AI License." />
+      <PageHead scene="license" className="no-print" crumbs={[{ href: "/", label: "Home" }, { href: "/garage/", label: "My progress" }, { label: "AI License" }]} title="Your AI License" lead="Earned by learning, not by clicking. The card updates as you move from Student Driver to a Full AI License." />
       <div className="container-road py-10"><LicenseView /></div>
     </>
   );

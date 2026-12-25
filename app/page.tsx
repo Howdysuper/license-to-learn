@@ -2,13 +2,12 @@
 // (components/home/Journey.tsx), and Dot offers new visitors a tour of it (components/guide/). The second half is for people who want proof before they start.
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { LABS, MODULES, lessonHref, lessonsIn } from "@/content/catalog";
+import { MODULES, lessonHref, lessonsIn } from "@/content/catalog";
 import { GuideSign, type Tone } from "@/components/home/GuideSign";
 import { Journey, JourneyStop } from "@/components/home/Journey";
 import { HeroDot } from "@/components/guide/HeroDot";
 import { HoloCard } from "@/components/gamification/HoloCard";
 import { LicenseCard } from "@/components/gamification/LicenseCard";
-import { LabPicture } from "@/components/labs/LabPicture";
 import { ExamGuess } from "@/components/widgets/ExamGuess";
 import { Inline } from "@/components/ui/Rich";
 
@@ -36,7 +35,7 @@ export default function Home() {
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>
 
-        <JourneyStop id="why" className="mt-[8svh] lg:mt-[30svh]">
+        <JourneyStop id="why" className="mt-[3svh] lg:mt-[16svh]">
           <GuideSign tone="white">
             <h2 id="why-title" className={TITLE}>More than half of teens have used chatbots for schoolwork</h2>
             <p className="mt-3 text-lg"><Inline text="In a late 2025 survey, 54% of U.S. teens had used one for school, and about 1 in 10 did all or most of their schoolwork with chatbot help {{pew-2026}}." /></p>
@@ -47,7 +46,7 @@ export default function Home() {
         {MODULES.map((m) => {
           const lessons = lessonsIn(m.slug), tone = m.color as Tone;
           return (
-            <JourneyStop key={m.slug} id={m.slug} className="mt-[8svh] lg:mt-[30svh]">
+            <JourneyStop key={m.slug} id={m.slug} className="mt-[3svh] lg:mt-[16svh]">
               <GuideSign tone={tone} tab={`EXIT ${m.number}`}>
                 <p className="font-semibold">{m.requirement}: {lessons.length} lessons, about {lessons.reduce((s, l) => s + l.minutes, 0)} minutes</p>
                 <h2 id={`${m.slug}-title`} className={`mt-1 ${TITLE}`}>{m.title}</h2>
@@ -61,15 +60,15 @@ export default function Home() {
           );
         })}
 
-        <JourneyStop id="test-track" className="mt-[8svh] lg:mt-[30svh]">
+        <JourneyStop id="test-track" className="mt-[3svh] lg:mt-[16svh]">
           <GuideSign tone="blue" tab="LABS">
-            <h2 id="test-track-title" className={TITLE}>Test Track: train and break real models</h2>
+            <h2 id="test-track-title" className={TITLE}>Six labs: train and break real models</h2>
             <p className="mt-3 text-lg">Six hands-on labs that run entirely in your browser. No account, no uploads: your images never leave your device.</p>
-            <Link href="/test-track/" className="btn btn-white mt-5">Go to the Test Track <ArrowRight size={18} aria-hidden /></Link>
+            <Link href="/test-track/" className="btn btn-white mt-5">Open the labs <ArrowRight size={18} aria-hidden /></Link>
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="tests" className="mt-[8svh] lg:mt-[30svh]">
+        <JourneyStop id="tests" className="mt-[3svh] lg:mt-[16svh]">
           <GuideSign tone="dark">
             <h2 id="tests-title" className={`${TITLE} text-on-dark`}>Two tests, like any license</h2>
             <h3 className="mt-5 text-xl text-yellow">The Road Test</h3>
@@ -83,12 +82,12 @@ export default function Home() {
           </GuideSign>
         </JourneyStop>
 
-        <JourneyStop id="license" className="mt-[8svh] lg:mt-[30svh]">
+        <JourneyStop id="license" className="mt-[3svh] lg:mt-[16svh]">
           <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
           <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
             <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>
             <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit, then two modules and two labs for a Provisional. Pass everything for the full license.</p>
-            <Link href="/garage/" className="btn btn-yellow mt-4">Open your Garage</Link>
+            <Link href="/garage/" className="btn btn-yellow mt-4">See your progress</Link>
           </div>
         </JourneyStop>
       </Journey>
@@ -105,27 +104,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="defer-paint border-y border-rule bg-paper-2 py-[var(--space-3xl)]" aria-labelledby="labs-title">
-        <div className="container-road">
-          <h2 id="labs-title" className="text-[clamp(2rem,4vw,3.2rem)]">Six labs, real models</h2>
-          {/* On a phone the six labs sit side by side and slide, so the page stays short. */}
-          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-            {LABS.map((lab) => (
-              <li key={lab.id} className="w-[78%] shrink-0 snap-center sm:w-auto">
-                <Link href={`/test-track/${lab.id}/`} className="lift group flex h-full flex-col overflow-hidden rounded-xl border-2 border-ink bg-sign-white text-ink no-underline">
-                  <span className="block border-b-2 border-ink"><LabPicture id={lab.id} /></span>
-                  <span className="flex flex-1 flex-col p-5">
-                    <span className="font-display text-xl font-extrabold group-hover:underline">{lab.title}</span>
-                    <span className="mt-1 text-ink-soft">{lab.goal}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="container-road pt-[var(--space-3xl)]" aria-labelledby="edu-title">
+      <section className="container-road" aria-labelledby="edu-title">
         <div className="scene-band on-dark relative overflow-hidden rounded-2xl bg-asphalt p-8 text-on-dark sm:p-12">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/scenes/school-band.webp" alt="" loading="lazy" width={1600} height={600} className="absolute inset-0 h-full w-full object-cover object-right" />

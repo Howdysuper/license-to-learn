@@ -18,7 +18,7 @@ const PLANS = [
       ["5-15", "Pairs complete the rule-based vs learned sort, then discuss the two they disagreed on.", "Lesson 1.1 sort"],
       ["15-25", "Whole class: fit the line by hand, then watch gradient descent. Ask: what is the loss measuring?", "Lesson 1.3"],
       ["25-40", "Lab L1 in pairs: train to 80%, then let the careless helper mislabel one class. Record both accuracies, then fix the labels and test again.", "Lab L1 Teach a Machine"],
-      ["40-45", "Exit ticket: lesson check questions; students show the Garage or an export code.", "Lesson check + Garage"],
+      ["40-45", "Exit ticket: lesson check questions; students show My progress or an export code.", "Lesson check + My progress"],
     ],
     standards: "AILit Engage; UNESCO AI techniques and applications (Understand); AI4K12 Big Ideas 2 and 3",
   },
@@ -31,7 +31,7 @@ const PLANS = [
       ["5-15", "Students run the Think-First Timer on a short writing prompt, then compare notes with a partner.", "Toolkit: Think-First Timer"],
       ["15-28", "Lesson 2.2 C.R.A.F.T. individually; teacher circulates.", "Lesson 2.2 + prompt builder"],
       ["28-40", "Prompt Gym in pairs: improve three weak prompts; share the best one.", "Lab L5 Prompt Gym"],
-      ["40-45", "Exit ticket: lesson check questions; students show Garage progress or an export code.", "Lesson check + Garage"],
+      ["40-45", "Exit ticket: lesson check questions; students show My progress or an export code.", "Lesson check + My progress"],
     ],
     standards: "AILit Create and Manage; UNESCO AI techniques and applications (Apply); ISTE 1.3 Knowledge Constructor",
   },
@@ -70,7 +70,7 @@ export default function EducatorsPage() {
         <ul className="prose-road mt-4 max-w-[70ch] list-disc text-lg">
           <li>Each lesson takes 5 to 7 minutes and ends with a 3-question check, so one class period fits a lesson, a lab and discussion.</li>
           <li>Labs run in the browser with nothing to install. The webcam is optional, because every lab has built-in sample data.</li>
-          <li>There is no leaderboard and no data collection. If students switch devices, the Garage makes an export code.</li>
+          <li>There is no leaderboard and no data collection. If students switch devices, the My progress page makes an export code.</li>
           <li>Reading supports: Listen (read-aloud), a dyslexia-friendly font, larger text and reduced motion, all in Settings.</li>
         </ul>
       </section>

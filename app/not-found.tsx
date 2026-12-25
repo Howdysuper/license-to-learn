@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mt-3 max-w-[46ch] text-xl">This page isn&apos;t on the map. Let&apos;s get you back on the route.</p>
         <ul className="mt-6 flex flex-wrap gap-3">
           <li><Link href="/" className="btn btn-primary">Home</Link></li>
-          <li><Link href="/garage/" className="btn btn-secondary">Garage</Link></li>
+          <li><Link href="/garage/" className="btn btn-secondary">My progress</Link></li>
           <li><Link href="/modules/" className="btn btn-quiet">Modules</Link></li>
           <li><Link href="/glossary/" className="btn btn-quiet">Glossary</Link></li>
         </ul>

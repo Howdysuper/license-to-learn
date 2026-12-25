@@ -83,7 +83,7 @@ export function LicenseView() {
             <figcaption className="mt-1 text-sm text-ink-soft">Scan to read the summary. It&apos;s generated on this device; nothing is looked up online.</figcaption>
           </figure>
         )}
-        {p.stage !== "full" && <Link href="/garage/" className="btn btn-quiet mt-6">See what&apos;s left in your Garage</Link>}
+        {p.stage !== "full" && <Link href="/garage/" className="btn btn-quiet mt-6">See what&apos;s left to do</Link>}
       </div>
     </div>
   );

@@ -56,7 +56,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { id: "reinforcement-learning", term: "Reinforcement learning", definition: "Learning by trying actions and getting rewards or penalties.", example: "A game AI that gets better by playing millions of rounds.", lesson: "1.3" },
   { id: "retrieval-practice", term: "Retrieval practice", definition: "Learning by recalling, for example by self-quizzing.", example: "Asking AI to quiz you instead of re-reading notes.", lesson: "2.3" },
   { id: "rule-based", term: "Rule-based system", definition: "A program that follows rules a person wrote, without learning from data.", example: "A calculator or a traffic-light timer.", lesson: "1.1" },
-  { id: "spaced-repetition", term: "Spaced repetition", definition: "Reviewing at growing intervals to remember longer.", example: "Pit Stops bring back missed questions after 1, 3 and 7 days.", lesson: "2.3" },
+  { id: "spaced-repetition", term: "Spaced repetition", definition: "Reviewing at growing intervals to remember longer.", example: "Quick reviews bring back missed questions after 1, 3 and 7 days.", lesson: "2.3" },
   { id: "synthetic-data", term: "Synthetic data", definition: "Made-up data generated for training or testing.", example: "The applicants in the Bias Garage are all synthetic.", lesson: "3.3" },
   { id: "temperature", term: "Temperature", definition: "A setting controlling how random generated text is.", example: "Low temperature picks safe, likely words; high temperature takes chances.", lesson: "1.5" },
   { id: "test-set", term: "Test set", definition: "Examples held back to check a model honestly.", example: "Ten photos the model never trained on.", lesson: "1.2" },

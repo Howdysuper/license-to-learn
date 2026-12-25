@@ -1,6 +1,7 @@
 "use client";
 // components/site/Header.tsx: the top bar. Wordmark, five nav items with plain names (Lessons opens a panel with
-// each module's progress gauge, Tests and More open lists), search, reading settings, and a link to your garage.
+// each module's progress gauge, Tests and More open lists), search, reading settings, and a link to your progress. On a phone the menu also opens Ask Dot.
+import { ASK_DOT } from "@/components/guide/ride";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -137,7 +138,7 @@ export function Header() {
             <Settings2 size={18} aria-hidden />
           </button>
           <Link href="/garage/" className="hidden items-center gap-2 whitespace-nowrap min-h-11 rounded-full bg-yellow px-4 py-1 text-ink no-underline hover:bg-[var(--bus-yellow-dark)] sm:flex">
-            <span className="text-sm font-semibold">My garage</span>
+            <span className="text-sm font-semibold">My progress</span>
             <span className="font-code text-sm font-bold tabular-nums">{hydrated ? progress.miles.toLocaleString() : "0"} mi</span>
           </Link>
           <button type="button" className="btn btn-bar btn-sm min-h-11 min-w-11 lg:hidden" aria-expanded={mobileOpen} aria-controls="mobile-nav" onClick={() => setMobileOpen((o) => !o)} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
@@ -149,7 +150,8 @@ export function Header() {
       {mobileOpen && (
         <nav id="mobile-nav" aria-label="Main" className="animate-rise max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-t border-rule-dark bg-asphalt lg:hidden">
           <ul className="container-road grid gap-1 py-3">
-            <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My garage ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
+            <li className="sm:hidden"><button type="button" onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event(ASK_DOT)); }} className="flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left font-semibold text-yellow hover:bg-asphalt-3">Ask Dot about this page</button></li>
+            <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My progress ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
             {MODULES.map((m) => (
               <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>Module {m.number}: {m.title}<span className="block text-sm font-normal text-on-dark-soft">{m.requirement}</span></span></Link></li>
             ))}

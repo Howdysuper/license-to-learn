@@ -1,6 +1,6 @@
 "use client";
 // components/guide/AskDot.tsx: the "Ask Dot" button in the corner of every page. It says what the page is for, what to do on it
-// and where to go next, and answers five common questions. All of it is written in content/dot.ts.
+// and where to go next, and answers five common questions. On a phone the button would cover the text, so the menu opens it. All of it is written in content/dot.ts.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,7 @@ import { nextStop } from "@/lib/progress/next";
 import { useProgress } from "@/lib/progress/store";
 import { Dot } from "./Dot";
 import { SoundButton, Speech, useVoice } from "./Speech";
-import { useTour } from "./ride";
+import { ASK_DOT, useTour } from "./ride";
 
 export function AskDot() {
   const pathname = usePathname() ?? "/";
@@ -19,12 +19,17 @@ export function AskDot() {
   const button = useRef<HTMLButtonElement>(null);
   const open = openOn === pathname;
   useEffect(() => { if (pathname !== "/") end(); }, [pathname, end]);
-  if (step !== null || (pathname === "/" && hero)) return null; // Dot is already on screen
+  useEffect(() => {
+    const show = () => setOpenOn(pathname);
+    window.addEventListener(ASK_DOT, show);
+    return () => window.removeEventListener(ASK_DOT, show);
+  }, [pathname]);
+  if (step !== null || (!open && pathname === "/" && hero)) return null; // Dot is already on screen
   const close = () => { setOpenOn(null); button.current?.focus(); };
   return (
     <div className="no-print fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
       {open && <Panel pathname={pathname} close={close} tour={() => { setOpenOn(null); start(); }} />}
-      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Dot" onClick={() => setOpenOn(open ? null : pathname)} className="group flex items-center rounded-full bg-asphalt p-1 text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
+      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Dot" onClick={() => setOpenOn(open ? null : pathname)} className="group hidden items-center rounded-full bg-asphalt p-1 sm:flex text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
         <span className="block h-12 w-12 overflow-hidden rounded-full bg-yellow"><Dot face mood={open ? "happy" : "rest"} className="h-full w-full" /></span>
         <span className="px-3 font-display font-extrabold max-[1499px]:sr-only">Ask Dot</span>
       </button>

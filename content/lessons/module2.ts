@@ -100,7 +100,7 @@ export const MODULE2: Lesson[] = [
     hook: "Re-reading your notes feels productive. Why do tests keep proving it isn't?",
     explain: [
       "Learning science has a clear winner over re-reading: [[retrieval-practice|retrieval practice]], which means pulling information out of your own memory, for example by quizzing yourself. Classroom studies show a reliable benefit from testing yourself and from [[interleaving]], mixing topics in one session {{retrieval-2026}}.",
-      "A third tool is [[spaced-repetition|spaced repetition]]: reviewing at growing gaps (one day, three days, a week) so memories last. This site's Pit Stops do exactly that with questions you missed.",
+      "A third tool is [[spaced-repetition|spaced repetition]]: reviewing at growing gaps (one day, three days, a week) so memories last. This site's quick reviews do exactly that with questions you missed.",
       "AI is a great study partner for all three, as long as it is quizzing you and not answering for you. Three learning-safe patterns:",
       "- **Quiz me.** \"Ask me 5 questions on the causes of World War I, one at a time. Tell me if I'm right and why.\"",
       "- **Explain like I'm 15.** \"Explain osmosis at a 10th-grade level with one everyday example, then ask me a question to check I got it.\"",

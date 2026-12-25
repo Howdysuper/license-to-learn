@@ -47,6 +47,7 @@ function Deck({ posts, onFinish }: { posts: Post[]; onFinish?: (s: Summary) => v
       </article>
 
       <p className="mt-5 font-display text-lg font-extrabold">1. How will you check it?</p>
+            <p className="mt-1 text-sm text-ink-soft">The picture is a drawing that stands for the post. Each check tells you what it would turn up on the real one.</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {CHECKS.map((c) => (
           <button key={c.id} type="button" disabled={turn.checks.includes(c.id) || !!turn.answer} aria-pressed={turn.checks.includes(c.id)} onClick={() => change({ ...turn, checks: [...turn.checks, c.id] })} className={cx("btn btn-sm", turn.checks.includes(c.id) ? "btn-secondary bg-ink text-paper" : "btn-quiet")}>{c.label}</button>

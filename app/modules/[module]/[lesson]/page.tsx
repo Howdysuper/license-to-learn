@@ -93,7 +93,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
 
           <section aria-labelledby="check-h" className="mt-12">
             <h2 id="check-h" className="text-[clamp(1.8rem,3vw,2.3rem)]">Check your understanding</h2>
-            <p className="mt-2 text-ink-soft">Right on the first try earns 10 miles; a retry earns 5. Missed questions come back as Pit Stop reviews.</p>
+            <p className="mt-2 text-ink-soft">Right on the first try earns 10 miles; a retry earns 5. Missed questions come back as quick reviews.</p>
             <div className="mt-5"><LessonCheck lessonId={l.id} questions={l.check} next={moduleEnd} /></div>
           </section>
 

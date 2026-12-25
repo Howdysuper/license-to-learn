@@ -22,7 +22,7 @@ export function ContinueCard({ onDark = false }: { onDark?: boolean }) {
       </Link>
       {due > 0 && (
         <p className="mt-2 text-sm">
-          <Link href="/garage/#pit-stop" className={onDark ? "text-yellow" : undefined}>{due} Pit Stop {due === 1 ? "review is" : "reviews are"} due</Link> (+30 mi each)
+          <Link href="/garage/#pit-stop" className={onDark ? "text-yellow" : undefined}>{due} quick {due === 1 ? "review is" : "reviews are"} due</Link> (+30 mi each)
         </p>
       )}
     </div>

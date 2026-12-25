@@ -18,7 +18,7 @@ function buildItems(glossary: GlossaryTerm[]): Item[] {
   }
   for (const e of ELECTIVES_META) items.push({ id: `e-${e.id}`, group: "Lessons", title: `${e.id} ${e.title}`, subtitle: "Elective", href: lessonHref(e.id) });
   for (const m of MODULES) items.push({ id: `m-${m.slug}`, group: "Modules", title: `Module ${m.number}: ${m.title}`, subtitle: m.short, href: `/modules/${m.slug}/` });
-  for (const lab of LABS) items.push({ id: `lab-${lab.id}`, group: "Test Track labs", title: `${lab.code} ${lab.title}`, subtitle: lab.goal, href: labHref(lab.id) });
+  for (const lab of LABS) items.push({ id: `lab-${lab.id}`, group: "Labs", title: `${lab.code} ${lab.title}`, subtitle: lab.goal, href: labHref(lab.id) });
   for (const t of TOOLS) items.push({ id: `t-${t.slug}`, group: "Toolkit", title: t.title, subtitle: t.blurb, href: `/toolkit/${t.slug}/` });
   const pages: [string, string, string][] = [
     ["Garage", "Your dashboard: miles, badges, route map", "/garage/"],

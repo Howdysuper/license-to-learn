@@ -68,7 +68,7 @@ export function GarageBay() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_19_27/0.86),rgb(16_19_27/0.25)_38%,transparent_55%,rgb(16_19_27/0.8))] lg:bg-[linear-gradient(90deg,rgb(16_19_27/0.93),rgb(16_19_27/0.74)_30%,transparent_56%)]" />
       <div className="container-road pointer-events-none flex min-h-[min(44rem,calc(100svh-var(--header-h)))] flex-col justify-between gap-64 py-8 lg:grid lg:grid-cols-[minmax(0,27rem)_1fr] lg:items-center lg:gap-8 lg:py-10">
         <div>
-          <h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">Garage</h1>
+          <h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-black leading-[0.95]">My progress</h1>
           <p className="mt-3 text-xl">{p.stage === "student" ? "You are a" : "You have a"} <strong className="text-yellow">{STAGE_INFO[p.stage].name}</strong>.</p>
           <p className="mt-1 max-w-[40ch] text-on-dark-soft">{STAGE_INFO[p.stage].next}</p>
           <div className="mt-6 flex flex-wrap items-center gap-5">

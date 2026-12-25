@@ -40,7 +40,7 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
       <section className="mt-12 grid gap-6 rounded-lg bg-paper-2 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center" aria-labelledby="lab-h">
         <div>
           <h2 id="lab-h" className="text-2xl">Linked lab: {lab.code} {lab.title}</h2>
-          <p className="mt-1">{lab.goal}. Practice this module&apos;s ideas on the Test Track.</p>
+          <p className="mt-1">{lab.goal}. Practice this module&apos;s ideas in the lab.</p>
         </div>
         <Link href={`/test-track/${lab.id}/`} className="btn btn-secondary">Open the lab</Link>
       </section>

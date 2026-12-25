@@ -21,7 +21,7 @@ export default function JudgesPage() {
     ...MODULES.map((m) => ({ need: m.requirement, where: <><Link href={`/modules/${m.slug}/`}>Module {m.number}: {m.title}</Link>, {lessonsIn(m.slug).length} lessons with a check at the end</> })),
     { need: "Digital badges", where: <><Link href="/garage/#badges-h">{BADGES.length} badges</Link>, each for one thing you showed you can do</> },
     { need: "Experience points", where: <>Miles. <Link href="/garage/#miles-h">What earns them</Link></> },
-    { need: "Progress dashboard", where: <><Link href="/garage/">The Garage</Link>: a route map, a gauge for each module and a skills chart</> },
+    { need: "Progress dashboard", where: <><Link href="/garage/">My progress</Link>: a route map, a gauge for each module and a skills chart</> },
     { need: "Sources, permissions, checklist and AI reflection", where: <Link href="/references/">References</Link> },
   ];
   return (
@@ -33,7 +33,7 @@ export default function JudgesPage() {
           <ol className="mt-6 grid gap-5 md:grid-cols-2">
             <li className="flex flex-col items-start rounded-lg border-2 border-ink bg-yellow-tint p-5">
               <h3 className="text-xl">See a student&apos;s progress <span className="font-body text-base font-normal text-ink-soft">(1 min)</span></h3>
-              <p className="mt-1 flex-1">A new visitor starts with an empty garage. This fills it with a made-up student who has finished 13 of 18 lessons, scored by the same rules as everyone else.</p>
+              <p className="mt-1 flex-1">A new visitor starts with no progress. This fills it with a made-up student who has finished 13 of 18 lessons, scored by the same rules as everyone else.</p>
               <SampleButton className="btn btn-primary mt-4">Show the sample student</SampleButton>
             </li>
             {TRY.map((t) => (

@@ -126,7 +126,7 @@ export const PAINT_VAR = { yellow: "--bus-yellow", green: "--guide-green", blue:
 /** One stop on the drive: a sign card standing beside the road. */
 export function JourneyStop({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} data-stop aria-labelledby={`${id}-title`} className={cx("pointer-events-none relative flex min-h-[calc(100svh-var(--header-h))] scroll-mt-[var(--header-h)] items-end lg:items-center", className)}>
+    <section id={id} data-stop aria-labelledby={`${id}-title`} className={cx("pointer-events-none relative flex min-h-[80svh] items-end lg:min-h-[calc(100svh-var(--header-h))] lg:items-center", className)}>
       <div className="container-road pb-6 lg:pb-0"><div className="pointer-events-auto lg:max-w-[31rem]">{children}</div></div>
     </section>
   );
