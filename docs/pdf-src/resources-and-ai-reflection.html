@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Resources and AI Reflection</title><link rel="stylesheet" href="style.css"></head><body>
 <h1>Resources and AI Reflection</h1>
-<p class="meta">License to Learn: AI driver's ed for high school. Event: Webmaster. Level: High School. Team ID pending.</p>
-<div class="draft">DRAFT. The headings are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). The facts come from the build log. Every box marked TEAM is for the team to answer in its own words. Then copy the answers onto the official form.</div>
+<p class="meta">License to Learn: AI driver's ed for high school. Event: Webmaster. Level: High School. {{teamId}}.</p>
+<div class="draft" data-note>DRAFT. The headings are the questions on TSA's official form (2027 and 2028 guide, Forms Appendix, pages 405 and 406). The facts come from the build log. Every box marked TEAM is for the team to answer in its own words. Then copy the answers onto the official form.</div>
 
 <h2>1. Program resources used</h2>
 <p>Next.js, React, TypeScript and Tailwind CSS (the site), Three.js (the 3D road), TensorFlow.js and Google's MobileNet v2 (Lab L1), Zustand and Zod (saved progress), Motion (small animations), starting code from 21st.dev and Motion Primitives (the search box and the mileage counter, both rewritten), Vitest, axe, Lighthouse and Chrome (tests), GitHub and Netlify (history and hosting). All sources, versions and licenses are on the References page.</p>
@@ -22,7 +22,7 @@
 <li>We asked for 3D that means something. A sign in the replay of The Drive lights up only if the student noticed it. In Lab L3, a road is as wide as its word is likely.</li>
 <li>We asked for no live chatbot. One would need a server and send students' messages away. The Prompt Gym uses written rules, and The Drive uses replies written ahead of time. Both say so.</li>
 </ul>
-<div class="draft">TEAM: What did each of you decide, write or change? Which parts can each of you explain without notes?</div>
+<div class="draft" data-ask="decide explain"></div>
 
 <h2>7. Effectiveness</h2>
 <p>The first version looked finished. Reviews of the live site then found these problems. All of them came from AI-written work.</p>
@@ -38,7 +38,7 @@
 <tr><td>Every lab printed its explanation before the experiment was done.</td><td>Explanations open when the goal is reached. A test checks all six labs.</td></tr>
 <tr><td>In the first 3D replay, the mirror hid the signs, and high beams made them too bright to read.</td><td>The mirror moved, and the sign paint takes less of the light.</td></tr></table>
 <p><strong>What each kind of check caught.</strong> The automatic tests found none of the seven wrong claims, because a test cannot read a study. They passed while the site was wrong. The claims were found only by opening each source and comparing the words. The tests were good at other things: they found answer patterns and labs that did not work.</p>
-<div class="draft">TEAM: Which of these did you find or check yourselves, and how? Which sources did you open and read? Who watched students use the site, and what did they get stuck on? What would you do differently? Leave out anything you have not done.</div>
+<div class="draft" data-ask="found sources users differently"></div>
 
 <h2>8. Ethical reflection</h2>
 <ul>
@@ -48,5 +48,5 @@
 <li><strong>Copyright.</strong> The U.S. Copyright Office says that material made only by AI is not protected. Our elective on creating with AI teaches that, and it applies to us too.</li>
 <li><strong>Energy.</strong> The site is plain files. The one large model loads only if a student opens Lab L1 and presses start.</li>
 </ul>
-<div class="draft">TEAM: The form asks how you made sure that the work shows your own ideas, understanding and creativity, and how you avoided relying on AI too much. This site says that AI can make homework look better while you learn less. Did that happen to you while you made it? Answer honestly, and with examples.</div>
+<div class="draft" data-ask="own reliance"></div>
 </body></html>
