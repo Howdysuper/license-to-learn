@@ -101,8 +101,8 @@ export function Header() {
                       <Link href={`/modules/${m.slug}/`} className="flex items-center gap-4 rounded-md p-2 text-ink no-underline hover:bg-paper-2">
                         <ModuleSign module={m.number} size={52} />
                         <span className="min-w-0 flex-1">
-                          <span className="block font-display font-extrabold">Module {m.number}: {m.title}</span>
-                          <span className="block text-sm text-ink-soft">{m.short}, {lessonsIn(m.slug).length} lessons</span>
+                          <span className="block font-display font-extrabold">{m.requirement}</span>
+                          <span className="block text-sm text-ink-soft">Module {m.number}, {m.title}. {lessonsIn(m.slug).length} lessons</span>
                         </span>
                         <Gauge value={hydrated ? modulePercent(progress, m.slug) : 0} size={48} label={`${m.title} progress`} />
                       </Link>
@@ -153,7 +153,7 @@ export function Header() {
             <li className="sm:hidden"><button type="button" onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event(ASK_DOT)); }} className="flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left font-semibold text-yellow hover:bg-asphalt-3">Ask Dot about this page</button></li>
             <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My progress ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
             {MODULES.map((m) => (
-              <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>Module {m.number}: {m.title}<span className="block text-sm font-normal text-on-dark-soft">{m.requirement}</span></span></Link></li>
+              <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>{m.requirement}<span className="block text-sm font-normal text-on-dark-soft">Module {m.number}, {m.title}</span></span></Link></li>
             ))}
             {NAV.filter((n) => !["Lessons", "Tests", "More"].includes(n.label)).map((n) => (
               <li key={n.href}><Link href={n.href} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">{n.label}</Link></li>

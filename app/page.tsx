@@ -30,7 +30,7 @@ export default function Home() {
           <div className="container-road flex flex-col justify-between gap-5 pb-4 pt-6 lg:pb-0 lg:pt-[clamp(1.5rem,6svh,4rem)]">
             <div className="lg:max-w-[36rem]">
               <h1 id="hero-title" className="text-[clamp(2.7rem,5.4vw,4.8rem)] font-black leading-[0.94] text-on-dark"><span className="block">Driver&apos;s ed</span> <span className="block text-yellow">for AI.</span></h1>
-              <p className="mt-3 max-w-[44ch] text-lg text-on-dark lg:text-xl">A free course for high school. Learn how AI works and how to use it without letting it think for you. Then pass two tests and print your license.</p>
+              <p className="mt-3 max-w-[44ch] text-lg text-on-dark lg:text-xl">A free AI learning portal for grades 9 to 12. Learn how AI works and how to use it without letting it think for you. Then pass two tests and print your license.</p>
             </div>
             {/* On a phone the gap here is where the overhead signs show through. */}
             <div className="pointer-events-auto pt-[max(0rem,calc(40svh-15rem))] lg:pt-0"><HeroDot /></div>

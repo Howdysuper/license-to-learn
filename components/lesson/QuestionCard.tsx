@@ -1,6 +1,7 @@
 "use client";
 // components/lesson/QuestionCard.tsx: one multiple-choice check question with instant feedback.
 // Reports each attempt (first try, retry or revealed) so the engine can award miles fairly and schedule Pit Stops.
+// A question solved on an earlier visit still shows its answer, and can be tried again for practice.
 // Choices are shuffled. Seeing the answer does not finish the question: it comes back in a new order to answer.
 import { useId, useState } from "react";
 import { Check, X } from "lucide-react";
@@ -12,9 +13,11 @@ type Props = {
   q: Question;
   number?: number;
   onAttempt?: (correct: boolean, revealed: boolean) => void;
+  /** True if this reader already solved it, on this visit or an earlier one. */
+  solved?: boolean;
 };
 
-export function QuestionCard({ q: source, number, onAttempt }: Props) {
+export function QuestionCard({ q: source, number, onAttempt, solved = false }: Props) {
   const uid = useId();
   const [round, setRound] = useState(0);
   const q = useShuffledQuestion(source, round);
@@ -22,7 +25,9 @@ export function QuestionCard({ q: source, number, onAttempt }: Props) {
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [wrongs, setWrongs] = useState<number[]>([]);
-  const correct = submitted === q.answer;
+  // Nothing pressed yet, but it was solved before: show it solved.
+  const kept = solved && submitted === null && round === 0;
+  const correct = kept || submitted === q.answer;
   const finished = correct || revealed;
 
   const submit = () => {
@@ -59,7 +64,7 @@ export function QuestionCard({ q: source, number, onAttempt }: Props) {
           const isRight = finished && i === q.answer;
           return (
             <label key={i} className={cx("flex min-h-11 cursor-pointer items-center gap-3 rounded-md border-2 px-3 py-2", isRight ? "border-green bg-green-tint" : isWrong ? "border-red bg-red-tint" : choice === i ? "border-ink bg-paper-2" : "border-rule-strong hover:border-ink", finished && "cursor-default")}>
-              <input type="radio" name={`${uid}-opt`} checked={choice === i} disabled={finished || isWrong} onChange={() => setChoice(i)} />
+              <input type="radio" name={`${uid}-opt`} checked={kept ? i === q.answer : choice === i} disabled={finished || isWrong} onChange={() => setChoice(i)} />
               <span className="flex-1">{opt}</span>
               {isRight && <Check size={20} className="text-green" aria-label="Correct answer" />}
               {isWrong && <X size={20} className="text-red" aria-label="Not this one" />}
@@ -83,11 +88,16 @@ export function QuestionCard({ q: source, number, onAttempt }: Props) {
             Now you try it, shuffled
           </button>
         )}
+        {kept && (
+          <button type="button" className="btn btn-quiet btn-sm" onClick={askAgain}>
+            Practice it again, shuffled
+          </button>
+        )}
       </div>
       <div aria-live="polite">
-        {submitted !== null && (
+        {(submitted !== null || kept) && (
           <p className={cx("mt-3 rounded-md px-3 py-2", correct && !revealed ? "bg-green-tint" : revealed ? "bg-paper-2" : "bg-red-tint")}>
-            <strong>{correct && !revealed ? (wrongs.length || round > 0 ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. "}</strong>
+            <strong>{kept ? "You got this one right. " : correct && !revealed ? (wrongs.length || round > 0 ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. "}</strong>
             {finished ? q.why : (q.hint ?? "Think about the idea in the lesson behind it.")}
             {!finished && <span className="mt-1 block text-sm text-ink-soft">You&apos;ll see this one again in a quick review.</span>}
           </p>

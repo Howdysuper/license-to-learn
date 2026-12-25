@@ -66,6 +66,7 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
             key={q.id}
             q={q}
             number={i + 1}
+            solved={hydrated && !!lesson?.answered.includes(q.id)}
             onAttempt={(correct, revealed) => {
               dispatch({ type: "answer", lessonId, questionId: q.id, correct, revealed });
               if (correct && !revealed) setSolved((s) => (s.includes(q.id) ? s : [...s, q.id]));
