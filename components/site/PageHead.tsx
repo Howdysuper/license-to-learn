@@ -26,9 +26,9 @@ export function PageHead({ crumbs, title, lead, scene, over, sign, children, sma
           <div aria-hidden className="no-print absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_19_27/0.93),rgb(16_19_27/0.8)_55%,rgb(16_19_27/0.12))] md:bg-[linear-gradient(90deg,rgb(16_19_27/0.94),rgb(16_19_27/0.8)_38%,rgb(16_19_27/0.08)_78%)]" />
         </>
       )}
-      <div className={cx("container-road flex flex-col", scene ? (small ? "min-h-[17rem] pb-28 pt-6 md:pb-6" : "min-h-[22rem] pb-32 pt-6 md:pb-6 lg:min-h-[25rem]") : "py-6 pb-10")}>
+      <div className={cx("container-road flex flex-col", scene ? (small ? "min-h-[13rem] pb-20 pt-5 md:pb-4" : "min-h-[18rem] pb-24 pt-6 md:pb-6 lg:min-h-[20rem]") : "py-6 pb-10")}>
         <Breadcrumb items={crumbs} onDark />
-        <div className="my-auto flex items-center gap-7 pb-2 pt-8">
+        <div className={cx("my-auto flex items-center gap-7 pb-2", small ? "pt-4" : "pt-6")}>
           {sign && <div className="hidden shrink-0 md:block">{sign}</div>}
           <div className="min-w-0">
             {over && <p className="font-semibold text-on-dark-soft">{over}</p>}

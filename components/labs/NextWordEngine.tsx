@@ -45,6 +45,7 @@ export function NextWordEngine({ start = "The light turned", extras, onWord }: P
         <p className="text-sm text-ink-soft">
           {ended ? "Sentence finished. Start over to try again." : `Next-word odds (${source === "trigram" ? "from the last two words" : source === "bigram" ? "from the last word only" : "from overall word counts"})`}
         </p>
+        {!ended && odds.length === 1 && <p className="mt-1 text-sm"><strong>Only one word ever came next here,</strong> so temperature cannot change it. Add it and keep going, or start over.</p>}
         {extras ? <extras.Road odds={odds} ended={ended} move={move} onPick={(w) => add(w)} flat={bars} /> : bars}
       </div>
 
@@ -59,7 +60,7 @@ export function NextWordEngine({ start = "The light turned", extras, onWord }: P
         </label>
         <div className="flex gap-2">
           <button type="button" onClick={predict} disabled={ended} className="btn btn-primary">Predict next word</button>
-          <button type="button" onClick={reset} className="btn btn-quiet" aria-label="Reset sentence"><RotateCcw size={18} aria-hidden /></button>
+          <button type="button" onClick={reset} className="btn btn-quiet"><RotateCcw size={18} aria-hidden /> Start over</button>
         </div>
       </div>
       {extras && ended && <extras.Truth key={text} surest={surest} />}

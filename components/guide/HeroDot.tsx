@@ -30,8 +30,8 @@ export function HeroDot() {
         <button type="button" onClick={start} className={cx("whitespace-nowrap max-sm:flex-1 max-sm:px-3", back ? "btn btn-quiet" : "btn btn-primary")}>Show me around</button>
         {!back && <Link href={next.href} className="btn btn-quiet whitespace-nowrap max-sm:flex-1 max-sm:px-3">Start Lesson 1.1</Link>}
       </div>
-      <p className="mt-2.5 text-sm text-ink-soft">
-        {due > 0 ? <Link href="/garage/#pit-stop">{due} review {due === 1 ? "question is" : "questions are"} ready for you</Link> : <>The tour takes about 2 minutes.<span className="max-sm:hidden"> Or scroll to look around on your own.</span></>}
+      <p className="mt-2.5 text-sm text-ink-soft empty:hidden">
+        {due > 0 ? <Link href="/garage/#pit-stop">{due} review {due === 1 ? "question is" : "questions are"} ready for you</Link> : <span className="max-sm:hidden">The tour takes about 2 minutes. Or scroll to look around on your own.</span>}
       </p>
     </Bubble>
   );
