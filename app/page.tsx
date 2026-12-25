@@ -84,10 +84,10 @@ export default function Home() {
 
         <JourneyStop id="license" className="mt-[3svh] lg:mt-[16svh]">
           <HoloCard strong><LicenseCard sample name="Your name here" stage="full" endorsements={["C", "R"]} miles={2480} badges={17} roadTest={92} drive={11} issued="When you earn it" /></HoloCard>
-          <div className="mt-5 rounded-xl bg-asphalt/90 p-5">
-            <h2 id="license-title" className="text-[clamp(1.7rem,3vw,2.4rem)] text-on-dark">Earn a license you can print</h2>
-            <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit, then two modules and two labs for a Provisional. Pass everything for the full license.</p>
-            <Link href="/garage/" className="btn btn-yellow mt-4">See your progress</Link>
+          <div className="mt-3 rounded-xl bg-asphalt/90 p-4">
+            <h2 id="license-title" className="text-[clamp(1.6rem,2.6vw,2.1rem)] text-on-dark">Earn a license you can print</h2>
+            <p className="mt-2 text-on-dark-soft">Start as a Student Driver. Finish Module 1 for your Learner&apos;s Permit. Pass everything for the full license.</p>
+            <Link href="/garage/" className="btn btn-yellow mt-3">See your progress</Link>
           </div>
         </JourneyStop>
       </Journey>
