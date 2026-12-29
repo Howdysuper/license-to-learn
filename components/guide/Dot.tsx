@@ -1,5 +1,5 @@
 "use client";
-// components/guide/Dot.tsx: Dot, the driving instructor. One drawing made of simple shapes. Her pose is a CSS class
+// components/guide/Dot.tsx: Wendy, the driving instructor. One drawing made of simple shapes. Her pose is a CSS class
 // (globals.css, "Dot"), so moving from one pose to the next is just a joint turning. Her eyes follow the mouse.
 import { useEffect, useRef } from "react";
 import type { Mood } from "@/content/dot";
@@ -43,9 +43,9 @@ export function Dot({ mood = "rest", talking = false, face = false, className }:
 
         {/* lanyard and name card */}
         <path d="M114 176l15 60 15-60" fill="none" stroke={DARK} strokeWidth="4" strokeLinejoin="round" />
-        <rect x="107" y="234" width="44" height="31" rx="4" fill={TAPE} stroke={DARK} strokeWidth="2.500" />
-        <rect x="108" y="235" width="42" height="8" rx="2" fill="var(--guide-green)" />
-        <text x="129" y="259.500" textAnchor="middle" fontSize="15" fontWeight="900" fill={DARK} style={{ fontFamily: "var(--font-display)" }}>DOT</text>
+        <rect x="101" y="234" width="56" height="31" rx="4" fill={TAPE} stroke={DARK} strokeWidth="2.500" />
+        <rect x="102" y="235" width="54" height="8" rx="2" fill="var(--guide-green)" />
+        <text x="129" y="258" textAnchor="middle" fontSize="11" fontWeight="900" fill={DARK} style={{ fontFamily: "var(--font-display)" }}>WENDY</text>
 
         {/* left arm, holding the clipboard */}
         <path d="M84 206c-14 26-20 46-17 66" fill="none" stroke={NAVY} strokeWidth="31" strokeLinecap="round" />

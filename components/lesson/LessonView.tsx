@@ -6,6 +6,9 @@ import Link from "next/link";
 import { Pause, Volume2 } from "lucide-react";
 import type { Question } from "@/content/types";
 import { useProgress } from "@/lib/progress/store";
+import { guideKey, LessonGuide, NextStep } from "@/components/guide/LessonGuide";
+import { Dot } from "@/components/guide/Dot";
+import { useStored } from "@/lib/useStored";
 import { QuestionCard } from "./QuestionCard";
 
 const noSubscribe = () => () => {};
@@ -48,6 +51,8 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
   const [solved, setSolved] = useState<string[]>([]);
   const doneRef = useRef(false);
 
+  const [hidden] = useStored(guideKey(lessonId));
+  const nextQuestion = questions.findIndex((q) => !solved.includes(q.id) && !lesson?.answered.includes(q.id));
   const alreadyDone = !!lesson?.done;
   const allSolved = questions.every((q) => solved.includes(q.id) || lesson?.answered.includes(q.id));
 
@@ -60,10 +65,12 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
 
   return (
     <div>
-      <div className="grid gap-4">
+      <LessonGuide lessonId={lessonId} step="check" questions={questions.map((q) => q.id)} />
+      <div className="mt-4 grid gap-4">
         {questions.map((q, i) => (
+          <div key={q.id} id={"question-" + (i + 1)} tabIndex={-1}>
           <QuestionCard
-            key={q.id}
+            guided={!hidden}
             q={q}
             number={i + 1}
             solved={hydrated && !!lesson?.answered.includes(q.id)}
@@ -72,11 +79,16 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
               if (correct && !revealed) setSolved((s) => (s.includes(q.id) ? s : [...s, q.id]));
             }}
           />
+          {solved.at(-1) === q.id && <NextStep lessonId={lessonId} to={nextQuestion < 0 ? "lesson-finish" : "question-" + (nextQuestion + 1)} label={nextQuestion < 0 ? "See next step" : "Go to question " + (nextQuestion + 1)} />}
+          </div>
         ))}
       </div>
       {(alreadyDone || allSolved) && (
-        <div className="animate-rise mt-6 rounded-lg border-2 border-green bg-green-tint p-5" aria-live="polite">
+        <div id="lesson-finish" tabIndex={-1} className="animate-rise mt-6 rounded-lg border-2 border-green bg-green-tint p-5" aria-live="polite">
           <p className="font-display text-2xl font-black text-green">Lesson complete</p>
+          {!hidden && next && <div className="mt-2 flex items-center gap-3"><span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-yellow"><Dot face mood="happy" className="h-full w-full" /></span>
+            <p><strong>Wendy:</strong> {next.href.includes("#module-check") ? "Now take the module check to finish this module." : next.href === "/license/" ? "Check your license to see how close you are to your endorsement." : "Use the green Next button to start the next lesson."}</p>
+          </div>}
           <p className="mt-1">Your miles and any badges are saved under My progress.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {next && <Link href={next.href} className="btn btn-primary">{next.label}</Link>}

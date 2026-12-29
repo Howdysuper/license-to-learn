@@ -15,9 +15,10 @@ type Props = {
   onAttempt?: (correct: boolean, revealed: boolean) => void;
   /** True if this reader already solved it, on this visit or an earlier one. */
   solved?: boolean;
+  guided?: boolean;
 };
 
-export function QuestionCard({ q: source, number, onAttempt, solved = false }: Props) {
+export function QuestionCard({ q: source, number, onAttempt, guided, solved = false }: Props) {
   const uid = useId();
   const [round, setRound] = useState(0);
   const q = useShuffledQuestion(source, round);
@@ -74,7 +75,7 @@ export function QuestionCard({ q: source, number, onAttempt, solved = false }: P
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {!finished && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={submit} disabled={choice === null}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={submit} disabled={choice === null || wrongs.includes(choice)}>
             Check answer
           </button>
         )}
@@ -99,6 +100,8 @@ export function QuestionCard({ q: source, number, onAttempt, solved = false }: P
           <p className={cx("mt-3 rounded-md px-3 py-2", correct && !revealed ? "bg-green-tint" : revealed ? "bg-paper-2" : "bg-red-tint")}>
             <strong>{kept ? "You got this one right. " : correct && !revealed ? (wrongs.length || round > 0 ? "Right on the retry. " : "Right on the first try. ") : revealed ? "Here's the answer. " : "Not quite. "}</strong>
             {finished ? q.why : (q.hint ?? "Think about the idea in the lesson behind it.")}
+            {guided && revealed && <span className="mt-1 block"><strong>Wendy:</strong> This one still counts as unfinished. Press “Now you try it, shuffled” and answer it yourself.</span>}
+            {guided && !finished && <span className="mt-1 block"><strong>Wendy:</strong> Choose a different answer above, then press Check answer again.</span>}
             {!finished && <span className="mt-1 block text-sm text-ink-soft">You&apos;ll see this one again in a quick review.</span>}
           </p>
         )}

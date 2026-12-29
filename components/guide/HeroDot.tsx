@@ -1,5 +1,5 @@
 "use client";
-// components/guide/HeroDot.tsx: what Dot says when you arrive. New visitors get the tour and Lesson 1.1. Returning visitors get
+// components/guide/HeroDot.tsx: what Wendy says when you arrive. New visitors get the tour and Lesson 1.1. Returning visitors get
 // one clear answer to "where was I?".
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -22,7 +22,7 @@ export function HeroDot() {
   const due = back ? dueReviews(p, new Date()).length : 0;
   return (
     <Bubble mood="wave" talking={talking && !running}>
-      <p className="font-display text-xl font-black leading-tight">{back ? "Hey, it's Dot." : "Hi, I'm Dot, your instructor."}</p>
+      <p className="font-display text-xl font-black leading-tight">{back ? "Hey, it's Wendy." : "Hi, I'm Wendy, your instructor."}</p>
       <Speech text={say} className="mt-1" />
       {back && <p className="mt-1 font-display text-lg font-extrabold leading-snug">{next.title}{next.minutes ? <span className="font-body text-base font-normal text-ink-soft"> ({next.minutes} min)</span> : null}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
@@ -36,5 +36,5 @@ export function HeroDot() {
     </Bubble>
   );
 }
-/** Dot never reads the greeting aloud: a page that talks when it opens is rude. Only her mouth moves. */
+/** Wendy never reads the greeting aloud: a page that talks when it opens is rude. Only her mouth moves. */
 const useVoiceless = (text: string) => useVoice(text, true);

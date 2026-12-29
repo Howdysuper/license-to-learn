@@ -400,7 +400,19 @@ html[data-reduce-motion="true"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* ───────────── Dot, the instructor (components/guide/Dot.tsx) ───────────── */
+/* The illustrated guide shares one drawing on phones and laptops. Crop to her
+   face on a narrow screen. Leave room above each stop for its heading. */
+@media (max-width: 23rem) {
+  header[role="banner"] .wordmark { max-width: 5.5rem; font-size: 1rem; white-space: normal; }
+}
+.wendy-portrait .dot { width: 216%; max-width: none; height: auto; left: -29%; top: -16%; }
+@media (min-width: 40rem) {
+  .wendy-portrait .dot { width: 91%; left: 5%; top: 6%; }
+}
+#guide-practice { scroll-margin-top: 3rem; }
+#guide-check { scroll-margin-top: 7rem; }
+
+/* ───────────── Wendy, the instructor (components/guide/Dot.tsx) ───────────── */
 .dot { --shoulder: -7deg; --elbow: 3deg; --tilt: 0deg; --look-x: 0px; --look-y: 0px; }
 .dot[data-mood="wave"] { --shoulder: -48deg; --elbow: -104deg; --tilt: 3deg; }
 .dot[data-mood="point"] { --shoulder: -50deg; --elbow: -95deg; --tilt: 4deg; --look-x: 3px; --look-y: -1.5px; }

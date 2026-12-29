@@ -1,4 +1,4 @@
-// content/dot.ts: every word Dot says. Dot is a drawn character with a script, not a chatbot, and says so when asked.
+// content/dot.ts: Home tour and page help for Wendy. Wendy is a drawn character with a script, not a chatbot, and says so when asked.
 // TOUR is the walk down the home page. HELP explains whatever page you are on. FAQ answers the usual questions.
 import { ELECTIVES_META, LABS, LESSONS, MODULES, TOOLS, labHref, lessonHref } from "./catalog";
 import type { LabId } from "@/lib/progress/model";
@@ -14,7 +14,7 @@ export type Step = {
 
 export const TOUR: Step[] = [
   {
-    stop: "start", mood: "wave", title: "Hi, I'm Dot, your instructor.",
+    stop: "start", mood: "wave", title: "Hi, I'm Wendy, your instructor.",
     say: "This is driver's ed, but for AI. AI is a lot like a car: it gets you places fast, and it's easy to crash if nobody taught you to drive.",
     ask: "How much do you use AI for school right now?",
     choices: [
@@ -93,12 +93,12 @@ const PAGES: Record<string, Help> = {
   "/accessibility/": { what: "How the site is built to work for everyone, and what we haven't tested yet.", todo: "Need bigger text or less motion? Use the settings button at the top of any page." },
 };
 
-/** What Dot says about the page you are on. */
+/** What Wendy says about the page you are on. */
 export function helpFor(pathname: string): Help {
   const path = pathname.endsWith("/") ? pathname : pathname + "/";
   if (PAGES[path]) return PAGES[path];
   const lesson = [...LESSONS, ...ELECTIVES_META].find((l) => lessonHref(l.id) === path);
-  if (lesson) return { what: `This is Lesson ${lesson.id}, “${lesson.title}${/[?.]$/.test(lesson.title) ? "" : "."}” It takes about ${lesson.minutes} minutes.`, todo: "Read it, try the activity, then answer the questions at the bottom. Wrong answers are fine: you can try again." };
+  if (lesson) return { what: `This is Lesson ${lesson.id}, “${lesson.title}${/[?.]$/.test(lesson.title) ? "" : "."}” It takes about ${lesson.minutes} minutes.`, todo: lesson.id.startsWith("E") ? "Read the three sections, then answer each check question. You can try again." : "Start with the question, read the example, then try the activity. Answer every check question correctly to finish. You can retry." };
   const lab = LABS.find((l) => labHref(l.id) === path);
   if (lab) return { what: `This is a lab. Your goal: ${lab.goal[0].toLowerCase() + lab.goal.slice(1)}. It takes about ${lab.minutes} minutes.`, todo: "Follow the steps on the page. You can start over as many times as you like." };
   const unit = MODULES.find((m) => `/modules/${m.slug}/` === path);

@@ -13,6 +13,7 @@ import { Inline, Rich } from "@/components/ui/Rich";
 import { Diagram } from "@/components/lesson/Diagram";
 import { RouteBar } from "@/components/lesson/RouteBar";
 import { ExamGuess } from "@/components/widgets/ExamGuess";
+import { LessonGuide, NextStep } from "@/components/guide/LessonGuide";
 import { Widget } from "@/components/widgets/Widget";
 
 export const dynamicParams = false;
@@ -31,6 +32,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
   const { module, lesson } = await params;
   const l = lessonBySlug(module, lesson);
   if (!l) notFound();
+  const guide = { lessonId: l.id, questions: l.check.map((q) => q.id) };
   const m = moduleOf(l.module);
   const inModule = LESSONS.filter((x) => x.module === l.module);
   const pos = inModule.findIndex((x) => x.id === l.id);
@@ -46,15 +48,16 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
     <article className="pb-8">
       <RouteBar lessons={inModule} current={l.id} moduleTitle={m.title} />
 
-      <PageHead scene={m.slug} small crumbs={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} over={`Module ${m.number}: ${m.requirement}`} title={<><span className="text-yellow">{l.id}</span> {l.title}</>}>
+      <PageHead scene={m.slug} small className="max-md:[&>.container-road]:pb-6" crumbs={[{ href: "/", label: "Home" }, { href: `/modules/${m.slug}/`, label: m.title }, { label: l.id }]} over={`Module ${m.number}: ${m.requirement}`} title={<><span className="text-yellow">{l.id}</span> {l.title}</>}>
               <span className="chip"><Clock size={14} aria-hidden /> {l.minutes} min</span>
               <LessonStatus lessonId={l.id} />
               <ListenButton targetId="lesson-body" />
       </PageHead>
 
-      <div id="lesson-body" className="container-road mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
+      <div id="lesson-body" className="container-road mt-5 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
         <div className="min-w-0">
-          <section aria-labelledby="hook-h" className="border-l-[0.375rem] border-yellow bg-sign-white px-6 py-5">
+          <LessonGuide {...guide} step="read" />
+          <section id="lesson-read" tabIndex={-1} aria-labelledby="hook-h" className="mt-6 border-l-[0.375rem] border-yellow bg-sign-white px-6 py-5">
             <h2 id="hook-h" className="text-base font-bold text-ink-soft">The question</h2>
             <p className="mt-1 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-extrabold leading-snug">{l.hook}</p>
             <p className="mt-3 max-w-[60ch] text-lg"><strong>By the end you can</strong> {l.goal.replace(/\.$/, "")}.</p>
@@ -73,13 +76,15 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
             <div className="prose-road mt-3"><Rich blocks={l.example.body} /></div>
           </section>
 
+          <NextStep lessonId={l.id} to="guide-practice" label="Next: try the activity" />
           <section aria-labelledby="turn-h" className="no-print mt-12">
             <h2 id="turn-h" className="text-[clamp(1.8rem,3vw,2.3rem)]">Your turn</h2>
-            <p className="measure mt-2 text-lg">{l.yourTurn.intro}</p>
+            <div className="mt-3"><LessonGuide {...guide} step="practice" fallback={l.yourTurn.intro} /></div>
             <div className="mt-5"><Widget id={l.yourTurn.widget} lessonId={l.id} /></div>
           </section>
 
-          <section aria-labelledby="take-h" className="mt-12 rounded-lg bg-asphalt p-6 text-on-dark on-dark">
+          <NextStep lessonId={l.id} to="lesson-recap" label="Next: review three ideas" />
+          <section id="lesson-recap" tabIndex={-1} aria-labelledby="take-h" className="mt-12 rounded-lg bg-asphalt p-6 text-on-dark on-dark">
             <h2 id="take-h" className="text-2xl text-yellow">Three things to keep</h2>
             <ol className="mt-4 grid gap-3">
               {l.takeaways.map((t, i) => (
@@ -91,6 +96,7 @@ export default async function LessonPage({ params }: { params: Promise<{ module:
             </ol>
           </section>
 
+          <NextStep lessonId={l.id} to="guide-check" label="Next: the lesson check" />
           <section aria-labelledby="check-h" className="mt-12">
             <h2 id="check-h" className="text-[clamp(1.8rem,3vw,2.3rem)]">Check your understanding</h2>
             <p className="mt-2 text-ink-soft">Right on the first try earns 10 miles; a retry earns 5. Missed questions come back as quick reviews.</p>

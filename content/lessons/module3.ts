@@ -31,7 +31,7 @@ export const MODULE3: Lesson[] = [
         "Same student, same tool, three different right answers. The policy decides, not the tool.",
       ],
     },
-    yourTurn: { widget: "policy-decoder", intro: "Six real scenarios. Pick the teacher's policy and what you want to do, and the Policy Decoder shows Go, Ask first or Stop, with the reason." },
+    yourTurn: { widget: "policy-decoder", intro: "Read each of the six stories. Choose Go, Ask first or Stop, then compare your decision with the explanation." },
     takeaways: [
       "AI rules differ by teacher and assignment, so check every time.",
       "Using AI output as your own without credit is plagiarism.",
@@ -74,7 +74,7 @@ export const MODULE3: Lesson[] = [
         "She adds a disclosure at the end describing both uses, and an APA citation for the quoted sentence, with the prompt described in her text. Her teacher can see exactly what was hers.",
       ],
     },
-    yourTurn: { widget: "citation-builder", intro: "Guided mode: build one APA citation and one MLA citation for the same AI response. The builder checks each part." },
+    yourTurn: { widget: "citation-builder", intro: "Choose the APA and MLA citations that point to the same AI response. Read the feedback for each choice." },
     takeaways: [
       "Disclose how you used AI; cite specific AI output you quote or paraphrase.",
       "APA for one chat: company, full date, chat title, [Generative AI chat], tool, share link.",

@@ -1,5 +1,5 @@
 "use client";
-// components/guide/Tour.tsx: Dot's tour. She stands in one place, the car drives from stop to stop behind her, and each stop
+// components/guide/Tour.tsx: Wendy's tour. She stands in one place, the car drives from stop to stop behind her, and each stop
 // has one short idea and something to press. The script is TOUR in content/dot.ts. Nothing here is required: "End tour"
 // is always on screen, and so is Next.
 import { useEffect, useRef, useState } from "react";
@@ -54,7 +54,7 @@ export function Tour({ step }: { step: number }) {
   };
 
   return (
-    <section aria-label="Tour with Dot" className="absolute inset-0 z-20 flex items-end">
+    <section aria-label="Tour with Wendy" className="absolute inset-0 z-20 flex items-end">
       <div className="container-road pb-4 lg:pb-0">
         <Bubble mood={chosen?.mood ?? (learned ? "think" : it.mood)} talking={voice.talking} className="[&>div]:max-h-[min(70svh,34rem)] [&>div]:overflow-y-auto lg:[&>div]:max-h-[calc(100svh-var(--header-h)-3rem)] lg:[&>div]:overflow-visible">
           <div className="-mt-1 flex items-center gap-2">

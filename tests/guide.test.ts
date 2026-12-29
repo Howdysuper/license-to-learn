@@ -4,6 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ELECTIVES_META, LABS, LESSONS, MODULES, labHref, lessonHref } from "@/content/catalog";
+import { WALKTHROUGH } from "@/content/walkthrough";
+import { ALL_LESSONS } from "@/content/lessons";
+import { ELECTIVES } from "@/content/electives";
 import { FAQ, TOUR, helpFor } from "@/content/dot";
 import { WELCOME } from "@/components/home/lanes";
 import { STOPS } from "@/components/world/route";
@@ -44,7 +47,21 @@ describe("what's next", () => {
   });
 });
 
-describe("Dot", () => {
+describe("Wendy", () => {
+  it("gives every lesson a unique opening and only guides activities that exist", () => {
+    const pages = [...ALL_LESSONS, ...ELECTIVES];
+    expect(Object.keys(WALKTHROUGH).sort()).toEqual(pages.map((l) => l.id).sort());
+    const openings = new Set<string>();
+    for (const page of pages) {
+      const [read, practice] = WALKTHROUGH[page.id];
+      expect(read.length).toBeGreaterThan(20);
+      openings.add(read);
+      expect(Boolean(practice)).toBe("yourTurn" in page);
+      expect(page.check.length).toBeGreaterThan(0);
+      for (const text of [read, practice]) if (text) expect(text.split(" ").length).toBeLessThanOrEqual(35);
+    }
+    expect(openings.size).toBe(pages.length);
+  });
   const spoken = [...TOUR.flatMap((s) => [s.title, s.say, s.ask ?? "", ...(s.choices ?? []).flatMap((c) => [c.label, c.reply])]), ...FAQ.flatMap((f) => [f.ask, f.say])];
   it("stops only at places on the road, in the order the road visits them", () => {
     const at = TOUR.map((s) => STOPS.findIndex((x) => x.id === s.stop));

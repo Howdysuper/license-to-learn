@@ -1,6 +1,6 @@
 "use client";
 // components/site/Header.tsx: the top bar. Wordmark, five nav items with plain names (Lessons opens a panel with
-// each module's progress gauge, Tests and More open lists), search, reading settings, and a link to your progress. On a phone the menu also opens Ask Dot.
+// each module's progress gauge, Tests and More open lists), search, reading settings, and a link to your progress. On a phone the menu also opens Ask Wendy.
 import { ASK_DOT } from "@/components/guide/ride";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -150,7 +150,7 @@ export function Header() {
       {mobileOpen && (
         <nav id="mobile-nav" aria-label="Main" className="animate-rise max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-t border-rule-dark bg-asphalt lg:hidden">
           <ul className="container-road grid gap-1 py-3">
-            <li className="sm:hidden"><button type="button" onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event(ASK_DOT)); }} className="flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left font-semibold text-yellow hover:bg-asphalt-3">Ask Dot about this page</button></li>
+            <li className="sm:hidden"><button type="button" onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event(ASK_DOT)); }} className="flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left font-semibold text-yellow hover:bg-asphalt-3">Ask Wendy about this page</button></li>
             <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My progress ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
             {MODULES.map((m) => (
               <li key={m.slug}><Link href={`/modules/${m.slug}/`} className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3"><span>{m.requirement}<span className="block text-sm font-normal text-on-dark-soft">Module {m.number}, {m.title}</span></span></Link></li>

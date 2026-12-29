@@ -1,10 +1,13 @@
 "use client";
-// components/guide/AskDot.tsx: the "Ask Dot" button in the corner of every page. It says what the page is for, what to do on it
+// components/guide/AskDot.tsx: the "Ask Wendy" button in the corner of every page. It says what the page is for, what to do on it
 // and where to go next, and answers five common questions. On a phone the button would cover the text, so the menu opens it. All of it is written in content/dot.ts.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
+import { ELECTIVES_META, LESSONS, lessonHref } from "@/content/catalog";
+import { useStored } from "@/lib/useStored";
+import { goToStep, guideKey } from "./LessonGuide";
 import { FAQ, helpFor } from "@/content/dot";
 import { nextStop } from "@/lib/progress/next";
 import { useProgress } from "@/lib/progress/store";
@@ -24,14 +27,14 @@ export function AskDot() {
     window.addEventListener(ASK_DOT, show);
     return () => window.removeEventListener(ASK_DOT, show);
   }, [pathname]);
-  if (step !== null || (!open && pathname === "/" && hero)) return null; // Dot is already on screen
+  if (step !== null || (!open && pathname === "/" && hero)) return null; // Wendy is already on screen
   const close = () => { setOpenOn(null); button.current?.focus(); };
   return (
     <div className="no-print fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
       {open && <Panel pathname={pathname} close={close} tour={() => { setOpenOn(null); start(); }} />}
-      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Dot" onClick={() => setOpenOn(open ? null : pathname)} className="group hidden items-center rounded-full bg-asphalt p-1 sm:flex text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
+      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Wendy" onClick={() => setOpenOn(open ? null : pathname)} className="group hidden items-center rounded-full bg-asphalt p-1 sm:flex text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
         <span className="block h-12 w-12 overflow-hidden rounded-full bg-yellow"><Dot face mood={open ? "happy" : "rest"} className="h-full w-full" /></span>
-        <span className="px-3 font-display font-extrabold max-[1499px]:sr-only">Ask Dot</span>
+        <span className="px-3 font-display font-extrabold max-[1499px]:sr-only">Ask Wendy</span>
       </button>
     </div>
   );
@@ -42,6 +45,8 @@ function Panel({ pathname, close, tour }: { pathname: string; close: () => void;
   const progress = useProgress((s) => s.progress);
   const title = useRef<HTMLHeadingElement>(null);
   const help = helpFor(pathname), next = nextStop(progress), said = asked === null ? help.what : FAQ[asked].say;
+  const lesson = [...LESSONS, ...ELECTIVES_META].find((l) => lessonHref(l.id) === pathname);
+  const [, setHidden] = useStored(guideKey(lesson?.id ?? ""));
   const voice = useVoice(asked === null ? `${help.what} ${help.todo}` : said);
   useEffect(() => title.current?.focus({ preventScroll: true }), [asked]);
   return (
@@ -54,13 +59,13 @@ function Panel({ pathname, close, tour }: { pathname: string; close: () => void;
       <Speech text={said} className="mt-3 leading-snug" />
       {asked === null && <p className="mt-2 leading-snug"><strong>What to do:</strong> {help.todo}</p>}
       <div className="mt-4 grid gap-2">
-        {next.href !== pathname && <Link href={next.href} className="btn btn-primary btn-sm min-h-11">{next.kind === "resume" ? "Back to" : next.kind === "first" ? "Start" : "Next:"} {next.title} <ArrowRight size={16} aria-hidden /></Link>}
+        {lesson ? <button type="button" className="btn btn-primary" onClick={() => { setHidden(""); close(); goToStep("guide-read"); }}>Walk me through this lesson</button> : next.href !== pathname && <Link href={next.href} className="btn btn-primary btn-sm min-h-11">{next.kind === "resume" ? "Back to" : next.kind === "first" ? "Start" : "Next:"} {next.title} <ArrowRight size={16} aria-hidden /></Link>}
       </div>
       <h3 className="mt-4 text-base">Ask me something</h3>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
         {asked !== null && <li><Ask onClick={() => setAsked(null)}>What&apos;s this page?</Ask></li>}
         {FAQ.map((f, i) => i !== asked && <li key={f.ask}><Ask onClick={() => setAsked(i)}>{f.ask}</Ask></li>)}
-        <li>{pathname === "/" ? <Ask onClick={tour}>Take the tour</Ask> : <Link href="/#tour" className={CHIP}>Take the tour</Link>}</li>
+        <li>{pathname === "/" ? <Ask onClick={tour}>Take the tour</Ask> : <Link href="/#tour" className={CHIP}>Tour the home page</Link>}</li>
       </ul>
     </section>
   );
