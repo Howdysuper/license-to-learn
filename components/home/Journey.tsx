@@ -37,7 +37,10 @@ export function Journey({ children }: { children: React.ReactNode }) {
     const box = root.current!, video = film.current!, surface = canvas.current!;
     const stops = [...box.querySelectorAll<HTMLElement>("[data-stop]")];
     let gone = false, queued = 0, anim = 0, last = -1, pos = 0, goal = 0, ready = false, failed = false;
-    let cruise = !paused && scrollY < 40 && (!location.hash || location.hash === "#tour" || location.hash === "#start");
+    // Font swaps and browser scroll restoration move the hero a few pixels
+    // even without input. Only take the wheel after leaving that top band.
+    const atTop = () => scrollY <= Math.max(64, innerHeight * .085);
+    let cruise = !paused && atTop() && (!location.hash || location.hash === "#tour" || location.hash === "#start");
     const clock = performance.now();
     let previous = clock, attempted = false, warmup = 0;
     const portrait = matchMedia("(max-aspect-ratio: 1/1)");
@@ -50,8 +53,8 @@ export function Journey({ children }: { children: React.ReactNode }) {
       const s = k < 0 ? stops.length - 1 : k === 0 ? 0 : k - 1 + (eye - mids[k-1]) / (mids[k] - mids[k-1]);
       if (Math.round(s) !== last) setHere(last = Math.round(s));
       if (paused) return;
-      if (scrollY > 6 && cruise) { cruise = false; video.pause(); }
-      if (!cruise && scrollY === 0 && ready && !failed) {
+      if (!atTop() && cruise) { cruise = false; video.pause(); }
+      if (!cruise && scrollY <= 36 && ready && !failed) {
         cruise = true;
         video.currentTime = 0;
         void video.play().catch(() => { if (cruise && !gone) broken(); });
