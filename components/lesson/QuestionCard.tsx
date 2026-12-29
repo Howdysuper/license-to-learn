@@ -53,7 +53,7 @@ export function QuestionCard({ q: source, number, onAttempt, guided, solved = fa
   };
 
   return (
-    <fieldset className="rounded-lg border-2 border-ink bg-sign-white p-5">
+    <fieldset className="rounded-lg border-2 border-ink bg-sign-white p-4 sm:p-5">
       <legend className="sr-only">Question {number}</legend>
       <p className="font-display text-lg font-extrabold leading-snug" id={`${uid}-q`}>
         {number ? <span className="mr-2 text-ink-soft">{number}.</span> : null}
@@ -63,34 +63,38 @@ export function QuestionCard({ q: source, number, onAttempt, guided, solved = fa
         {q.options.map((opt, i) => {
           const isWrong = wrongs.includes(i);
           const isRight = finished && i === q.answer;
+          const checked = kept ? i === q.answer : choice === i;
           return (
-            <label key={i} className={cx("flex min-h-11 cursor-pointer items-center gap-3 rounded-md border-2 px-3 py-2", isRight ? "border-green bg-green-tint" : isWrong ? "border-red bg-red-tint" : choice === i ? "border-ink bg-paper-2" : "border-rule-strong hover:border-ink", finished && "cursor-default")}>
-              <input type="radio" name={`${uid}-opt`} checked={kept ? i === q.answer : choice === i} disabled={finished || isWrong} onChange={() => setChoice(i)} />
-              <span className="flex-1">{opt}</span>
-              {isRight && <Check size={20} className="text-green" aria-label="Correct answer" />}
-              {isWrong && <X size={20} className="text-red" aria-label="Not this one" />}
+            <label key={i} className={cx("flex min-h-12 items-center gap-3 rounded-md border-2 px-3 py-2.5 transition-colors", isRight ? "border-green bg-green-tint" : isWrong ? "border-red bg-red-tint" : checked ? "border-ink bg-paper-2" : "border-rule-strong", !finished && "cursor-pointer hover:border-ink", finished && "cursor-default")}>
+              <input type="radio" className="peer absolute z-[1] h-6 w-6 cursor-pointer opacity-0 disabled:cursor-default" name={`${uid}-opt`} checked={checked} disabled={finished || isWrong} onChange={() => setChoice(i)} />
+              <span aria-hidden className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 bg-sign-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green", isRight ? "border-green" : isWrong ? "border-red" : checked ? "border-ink" : "border-ink-soft")}>
+                {checked && !isWrong && <span className={cx("h-3 w-3 rounded-full", isRight ? "bg-green" : "bg-ink")} />}
+              </span>
+              <span className="flex-1 leading-snug">{opt}</span>
+              {isRight && <Check size={22} className="shrink-0 text-green" aria-label="Correct answer" />}
+              {isWrong && <X size={22} className="shrink-0 text-red" aria-label="Not this one" />}
             </label>
           );
         })}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {!finished && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={submit} disabled={choice === null || wrongs.includes(choice)}>
+          <button type="button" className="btn btn-primary" onClick={submit} disabled={choice === null || wrongs.includes(choice)}>
             Check answer
           </button>
         )}
         {!finished && wrongs.length > 0 && (
-          <button type="button" className="btn btn-quiet btn-sm" onClick={reveal}>
+          <button type="button" className="btn btn-quiet" onClick={reveal}>
             Show me the answer (no miles)
           </button>
         )}
         {revealed && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={askAgain}>
+          <button type="button" className="btn btn-primary" onClick={askAgain}>
             Now you try it, shuffled
           </button>
         )}
         {kept && (
-          <button type="button" className="btn btn-quiet btn-sm" onClick={askAgain}>
+          <button type="button" className="btn btn-quiet" onClick={askAgain}>
             Practice it again, shuffled
           </button>
         )}

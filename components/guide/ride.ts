@@ -25,7 +25,7 @@ let ride = 0;
 export function driveTo(id: string, jump: boolean) {
   const el = document.getElementById(id);
   if (!el) return;
-  cancelAnimationFrame(ride);
+  stopDriving();
   const box = el.getBoundingClientRect(), from = window.scrollY;
   const to = id === "start" ? 0 : from + box.top + box.height / 2 - (window.innerHeight / 2 + 34); // the same middle Journey.tsx uses
   const far = Math.abs(to - from) / window.innerHeight, ms = Math.min(3200, 900 + far * 700);
@@ -33,15 +33,16 @@ export function driveTo(id: string, jump: boolean) {
   let begin = 0, last = from;
   const frame = (now: number) => {
     begin ||= now;
-    if (Math.abs(window.scrollY - last) > 40) return; // the visitor scrolled: let them
+    if (Math.abs(window.scrollY - last) > 40) { ride = 0; return; } // the visitor scrolled: let them
     const t = Math.min(1, (now - begin) / ms), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
     last = window.scrollY;
-    if (t < 1) ride = requestAnimationFrame(frame);
+    ride = t < 1 ? requestAnimationFrame(frame) : 0;
   };
   ride = requestAnimationFrame(frame);
 }
-export const stopDriving = () => cancelAnimationFrame(ride);
+export const stopDriving = () => { cancelAnimationFrame(ride); ride = 0; };
+export const driving = () => ride !== 0;
 
 /** Sent by the phone menu to open Ask Dot. */
 export const ASK_DOT = "ltl:ask-dot";

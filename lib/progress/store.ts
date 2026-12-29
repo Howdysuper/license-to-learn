@@ -8,6 +8,7 @@ import { emptyProgress, parseProgress, STORAGE_KEY, type Progress } from "./mode
 type Toast = Reward & { key: number };
 
 type Store = {
+  cloud: boolean;
   progress: Progress;
   hydrated: boolean;
   toasts: Toast[];
@@ -26,7 +27,7 @@ type Store = {
 let toastKey = 0;
 
 function save(p: Progress) {
-  if (useProgress.getState().mine) return; // the sample student is only ever in memory
+  if (useProgress.getState().mine || useProgress.getState().cloud) return; // the sample student is only ever in memory
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
   } catch {
@@ -35,6 +36,7 @@ function save(p: Progress) {
 }
 
 export const useProgress = create<Store>((set, get) => ({
+  cloud: false,
   progress: emptyProgress(),
   hydrated: false,
   toasts: [],

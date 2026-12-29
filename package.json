@@ -10,6 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/identity": "^2.0.1",
     "@tensorflow-models/mobilenet": "^2.1.1",
     "@tensorflow/tfjs": "^4.22.0",
     "html-to-image": "^1.11.13",

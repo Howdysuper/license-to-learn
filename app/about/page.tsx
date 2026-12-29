@@ -12,7 +12,7 @@ const PROCESS = [
   { when: "Research", what: "Read the 2027-28 Webmaster rules and recent studies of how teens use AI. Chose one idea, driver's ed, so that miles and signs stand for something." },
   { when: "Learning design", what: "Matched every lesson to the AILit framework, the UNESCO competency levels and the AI4K12 Five Big Ideas. Built in retrieval practice, spaced Pit Stop reviews and a mixed Road Test." },
   { when: "Visual system", what: "Road signs, where shape carries meaning. Overpass, an open typeface inspired by U.S. highway lettering. Colors checked for WCAG 2.2 AA contrast. The home page is one 3D drive from dawn to night, built from our own shapes, with still pictures for anyone who prefers less motion." },
-  { when: "Build", what: "A static Next.js site with no server, database or login. Progress stays on the student's device, and the labs run real models in the browser." },
+  { when: "Build", what: "A Next.js site with browser-based labs. Guests save locally. Optional accounts use Netlify Identity and private cloud saves." },
   { when: "Break it and rebuild it", what: "A review of the first version found real problems, so we rebuilt the parts that failed. They are listed below." },
   { when: "Testing", what: "Automatic tests cover the questions, the license rules, all six labs, the citation formats and The Drive. Tests with student users come next, and the results will be posted here." },
 ];
@@ -41,7 +41,7 @@ export default function AboutPage() {
         <div>
           <h2 className="text-3xl">Design principles</h2>
           <ul className="prose-road mt-4 list-disc text-lg">
-            <li><strong>No login, ever.</strong> Every lesson, lab and the dashboard work without an account.</li>
+            <li><strong>No login required.</strong> Every lesson, lab and the dashboard work without an account.</li>
             <li><strong>Private by default.</strong> No analytics, no uploads; progress stays on the device.</li>
             <li><strong>Real, not illustrative.</strong> Labs train and break real models in the browser.</li>
             <li><strong>Honest about limits.</strong> The Next-Word Engine says it is a toy model; the lab on fakes shows that looking for glitches fails.</li>

@@ -21,6 +21,20 @@ export function AskDot() {
   const [openOn, setOpenOn] = useState<string | null>(null); // the page it was opened on, so it closes when you leave
   const button = useRef<HTMLButtonElement>(null);
   const open = openOn === pathname;
+  // Avoid two full-size instructors when the lesson bubble is already visible.
+  useEffect(() => {
+    const el = button.current;
+    if (!el || !document.getElementById("guide-read")) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+      }
+      el.classList.toggle("compact", visible.size > 0);
+    }, { rootMargin: "-115px 0px 0px 0px" });
+    document.querySelectorAll("[id^=guide-]").forEach((node) => observer.observe(node));
+    return () => { observer.disconnect(); el.classList.remove("compact"); };
+  }, [pathname, step]);
   useEffect(() => { if (pathname !== "/") end(); }, [pathname, end]);
   useEffect(() => {
     const show = () => setOpenOn(pathname);
@@ -32,9 +46,9 @@ export function AskDot() {
   return (
     <div className="no-print fixed bottom-4 right-4 z-30 flex flex-col items-end gap-3" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
       {open && <Panel pathname={pathname} close={close} tour={() => { setOpenOn(null); start(); }} />}
-      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Wendy" onClick={() => setOpenOn(open ? null : pathname)} className="group hidden items-center rounded-full bg-asphalt p-1 sm:flex text-on-dark shadow-[0_10px_24px_-6px_rgb(0_0_0/0.55)] ring-2 ring-yellow transition-transform hover:-translate-y-0.5 focus-visible:outline-green">
-        <span className="block h-12 w-12 overflow-hidden rounded-full bg-yellow"><Dot face mood={open ? "happy" : "rest"} className="h-full w-full" /></span>
-        <span className="px-3 font-display font-extrabold max-[1499px]:sr-only">Ask Wendy</span>
+      <button ref={button} type="button" aria-expanded={open} aria-controls="ask-dot" title="Ask Wendy" onClick={() => setOpenOn(open ? null : pathname)} className="wendy-friend group hidden sm:flex">
+        <Dot mood={open ? "happy" : "point"} className="w-full" />
+        <span className="friend-label">Ask Wendy</span>
       </button>
     </div>
   );
@@ -50,7 +64,7 @@ function Panel({ pathname, close, tour }: { pathname: string; close: () => void;
   const voice = useVoice(asked === null ? `${help.what} ${help.todo}` : said);
   useEffect(() => title.current?.focus({ preventScroll: true }), [asked]);
   return (
-    <section id="ask-dot" aria-labelledby="ask-dot-title" className="animate-rise max-h-[calc(100svh-var(--header-h)-6.5rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-ink bg-sign-white p-4 text-ink shadow-[0_24px_50px_-12px_rgb(0_0_0/0.5)]">
+    <section id="ask-dot" aria-labelledby="ask-dot-title" className="ask-thought animate-rise max-h-[calc(100svh-var(--header-h)-8.5rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-ink bg-sign-white p-4 text-ink shadow-[0_24px_50px_-12px_rgb(0_0_0/0.5)]">
       <div className="flex items-start gap-3">
         <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-full bg-yellow"><Dot face mood={asked === null ? "rest" : "happy"} talking={voice.talking} className="h-full w-full" /></span>
         <h2 ref={title} id="ask-dot-title" tabIndex={-1} className="flex-1 self-center text-xl outline-none">{asked === null ? "What's this page?" : FAQ[asked].ask}</h2>

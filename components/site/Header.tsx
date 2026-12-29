@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Settings2, X } from "lucide-react";
 import { NAV, cx } from "@/lib/site";
 import { MODULES, lessonsIn } from "@/content/catalog";
+import { useAccount } from "@/lib/progress/account";
 import { useProgress } from "@/lib/progress/store";
 import { modulePercent } from "@/lib/progress/rules";
 import { ModuleSign } from "@/components/signs/Sign";
@@ -82,6 +83,7 @@ export function Header() {
     setMobileOpen(false);
   }
 
+  const account = useAccount((s) => s.error || s.state === "offline" || s.state === "conflict" ? "Sync issue" : s.state === "new" ? "Set up save" : s.email ? "Account" : "Sign in");
   const isActive = (href: string) => pathname.startsWith(href);
 
   return (
@@ -91,7 +93,7 @@ export function Header() {
           <Wordmark onDark />
         </Link>
 
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="ml-4 hidden items-center gap-1 min-[1200px]:flex">
           {NAV.map((item) =>
             item.label === "Lessons" ? (
               <DropMenu key={item.href} label="Lessons" active={isActive("/modules") || isActive("/electives")} width="w-[32.5rem]">
@@ -133,6 +135,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Link className="hidden min-h-11 items-center whitespace-nowrap px-1 font-bold text-on-dark no-underline hover:text-yellow min-[1200px]:flex" href="/account/">{account}</Link>
           <SearchPalette />
           <button type="button" onClick={() => setSettingsOpen(true)} className="btn btn-bar btn-sm min-h-11 min-w-11" aria-label="Reading and motion settings">
             <Settings2 size={18} aria-hidden />
@@ -141,15 +144,16 @@ export function Header() {
             <span className="text-sm font-semibold">My progress</span>
             <span className="font-code text-sm font-bold tabular-nums">{hydrated ? progress.miles.toLocaleString() : "0"} mi</span>
           </Link>
-          <button type="button" className="btn btn-bar btn-sm min-h-11 min-w-11 lg:hidden" aria-expanded={mobileOpen} aria-controls="mobile-nav" onClick={() => setMobileOpen((o) => !o)} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
+          <button type="button" className="btn btn-bar btn-sm min-h-11 min-w-11 min-[1200px]:hidden" aria-expanded={mobileOpen} aria-controls="mobile-nav" onClick={() => setMobileOpen((o) => !o)} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
             {mobileOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-nav" aria-label="Main" className="animate-rise max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-t border-rule-dark bg-asphalt lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="animate-rise max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-t border-rule-dark bg-asphalt min-[1200px]:hidden">
           <ul className="container-road grid gap-1 py-3">
+            <li><Link href="/account/" className="flex min-h-11 items-center px-2 font-semibold text-yellow">{account} · Optional cloud save</Link></li>
             <li className="sm:hidden"><button type="button" onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event(ASK_DOT)); }} className="flex min-h-11 w-full items-center gap-3 rounded-md px-2 text-left font-semibold text-yellow hover:bg-asphalt-3">Ask Wendy about this page</button></li>
             <li><Link href="/garage/" className="flex min-h-11 items-center rounded-md px-2 font-semibold text-on-dark no-underline hover:bg-asphalt-3">My progress ({hydrated ? progress.miles.toLocaleString() : 0} mi)</Link></li>
             {MODULES.map((m) => (

@@ -13,69 +13,37 @@ export type Step = {
 };
 
 export const TOUR: Step[] = [
-  {
-    stop: "start", mood: "wave", title: "Hi, I'm Wendy, your instructor.",
-    say: "This is driver's ed, but for AI. AI is a lot like a car: it gets you places fast, and it's easy to crash if nobody taught you to drive.",
-    ask: "How much do you use AI for school right now?",
-    choices: [
-      { label: "A lot", reply: "Then you're already on the highway. Let's make sure you're the one driving.", mood: "happy" },
-      { label: "Sometimes", reply: "Good. By the end you'll know when it helps you and when it doesn't.", mood: "happy" },
-      { label: "Never", reply: "That's fine. You don't need an AI account for anything here.", mood: "happy" },
-    ],
-  },
-  {
-    stop: "start", mood: "point", title: "Meet a tiny AI.", special: "signs",
-    say: "All it can do is guess the next word. The percent is how likely it thinks each word is. Pick a sign and watch the sentence grow.",
-  },
-  {
-    stop: "under-the-hood", mood: "point", title: "First, how AI works.",
-    say: "Module 1 is six short lessons on what's going on inside the machine. No coding.",
-    ask: "True or false: a chatbot copies its answers out of a giant database.",
-    choices: [
-      { label: "True", reply: "Lots of people think so. It really builds each answer one piece at a time, like those signs did. Some can search the web too, but the writing still works this way.", mood: "think" },
-      { label: "False", reply: "Right. It builds each answer one piece at a time, like those signs did. Some can search the web too, but the writing still works this way.", mood: "happy" },
-    ],
-  },
-  {
-    stop: "behind-the-wheel", mood: "point", title: "Next, how to use it.",
-    say: "Module 2 is about using AI so you learn more, not less.",
-    ask: "You're stuck on a math problem. What do you ask AI for?",
-    choices: [
-      { label: "The answer", reply: "Fast, but it skips the part that teaches you, and it won't be there on test day. I'll show you better things to ask.", mood: "think" },
-      { label: "A hint", reply: "That's it. You still do the thinking, so you'll still have it on test day.", mood: "happy" },
-    ],
-  },
-  {
-    stop: "rules-of-the-road", mood: "point", title: "Then, the rules.",
-    say: "Module 3 covers cheating, privacy, unfair AI and deepfakes.",
-    ask: "Your teacher never said if AI is okay on this essay. What now?",
-    choices: [
-      { label: "Use it anyway", reply: "Risky. If the rule turns out to be no, that's on you. Asking takes ten seconds.", mood: "think" },
-      { label: "Ask first", reply: "Exactly. Ten seconds of asking beats a week of explaining.", mood: "happy" },
-    ],
-  },
-  {
-    stop: "test-track", mood: "point", title: "Now you practice.",
-    say: "These are the six labs, where you try things on real AI models. It all runs in your browser, and nothing you make gets uploaded.",
-    ask: "Which one sounds fun?",
-    choices: [
-      { label: "Train an AI", reply: "Good pick. You'll teach it with pictures. I'll have it ready for you at the end.", mood: "happy", lab: "teach-a-machine" },
-      { label: "Fool an AI", reply: "Good pick. You'll make it misread a number. I'll have it ready for you at the end.", mood: "happy", lab: "break-the-model" },
-      { label: "Catch fakes", reply: "Good pick. Twelve posts, some of them fake. I'll have it ready for you at the end.", mood: "happy", lab: "spot-the-fake" },
-    ],
-  },
-  {
-    stop: "license", mood: "think", title: "Then, two tests.",
-    say: "The Road Test is 20 questions, and 80% passes. The Drive is one school night with an AI on your desk. I won't tell you what I'm grading.",
-  },
-  {
-    stop: "license", mood: "happy", title: "Pass, and you get your license.", special: "finish",
-    say: "Finish the lessons, any three labs and both tests, and you can print it. You don't have to do it all today. Your progress saves on this device, with no account.",
-  },
+  { stop: "start", mood: "wave", title: "Buckle up! I’m Wendy.",
+    say: "I’m your instructor for License to Learn, driver’s ed for AI. Scroll to drive or tap Let’s ride. I’ll show you how to earn your license." },
+  { stop: "under-the-hood", mood: "point", title: "Exit 1: Under the Hood",
+    say: "Start at Lessons → 1.1 to spot AI in everyday tech. Green checks mark finished lessons.",
+    ask: "Does a chatbot just copy a stored answer?", choices: [
+      { label: "Yes", reply: "Not quite. It builds an answer one piece at a time. Some can look up sources, too.", mood: "think" },
+      { label: "No", reply: "Right. It predicts one piece at a time. You’ll try this in the Next-Word Engine.", mood: "happy" }] },
+  { stop: "behind-the-wheel", mood: "point", title: "Exit 2: Behind the Wheel",
+    say: "Practice clear prompts and check sources. Let AI coach you, but keep your hands on the wheel.",
+    ask: "Stuck on a math problem? Ask for…", choices: [
+      { label: "The answer", reply: "You’d get there faster, but you’d miss the practice. Ask for one small hint first.", mood: "think" },
+      { label: "A hint", reply: "Exactly. Try the next step yourself, then ask for feedback.", mood: "happy" }] },
+  { stop: "rules-of-the-road", mood: "point", title: "Exit 3: Rules of the Road",
+    say: "Before you send a prompt, check the classroom rules. Here you’ll spot private details, cite AI help and investigate suspicious posts. Two optional electives are also in Lessons." },
+  { stop: "test-track", mood: "happy", title: "Take the test track",
+    say: "Try three of six Labs. Pick one now and I’ll give you a shortcut at the finish line.",
+    ask: "What do you want to try?", choices: [
+      { label: "Train an AI", reply: "You’ll train a model with pictures. They stay on this device.", mood: "happy", lab: "teach-a-machine" },
+      { label: "Fool an AI", reply: "You’ll change a drawing just enough to fool a model.", mood: "think", lab: "break-the-model" },
+      { label: "Catch fakes", reply: "You’ll check the evidence behind twelve posts.", mood: "happy", lab: "spot-the-fake" }] },
+  { stop: "test-track", mood: "point", title: "Pit stop: your Toolkit",
+    say: "Use Toolkit to check a teacher’s policy, build a citation, save prompts or start a thinking timer. More has the glossary, teacher guides and sources. The magnifying glass searches the site." },
+  { stop: "license", mood: "point", title: "Ready for the two tests?",
+    say: "Open Tests after the lessons. The Road Test has 20 questions and 80% passes. In The Drive, you make decisions through a school night. You can practice and try again." },
+  { stop: "license", mood: "happy", title: "You’re in the driver’s seat.", special: "finish",
+    say: "My progress tracks your 18 lessons, three module checks, three labs and two tests. Finish them to print your license. Sign in only to sync devices." },
 ];
 
 export type Help = { what: string; todo: string };
 const PAGES: Record<string, Help> = {
+  "/account/": { what: "Cloud save is optional. All lessons and tests work without it.", todo: "Use Google or your email, then choose whether to copy your guest progress." },
   "/": { what: "This is the start of the course. Scroll and the car drives past every part of it.", todo: "New here? Take my tour. In a hurry? Go straight to Lesson 1.1." },
   "/modules/": { what: "Every lesson is on this page: 18 of them, in three modules. Each takes about five to seven minutes.", todo: "Start at 1.1 and go in order. Finish a module's six lessons, then take its short check." },
   "/electives/": { what: "Two extra lessons. You don't need them for your license, but each one counts toward an extra mark on it.", todo: "Save these for after the three modules, unless one really interests you." },
@@ -112,6 +80,6 @@ export const FAQ: { ask: string; say: string }[] = [
   { ask: "What is this site?", say: "A free course that teaches high schoolers how AI works, how to use it for school, and how to use it honestly. It ends with a license you can print." },
   { ask: "How do I get the license?", say: "Finish all 18 lessons and the three module checks, any three labs, the Road Test and The Drive. You move up in stages along the way." },
   { ask: "What are miles?", say: "A record of what you've studied, like a car's odometer. A lesson is 50 miles and a lab is 100. Miles are for keeping track. They don't unlock anything." },
-  { ask: "Will I lose my progress?", say: "It saves in this browser on this device. If you clear your browser data, it's gone, so use the export code under My progress to back it up." },
+  { ask: "Will I lose my progress?", say: "Guest progress stays in this browser. Use the export code in My progress or sign in to save across devices." },
   { ask: "Are you an AI?", say: "No. I'm a drawing with a script. Everything I say was written ahead of time, so I can't answer a question that isn't on this list." },
 ];

@@ -1,106 +1,53 @@
 "use client";
-// components/guide/Dot.tsx: Wendy, the driving instructor. One drawing made of simple shapes. Her pose is a CSS class
-// (globals.css, "Dot"), so moving from one pose to the next is just a joint turning. Her eyes follow the mouse.
-import { useEffect, useRef } from "react";
+// An articulated felt driving instructor. Every instance gets its own paint IDs.
+import { useId } from "react";
 import type { Mood } from "@/content/dot";
-import { cx } from "@/lib/site";
 
-const SKIN = "var(--skin)", SHADE = "var(--skin-shade)", HAIR = "var(--hair)", NAVY = "var(--route-blue)", VEST = "var(--bus-yellow)", TAPE = "var(--white-sign)", DARK = "var(--asphalt)";
-
-/** `face` crops the drawing to her head, for the round button. */
-export function Dot({ mood = "rest", talking = false, face = false, className }: { mood?: Mood; talking?: boolean; face?: boolean; className?: string }) {
-  const svg = useRef<SVGSVGElement>(null);
-  useEffect(() => {
-    const look = (e: PointerEvent) => {
-      const el = svg.current;
-      if (!el || e.pointerType !== "mouse") return;
-      const box = el.getBoundingClientRect(), dx = e.clientX - (box.left + box.width * 0.45), dy = e.clientY - (box.top + box.height * 0.3), far = Math.hypot(dx, dy) || 1, reach = Math.min(1, far / 160);
-      el.style.setProperty("--look-x", `${((dx / far) * reach * 3.4).toFixed(2)}px`);
-      el.style.setProperty("--look-y", `${((dy / far) * reach * 2.6).toFixed(2)}px`);
-    };
-    window.addEventListener("pointermove", look, { passive: true });
-    return () => window.removeEventListener("pointermove", look);
-  }, []);
-
-  return (
-    <svg ref={svg} viewBox={face ? "60 34 140 140" : "20 14 300 366"} aria-hidden data-mood={mood} data-talking={talking || undefined} className={cx("dot overflow-visible", className)}>
-      <g className="dot-breathe">
-        {/* hair behind the head */}
-        <g className="dot-head" fill={HAIR}>
-          {[[82, 116, 24], [78, 142, 21], [92, 160, 19], [178, 116, 24], [182, 142, 21], [168, 160, 19], [130, 96, 50]].map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />)}
-        </g>
-
-        {/* body */}
-        <path d="M112 148h36v34a18 14 0 0 1-36 0z" fill={SHADE} />
-        <path d="M70 214c0-26 18-36 42-41l18 17 18-17c24 5 42 15 42 41l8 186H62z" fill={NAVY} />
-        <path d="M112 173l18 25 18-25 6 3-17 38h-14l-17-38z" fill={TAPE} />
-        <path d="M88 180l18-6 20 44v182H64l8-184c0-20 6-30 16-36z" fill={VEST} />
-        <path d="M172 180l-18-6-20 44v182h62l-8-184c0-20-6-30-16-36z" fill={VEST} />
-        <path d="M66 286h60v17H65zM134 286h61l1 17h-62z" fill={TAPE} />
-        <path d="M66 291.500h60M134 291.500h61M66 297.500h60M134 297.500h61" stroke="var(--steel)" strokeWidth="1.500" />
-        <path d="M92 178l9-3 4 111H91zM168 178l-9-3-4 111h14z" fill={TAPE} opacity="0.95" />
-        <path d="M172 180c10 6 16 16 16 36l8 184h-22z" fill={DARK} opacity="0.1" />
-
-        {/* lanyard and name card */}
-        <path d="M114 176l15 60 15-60" fill="none" stroke={DARK} strokeWidth="4" strokeLinejoin="round" />
-        <rect x="101" y="234" width="56" height="31" rx="4" fill={TAPE} stroke={DARK} strokeWidth="2.500" />
-        <rect x="102" y="235" width="54" height="8" rx="2" fill="var(--guide-green)" />
-        <text x="129" y="258" textAnchor="middle" fontSize="11" fontWeight="900" fill={DARK} style={{ fontFamily: "var(--font-display)" }}>WENDY</text>
-
-        {/* left arm, holding the clipboard */}
-        <path d="M84 206c-14 26-20 46-17 66" fill="none" stroke={NAVY} strokeWidth="31" strokeLinecap="round" />
-        <g transform="rotate(-9 96 314)">
-          <rect x="62" y="272" width="68" height="88" rx="5" fill="var(--sign-brown)" />
-          <rect x="67" y="280" width="58" height="75" rx="2" fill={TAPE} />
-          <rect x="83" y="267" width="26" height="11" rx="3" fill="var(--steel)" />
-          {[296, 312, 328].map((y, i) => <g key={y}><path d={`M75 ${y}l4 4 7-8`} fill="none" stroke={i < 2 ? "var(--guide-green)" : "var(--steel)"} strokeWidth="3.200" strokeLinecap="round" strokeLinejoin="round" /><path d={`M93 ${y}h${i === 1 ? 18 : 25}`} stroke="var(--steel)" strokeWidth="3.500" strokeLinecap="round" /></g>)}
-        </g>
-        <path d="M66 270c1 22 5 36 15 46" fill="none" stroke={NAVY} strokeWidth="28" strokeLinecap="round" />
-        <g fill="none" stroke={SKIN} strokeLinecap="round" strokeWidth="9.500"><path d="M84 322l22-3M85 331l25-2M87 340l22 0M90 348l16 2" /></g>
-        <ellipse cx="84" cy="333" rx="13" ry="15" fill={SKIN} />
-
-        {/* head */}
-        <g className="dot-head">
-          <ellipse cx="87" cy="118" rx="8" ry="11" fill={SHADE} /><ellipse cx="173" cy="118" rx="8" ry="11" fill={SHADE} />
-          <path d="M88 100c0-34 18-48 42-48s42 14 42 48c0 38-17 64-42 64s-42-26-42-64z" fill={SKIN} />
-          <path d="M150 56c14 8 22 22 22 44 0 38-17 64-42 64 22-8 32-32 32-62 0-20-4-36-12-46z" fill={SHADE} opacity="0.45" />
-          <g fill="var(--stop-red)" opacity="0.16"><ellipse cx="102" cy="132" rx="9" ry="6" /><ellipse cx="158" cy="132" rx="9" ry="6" /></g>
-          <g className="dot-brows" fill="none" stroke={HAIR} strokeWidth="4.500" strokeLinecap="round"><path className="dot-brow-l" d="M101 101q9-6 18-2" /><path className="dot-brow-r" d="M141 99q9-4 18 2" /></g>
-          <g className="dot-eyes">
-            <ellipse cx="111" cy="115" rx="8.500" ry="9.500" fill={TAPE} /><ellipse cx="149" cy="115" rx="8.500" ry="9.500" fill={TAPE} />
-            <g className="dot-pupils"><circle cx="111" cy="115.500" r="5.600" fill={DARK} /><circle cx="149" cy="115.500" r="5.600" fill={DARK} /><circle cx="113" cy="113" r="1.900" fill={TAPE} /><circle cx="151" cy="113" r="1.900" fill={TAPE} /></g>
-            <path d="M101.500 111c2-7 17-8 19.500-1M139 110c2-7 17-6 19.500 1" fill="none" stroke={DARK} strokeWidth="3" strokeLinecap="round" />
-          </g>
-          <path d="M129 120c-3 6-5 9-1 11 2 1 4 1 6 0" fill="none" stroke={SHADE} strokeWidth="3.400" strokeLinecap="round" />
-          <g className="dot-smile"><path d="M114 141q16 13 32 0" fill="none" stroke={DARK} strokeWidth="3.600" strokeLinecap="round" /></g>
-          <g className="dot-mouth"><path d="M115 139h30c0 12-6 18-15 18s-15-6-15-18z" fill="var(--mouth)" /><path d="M117 139h26v3.500q-13 3-26 0z" fill={TAPE} /><path d="M121 153q9-7 18 0-4 4-9 4t-9-4z" fill="var(--stop-red)" opacity="0.8" /></g>
-
-          {/* cap */}
-          <path d="M84 88c-1-36 17-54 46-54s47 18 46 54c-14-8-30-10-46-10s-32 2-46 10z" fill="var(--guide-green)" />
-          <path d="M154 41c15 8 22 24 22 47-6-3-12-6-19-7 4-14 3-28-3-40z" fill={DARK} opacity="0.16" />
-          <path d="M80 91c10-15 28-21 50-21s40 6 50 21c-3 5-8 5-13 2-10-5-22-7-37-7s-27 2-37 7c-5 3-10 3-13-2z" fill="var(--guide-green-dark)" />
-          <rect x="119" y="42" width="22" height="22" rx="3" transform="rotate(45 130 53)" fill={VEST} stroke={DARK} strokeWidth="2.200" />
-          <path d="M123 59l7-15 7 15" fill="none" stroke={DARK} strokeWidth="3" strokeLinejoin="round" />
-        </g>
-
-        {/* right arm: the shoulder and the elbow are the two joints that move */}
-        <g className="dot-arm">
-          <path d="M176 208v56" stroke={NAVY} strokeWidth="31" strokeLinecap="round" />
-          <g className="dot-fore">
-            <path d="M176 264v44" stroke={NAVY} strokeWidth="27" strokeLinecap="round" />
-            <path d="M164 316h24" stroke={VEST} strokeWidth="7" strokeLinecap="round" />
-            <g className="dot-hand-open" fill="none" stroke={SKIN} strokeLinecap="round" strokeWidth="8.500">
-              <path d="M167 336l-5 22M173 338l-2 26M180 338l1 25M186 336l5 20M165 330l-12 10" /><ellipse cx="176.500" cy="331" rx="9" ry="9" fill={SKIN} strokeWidth="6" />
-            </g>
-            <g className="dot-hand-point" fill="none" stroke={SKIN} strokeLinecap="round" strokeWidth="8.500">
-              <path d="M170 336l-1 32" /><rect x="164" y="322" width="25" height="24" rx="10" fill={SKIN} stroke="none" /><path d="M178 335v10M185 334v9" stroke={SHADE} strokeWidth="2.500" />
-            </g>
-            <g className="dot-hand-thumb" fill="none" stroke={SKIN} strokeLinecap="round" strokeWidth="9.500">
-              <path d="M184 330l19-4" /><rect x="163" y="320" width="26" height="28" rx="10" fill={SKIN} stroke="none" /><path d="M171 334h12M171 341h11" stroke={SHADE} strokeWidth="2.500" />
-            </g>
-          </g>
-        </g>
+export function Dot({ mood = "rest", talking = false, face, className = "" }: { mood?: Mood; talking?: boolean; face?: boolean; className?: string }) {
+  const uid = useId().replace(/[^a-z0-9]/gi, "");
+  const fill = (part: string) => `url(#w${uid}${part})`;
+  const colors = { skin: ["#ffdab0", "#eb976d", "#b65b43"], hair: ["#745044", "#452c30", "#261b24"], hat: ["#4bc099", "#138365", "#084838"], boot: ["#496484", "#233853", "#121b32"], vest: ["#fff199", "#ffc641", "#e58b19"], glove: ["#fffdf6", "#fff2d6", "#dfbc9c"] };
+  return <svg aria-hidden viewBox={face ? "30 15 142 142" : "0 0 226 260"} className={"plush " + className} data-mood={mood} data-speaking={talking || undefined}>
+    <defs>{Object.entries(colors).map(([part, c]) => <radialGradient key={part} id={"w" + uid + part} cx="37%" cy="25%" r="78%">
+      <stop stopColor={c[0]} /><stop offset=".65" stopColor={c[1]} /><stop offset="1" stopColor={c[2]} />
+    </radialGradient>)}</defs>
+    {!face && <ellipse className="plush-shadow" cx="102" cy="247" rx="53" ry="7" fill="#111827" opacity=".22" />}
+    <g className={face ? "" : "plush-float"} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" stroke="#281d28">
+      {!face && <>
+        {[70,130].map((x,i)=><g key={x} transform={`rotate(${i ? -14 : 14} ${x} 210)`}><rect x={x-19} y="178" width="38" height="51" rx="17" fill={fill("boot")} /><ellipse cx={x} cy="221" rx="22" ry="14" fill={fill("glove")} /><path d={`M${x-16} 226h32`} stroke="#b9987c" strokeDasharray="2 4" /></g>)}
+        <path d="M72 148Q40 139 32 181L55 188L79 167" fill={fill("boot")} />
+        <circle cx="41" cy="183" r="15" fill={fill("glove")} />
+        <path d="M57 158Q60 127 101 127Q143 127 145 158L152 190Q153 214 101 214T50 190Z" fill={fill("vest")} />
+        <path d="M68 146L80 199M131 146L121 199M56 188Q100 200 146 188" stroke="#fff9d9" strokeWidth="10" fill="none" />
+        <path d="M100 153V212" stroke="#b47116" strokeDasharray="3 4" />
+        <rect x="77" y="158" width="48" height="20" rx="6" fill="#fcfff4" strokeWidth="1.5" />
+        <text x="101" y="172" fill="#182539" textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="10" stroke="none">WENDY</text>
+        <g transform="rotate(-16 47 176)"><rect x="26" y="155" width="39" height="49" rx="5" fill="#5d4038" /><rect x="30" y="159" width="31" height="40" rx="3" fill="#fffdf3" stroke="none"/><rect x="38" y="152" width="15" height="9" rx="3" fill="#c5d7d2"/><path d="M36 177l6 6 12-14" fill="none" stroke="#087554" strokeWidth="4" /></g>
+      </>}
+      <g className="plush-head">
+        <ellipse cx="100" cy="88" rx="74" ry="63" fill={fill("hair")} />
+        {[28,172].map(x=><g key={x}><circle cx={x} cy="111" r="22" fill={fill("hair")} /><circle cx={x} cy="131" r="16" fill={fill("hair")} /></g>)}
+        <path d="M37 99Q36 49 101 48Q166 47 165 100Q170 150 103 154Q32 152 37 99" fill={fill("skin")} />
+        <path d="M44 107Q41 142 100 147T158 107" fill="none" stroke="#cb7656" strokeWidth="1.6" strokeDasharray="2 5" />
+        <g fill={fill("hair")} stroke="none"><ellipse cx="49" cy="77" rx="13" ry="24" transform="rotate(33 49 77)"/><ellipse cx="152" cy="77" rx="12" ry="22" transform="rotate(-32 152 77)"/></g>
+        {[72,130].map((x,i)=><g key={x}>
+          <ellipse cx={x+(i?11:-11)} cy="121" rx="12" ry="6" fill="#ec7274" stroke="none" opacity=".75" />
+          <path d={`M${x-8} 87q8 -6 16 -1`} fill="none" stroke="#633831" strokeWidth="3.5" />
+          <g className="plush-eye"><ellipse cx={x} cy="104" rx="10" ry="12" fill="#302129"/><circle cx={x-3} cy="100" r="3.7" fill="white" stroke="none"/><circle cx={x+4} cy="108" r="1.7" fill="#ffcbb7" stroke="none"/></g>
+        </g>)}
+        <ellipse cx="101" cy="116" rx="4" ry="2.5" fill="#cc7958" stroke="none" />
+        <path className="plush-smile" d="M90 125Q101 138 112 125" strokeWidth="3.8" fill="none" />
+        <g className="plush-mouth"><path d="M89 125Q101 128 113 125Q112 141 101 141Q90 141 89 125" fill="#57233a"/><path d="M94 136Q101 130 108 136Q101 143 94 136" fill="#ff8981" stroke="none"/></g>
+        <circle cx="98" cy="15" r="8" fill={fill("vest")} />
+        <path d="M31 68Q33 14 98 14Q164 14 171 70Q110 49 31 68" fill={fill("hat")} />
+        <path d="M80 19Q59 27 58 61M120 19Q141 28 144 62" stroke="#86d8b0" strokeWidth="1.7" strokeDasharray="3 4" fill="none" />
+        <path d="M34 65Q114 44 174 64Q204 81 170 79Q97 63 34 75Z" fill={fill("hat")} />
+        <rect x="89" y="29" width="23" height="23" rx="5" transform="rotate(45 100 40)" fill={fill("vest")} />
+        <path d="M94 46L100 33L107 46M100 41v5" fill="none" strokeWidth="3" />
       </g>
-    </svg>
-  );
+      {!face && <g className="plush-arm"><path d="M139 164Q162 189 186 161" strokeWidth="29" fill="none"/><path d="M139 164Q162 189 186 161" stroke="#2f4b6c" strokeWidth="24" fill="none"/><path d="M171 158L188 178" stroke="#ffd257" strokeWidth="8" />
+        {mood === "point" ? <path d="M181 163Q174 145 188 140Q192 138 198 142L215 132Q225 130 222 141L207 151Q217 165 201 174Q189 177 181 163" fill={fill("glove")} /> : <path d="M180 165Q165 155 170 149Q173 146 180 150Q177 127 193 128Q208 129 208 148Q213 167 194 172Z" fill={fill("glove")} />}
+      </g>}
+    </g>
+  </svg>;
 }

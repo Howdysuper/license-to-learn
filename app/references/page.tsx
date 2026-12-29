@@ -78,7 +78,7 @@ export default function ReferencesPage() {
 
       <section className="mt-8 rounded-lg bg-paper-2 p-6" aria-labelledby="tech-h">
         <h2 id="tech-h" className="text-2xl">Technology statement</h2>
-        <p className="mt-2 max-w-[70ch]">Built with Next.js (static export), React, TypeScript and Tailwind CSS, with Three.js for the 3D road and TensorFlow.js for Lab L1. These frameworks are documented above as the 2027-28 rules require. <strong>No website builder, CMS, pre-built theme, database or login is used.</strong> The site is plain static files hosted 24/7.</p>
+        <p className="mt-2 max-w-[70ch]">Built with Next.js (static export), React, TypeScript and Tailwind CSS, with Three.js for the 3D road and TensorFlow.js for Lab L1. These frameworks are documented above as the 2027-28 rules require. <strong>No website builder, CMS, pre-built theme or required login.</strong> The course is a static export. Optional account sync uses <a href="https://docs.netlify.com/manage/security/secure-access-to-sites/identity/overview/">Netlify Identity</a> for authentication, <a href="https://docs.netlify.com/build/functions/overview/">Netlify Functions</a> to verify the user and <a href="https://docs.netlify.com/build/data-and-storage/netlify-blobs/">Netlify Blobs</a> for progress storage.</p>
       </section>
     </div>
     </>

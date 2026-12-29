@@ -2,10 +2,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LABS, MODULES, lessonHref, lessonsIn, moduleOf } from "@/content/catalog";
+import { LABS, MODULES, lessonsIn, moduleOf } from "@/content/catalog";
 import type { ModuleSlug } from "@/content/types";
 import { PageHead } from "@/components/site/PageHead";
-import { LessonList, ModuleCheck } from "@/components/lesson/ModuleHub";
+import { LessonList, ModuleCheck, ModuleStart } from "@/components/lesson/ModuleHub";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,7 +28,7 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
   return (
     <>
     <PageHead scene={m.slug} crumbs={[{ href: "/", label: "Home" }, { href: "/modules/", label: "Lessons" }, { label: m.title }]} over={`Module ${m.number}: ${m.requirement}`} title={m.title} lead={<>Goal: {m.goal}</>}>
-      <Link href={lessonHref(lessons[0].id)} className="btn btn-yellow">Start with {lessons[0].id}</Link>
+      <ModuleStart lessons={lessons} />
     </PageHead>
     <div className="container-road py-10">
       <p className="text-ink-soft">{lessons.length} lessons, about {minutes} minutes in all.</p>

@@ -68,7 +68,7 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
       <LessonGuide lessonId={lessonId} step="check" questions={questions.map((q) => q.id)} />
       <div className="mt-4 grid gap-4">
         {questions.map((q, i) => (
-          <div key={q.id} id={"question-" + (i + 1)} tabIndex={-1}>
+          <div key={q.id} id={"question-" + (i + 1)} tabIndex={-1} className="grid gap-3">
           <QuestionCard
             guided={!hidden}
             q={q}
@@ -90,9 +90,9 @@ export function LessonCheck({ lessonId, questions, next }: { lessonId: string; q
             <p><strong>Wendy:</strong> {next.href.includes("#module-check") ? "Now take the module check to finish this module." : next.href === "/license/" ? "Check your license to see how close you are to your endorsement." : "Use the green Next button to start the next lesson."}</p>
           </div>}
           <p className="mt-1">Your miles and any badges are saved under My progress.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {next && <Link href={next.href} className="btn btn-primary">{next.label}</Link>}
-            <Link href="/garage/" className="btn btn-quiet">See my progress</Link>
+          <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+            {next && <Link href={next.href} className="btn btn-primary justify-center text-center">{next.label}</Link>}
+            <Link href="/garage/" className="btn btn-quiet justify-center">See my progress</Link>
           </div>
         </div>
       )}

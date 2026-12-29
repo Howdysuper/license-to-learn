@@ -3,27 +3,42 @@
 // (5 mixed questions from the Road Test bank). The check unlocks after all six lessons; 4 of 5 passes.
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Circle, Lock } from "lucide-react";
+import { Check, CheckCircle2, Circle, Lock, X } from "lucide-react";
 import { useProgress } from "@/lib/progress/store";
 import { lessonHref, type LessonMeta } from "@/content/catalog";
 import { BADGES } from "@/content/badges";
 import { moduleCheckQuestions } from "@/content/roadtest";
 import type { ModuleKey } from "@/lib/progress/model";
 import { Sign } from "@/components/signs/Sign";
+import { cx } from "@/lib/site";
+
+export function ModuleStart({ lessons }: { lessons: LessonMeta[] }) {
+  const finished = useProgress((s) => s.progress.lessons);
+  const next = lessons.find((l) => !finished[l.id]?.done);
+  return <Link href={next ? lessonHref(next.id) : "#module-check"} className="btn btn-yellow">{next ? (next === lessons[0] ? "Start with " : "Continue with ") + next.id : "Take the module check"}</Link>;
+}
 
 export function LessonList({ lessons }: { lessons: LessonMeta[] }) {
   const p = useProgress((s) => s.progress);
+  const hydrated = useProgress((s) => s.hydrated);
+  // The first unfinished lesson is the next stop. Marked only after saved progress loads, so it never flickers.
+  const nextId = hydrated ? lessons.find((l) => !p.lessons[l.id]?.done)?.id : undefined;
   return (
     <ol className="divide-y divide-rule border-y-2 border-ink">
       {lessons.map((l) => {
         const done = !!p.lessons[l.id]?.done;
+        const next = l.id === nextId;
         const badge = BADGES.find((b) => "lessonDone" in b.when ? b.when.lessonDone === l.id : "lessonPerfect" in b.when ? b.when.lessonPerfect === l.id : b.href === lessonHref(l.id));
         return (
           <li key={l.id}>
-            <Link href={lessonHref(l.id)} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-4 py-4 text-ink no-underline hover:bg-paper-2 sm:grid-cols-[2rem_3rem_minmax(0,1fr)_auto_auto]">
-              {done ? <CheckCircle2 size={26} className="text-green" aria-label="Finished" /> : <Circle size={26} className="text-ink-soft" aria-label="Not finished" />}
+            <Link href={lessonHref(l.id)} aria-current={next ? "step" : undefined} className={cx("grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-4 pl-3 pr-1 text-ink no-underline hover:bg-paper-2 sm:grid-cols-[2rem_3rem_minmax(0,1fr)_auto_auto] sm:gap-x-4 sm:pl-4", next && "bg-yellow-tint shadow-[inset_0.375rem_0_0_0_var(--bus-yellow)]")}>
+              {done ? <CheckCircle2 size={26} className="shrink-0 text-green" aria-hidden /> : <Circle size={26} className="shrink-0 text-ink-soft" aria-hidden />}
+              <span className="sr-only">{done ? "Finished: " : next ? "Next stop, not finished: " : "Not finished: "}</span>
               <span className="hidden font-code font-bold text-ink-soft sm:block">{l.id}</span>
-              <span className="font-display text-xl font-extrabold">{l.title}</span>
+              <span className="min-w-0">
+                <span className="block font-display text-xl font-extrabold leading-snug">{l.title}</span>
+                {next && <span className="mt-1 inline-flex items-center rounded-full border border-ink bg-yellow px-2.5 py-0.5 text-sm font-bold text-ink">Next stop</span>}
+              </span>
               <span className="text-sm text-ink-soft">{l.minutes} min</span>
               {badge ? (
                 // The words on a sign this small cannot be read, so its name is beside it.
@@ -80,10 +95,16 @@ export function ModuleCheck({ module, number, lessonIds }: { module: ModuleKey; 
                   const show = result !== null;
                   const right = show && j === q.answer;
                   const wrong = show && answers[q.id] === j && j !== q.answer;
+                  const checked = answers[q.id] === j;
                   return (
-                    <label key={j} className={`flex min-h-11 items-center gap-3 rounded-md border-2 px-3 py-2 ${right ? "border-green bg-green-tint" : wrong ? "border-red bg-red-tint" : "border-rule-strong"}`}>
-                      <input type="radio" name={`${module}-${q.id}`} disabled={show} checked={answers[q.id] === j} onChange={() => setAnswers((a) => ({ ...a, [q.id]: j }))} />
-                      {o}
+                    <label key={j} className={cx("flex min-h-12 items-center gap-3 rounded-md border-2 px-3 py-2.5 transition-colors", right ? "border-green bg-green-tint" : wrong ? "border-red bg-red-tint" : checked ? "border-ink bg-paper-2" : "border-rule-strong", !show && "cursor-pointer hover:border-ink", show && "cursor-default")}>
+                      <input type="radio" className="peer absolute z-[1] h-6 w-6 cursor-pointer opacity-0 disabled:cursor-default" name={`${module}-${q.id}`} disabled={show} checked={checked} onChange={() => setAnswers((a) => ({ ...a, [q.id]: j }))} />
+                      <span aria-hidden className={cx("grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 bg-sign-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green", right ? "border-green" : wrong ? "border-red" : checked ? "border-ink" : "border-ink-soft")}>
+                        {checked && !wrong && <span className={cx("h-3 w-3 rounded-full", right ? "bg-green" : "bg-ink")} />}
+                      </span>
+                      <span className="flex-1 leading-snug">{o}</span>
+                      {right && <Check size={22} className="shrink-0 text-green" aria-label="Correct answer" />}
+                      {wrong && <X size={22} className="shrink-0 text-red" aria-label="Not this one" />}
                     </label>
                   );
                 })}

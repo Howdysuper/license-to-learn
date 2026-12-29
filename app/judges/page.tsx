@@ -26,7 +26,7 @@ export default function JudgesPage() {
   ];
   return (
     <>
-      <PageHead scene="license" small crumbs={[{ href: "/", label: "Home" }, { label: "For judges" }]} title="Five minutes? Start here." lead="No account and no password. Everything on this site is open." />
+      <PageHead scene="license" small crumbs={[{ href: "/", label: "Home" }, { label: "For judges" }]} title="Five minutes? Start here." lead="No account or password required. Everything on this site is open." />
       <div className="container-road py-12">
         <section aria-labelledby="try-h">
           <h2 id="try-h" className="text-3xl">Four things to try</h2>

@@ -3,6 +3,7 @@
 // skills radar, Pit Stop reviews, badge wall, and export/import/reset. Everything reads local progress only.
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useAccount } from "@/lib/progress/account";
 import QRCode from "qrcode";
 import { useProgress } from "@/lib/progress/store";
 import { dueReviews, labsCompleted, MILES, modulePercent } from "@/lib/progress/rules";
@@ -70,6 +71,7 @@ function PitStops() {
 
 export function GarageView() {
   const p = useProgress((s) => s.progress);
+  const sync = useAccount((s) => s.state);
   const hydrated = useProgress((s) => s.hydrated);
   const replace = useProgress((s) => s.replace);
   const reset = useProgress((s) => s.reset);
@@ -112,10 +114,14 @@ export function GarageView() {
     <>
     <GarageBay />
     <div className="container-road py-10">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rule bg-sign-white p-4">
+        <div><h2 className="text-xl">Save across devices</h2><p>{sync === "ready" ? "Your progress is saved to your account." : sync === "saving" ? "Saving your progress…" : sync === "guest" ? "Optional. Keep using this browser or sign in to sync your progress." : sync === "loading" ? "Checking your save…" : "Open your account to finish setting up or resume your save."}</p></div>
+        <Link href="/account/" className="btn btn-quiet">Account &amp; cloud save</Link>
+      </div>
       {fresh && (
         <div className="rounded-lg border-2 border-ink bg-yellow-tint p-6">
           <h2 className="text-2xl">Nothing here yet. Let&apos;s get you on the road.</h2>
-          <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Progress is saved on this device only; nobody needs to sign in.</p>
+          <p className="mt-2 max-w-[60ch]">Finish Module 1 and pass its check to earn your Learner&apos;s Permit. Miles and badges keep a record of what you studied; they can&apos;t buy you a stage. Guest progress stays on this device.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/modules/under-the-hood/what-counts-as-ai/" className="btn btn-primary">Start Lesson 1.1</Link>
             <SampleButton />
@@ -196,7 +202,7 @@ export function GarageView() {
       <section className="mt-14 grid gap-8 border-t border-rule pt-10 lg:grid-cols-2" aria-labelledby="move-h">
         <div>
           <h2 id="move-h" className="text-3xl">Move to another device</h2>
-          <p className="mt-2 max-w-[56ch] text-ink-soft">There are no accounts, so your progress lives in this browser. Make a code, then paste it into the Garage on another device. It contains only course progress.</p>
+          <p className="mt-2 max-w-[56ch] text-ink-soft">You can transfer progress without an account. Make a code, then paste it into the Garage on another device. It contains only course progress.</p>
           <button type="button" onClick={makeCode} className="btn btn-secondary mt-4">Make my export code</button>
           {code && (
             <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto]">

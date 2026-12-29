@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container-road grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Wordmark onDark />
-          <p className="mt-4 max-w-xs text-on-dark-soft">{SITE.tagline} AI driver&apos;s ed for grades 9 to 12. No accounts; your progress stays on your device.</p>
+          <p className="mt-4 max-w-xs text-on-dark-soft">{SITE.tagline} AI driver&apos;s ed for grades 9 to 12. No account required. <Link href="/account/">Optional cloud save</Link>.</p>
           <p className="mt-4 text-sm text-on-dark-soft">{SITE.teamId}. Built for the TSA Webmaster event, 2026-27 school year.</p>
         </div>
         <nav aria-label="Modules">

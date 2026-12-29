@@ -12,17 +12,17 @@ export function RouteBar({ lessons, current, moduleTitle }: { lessons: LessonMet
   const pos = lessons.findIndex((l) => l.id === current);
   return (
     <div className="no-print sticky top-[var(--header-h)] z-30 border-b border-rule bg-paper/95 backdrop-blur-sm">
-      <div className="container-road flex items-center gap-4 py-0.5">
-        <span className="shrink-0 text-sm font-semibold">Lesson {pos + 1} of {lessons.length}</span>
-        <ol className="flex flex-1 items-center gap-1.5" aria-label={`${moduleTitle} lessons`}>
+      <div className="container-road flex items-center gap-3 py-1 sm:gap-4">
+        <span className="shrink-0 whitespace-nowrap text-sm font-semibold">Lesson {pos + 1} of {lessons.length}</span>
+        <ol className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5" aria-label={`${moduleTitle} lessons`}>
           {lessons.map((l) => {
             const finished = !!done[l.id]?.done;
             const here = l.id === current;
             return (
               <li key={l.id} className="flex-1">
-                <Link href={lessonHref(l.id)} aria-label={`Lesson ${l.id}: ${l.title}${finished ? ", finished" : ""}`} aria-current={here ? "step" : undefined} className="relative block pb-2 pt-5">
-                  {here && <Car size={18} className="absolute left-1/2 top-0.5 -translate-x-1/2 text-ink" aria-hidden />}
-                  <span className={cx("block h-2.5 rounded-full border", finished ? "border-green bg-green" : "border-rule-strong bg-paper-3", here && "outline-2 outline-offset-2 outline-ink")} />
+                <Link href={lessonHref(l.id)} aria-label={`Lesson ${l.id}: ${l.title}${finished ? ", finished" : ""}`} aria-current={here ? "step" : undefined} className="relative block pb-2 pt-6">
+                  {here && <Car size={20} className="absolute left-1/2 top-0 -translate-x-1/2 text-ink" aria-hidden />}
+                  <span className={cx("block h-3 rounded-full border-2", finished ? "border-green bg-green" : here ? "border-ink bg-yellow" : "border-rule-strong bg-paper-3", here && "outline-2 outline-offset-2 outline-ink")} />
                 </Link>
               </li>
             );

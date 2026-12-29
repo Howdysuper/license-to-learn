@@ -2,7 +2,7 @@
 
 AI driver's ed for grades 9 to 12: three modules (18 lessons), six in-browser labs, four study tools, a written Road Test, a behind-the-wheel test called The Drive, and a printable AI license. Built for the 2026-27 TSA High School Webmaster event.
 
-The site is fully static: no server, database, login, analytics or API keys. Progress is saved in the visitor's browser.
+All course content is static and open to guests. Guest saves stay in the browser. Optional email and Google login use Netlify Identity (open registration, email verification required, Google provider enabled). Deploy netlify/functions alongside out for versioned Netlify Blobs saves. No secrets belong in client code.
 
 ## Run it
 
