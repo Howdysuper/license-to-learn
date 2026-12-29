@@ -9,7 +9,7 @@ import { ALL_LESSONS } from "@/content/lessons";
 import { ELECTIVES } from "@/content/electives";
 import { FAQ, TOUR, helpFor } from "@/content/dot";
 import { WELCOME } from "@/components/home/lanes";
-import { STOPS } from "@/components/world/route";
+
 import { emptyProgress, type Progress } from "@/lib/progress/model";
 import { nextStop } from "@/lib/progress/next";
 import { MILES, PASS_MARK } from "@/lib/progress/rules";
@@ -62,11 +62,14 @@ describe("Wendy", () => {
     }
     expect(openings.size).toBe(pages.length);
   });
-  const spoken = [...TOUR.flatMap((s) => [s.title, s.say, s.ask ?? "", ...(s.choices ?? []).flatMap((c) => [c.label, c.reply])]), ...FAQ.flatMap((f) => [f.ask, f.say])];
-  it("stops only at places on the road, in the order the road visits them", () => {
-    const at = TOUR.map((s) => STOPS.findIndex((x) => x.id === s.stop));
-    expect(at).not.toContain(-1);
-    expect(at).toEqual([...at].sort((a, b) => a - b));
+  const spoken = [...TOUR.flatMap((s) => [s.title, s.say]), ...FAQ.flatMap((f) => [f.ask, f.say])];
+  it("visits real, distinct pages across the entire site without starting a test", () => {
+    const paths = TOUR.map(s => s.path);
+    expect(paths[0]).toBe("/");
+    expect(paths.at(-1)).toBe("/license/");
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const page of ["/modules/", lessonHref("1.1"), "/electives/", "/test-track/", labHref("next-word"), "/toolkit/", "/garage/", "/road-test/", "/the-drive/", "/references/", "/account/", "/educators/"]) expect(paths).toContain(page);
+    for (const page of TOUR) { expect(page.target).toBeTruthy(); expect(helpFor(page.path).what).not.toMatch(/^I don't know/); }
   });
   it("gets the numbers right", () => {
     const all = spoken.join(" ");

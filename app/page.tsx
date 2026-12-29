@@ -27,13 +27,13 @@ export default function Home() {
     <>
       <Journey>
         <section id="start" data-stop aria-labelledby="hero-title" className="pointer-events-none relative flex min-h-[calc(100svh-var(--header-h))] scroll-mt-[var(--header-h)]">
-          <div className="container-road flex flex-col justify-between gap-5 pb-4 pt-6 lg:pb-0 lg:pt-[clamp(1.5rem,6svh,4rem)]">
-            <div className="lg:max-w-[36rem]">
+          <div className="container-road cruise-hero">
+            <div className="drive-heading">
               <h1 id="hero-title" className="text-[clamp(2.7rem,5.4vw,4.8rem)] font-black leading-[0.94] text-on-dark"><span className="block">Driver&apos;s ed</span> <span className="block text-yellow">for AI.</span></h1>
-              <p className="mt-3 max-w-[44ch] text-lg text-on-dark lg:text-xl">A free AI learning portal for grades 9 to 12. Learn how AI works and how to use it without letting it think for you. Then pass two tests and print your license.</p>
+              <p className="mt-3 max-w-[44ch] text-lg text-on-dark lg:text-xl">Learn how AI works, practice in six labs and earn your license. Free for grades 9 to 12.</p>
             </div>
             {/* On a phone the gap here is where the overhead signs show through. */}
-            <div className="pointer-events-auto pt-[max(0rem,calc(40svh-15rem))] lg:pt-0"><HeroDot /></div>
+            <div className="pointer-events-auto welcome-area"><HeroDot /></div>
           </div>
         </section>
         <a href="#guess" className="skip-link">Skip the drive</a>

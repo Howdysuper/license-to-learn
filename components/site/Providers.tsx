@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useProgress } from "@/lib/progress/store";
 import { bootAccount, useAccount } from "@/lib/progress/account";
 import { useStored } from "@/lib/useStored";
+import { touring, useTour } from "@/components/guide/ride";
 import { Toasts } from "./Toasts";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -31,6 +32,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   // remember the last lesson, elective or lab visited
   useEffect(() => {
+    if (touring() || useTour.getState().active) return;
     const account = useAccount.getState();
     if (!hydrated || !pathname || (!cloud && (account.state !== "guest" || account.email))) return;
     const isLesson = /^\/modules\/[^/]+\/[^/]+\/?$/.test(pathname) || /^\/electives\/[^/]+\/?$/.test(pathname);

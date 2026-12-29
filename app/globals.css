@@ -481,29 +481,132 @@ html[data-drive-motion="on"][data-reduce-motion="false"] .plush :is(.plush-float
 html[data-drive-motion="on"][data-reduce-motion="false"] .plush-eye { animation-duration:4.7s!important; }
 html[data-drive-motion="on"][data-reduce-motion="false"] .plush-arm { animation-duration:1.9s!important; }
 html[data-drive-motion="on"][data-reduce-motion="false"] .plush-mouth { animation-duration:.38s!important; }
-@media (min-width:64rem) {
-  .tour-host { margin-left:calc(-1 * clamp(0rem, 50vw - 36rem, 6rem)); }
-  .tour-host .wendy-host { width:clamp(8.5rem,14vw,13rem); }
-  .tour-host .thought { width:clamp(21rem,29vw,26rem); }
+/* Full-bleed road. Text is painted beside the car, not over the windshield. */
+.cruise-film { object-fit:cover; object-position:65% 50%; pointer-events:none; }
+.drive-shade { background:linear-gradient(90deg,#0c1928ed,#0c192898 34%,transparent 62%); }
+.road-meter { position:absolute;top:0;left:0;right:0;height:4px;background:var(--bus-yellow);transform-origin:left;transform:scaleX(var(--mileage,0)); }
+.cruise-hero { display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;padding-block:clamp(2.7rem,8svh,6rem) clamp(2rem,6svh,5rem); }
+.drive-heading { width:min(41vw,32rem);text-shadow:0 2px 15px #00132888; }
+.welcome-driver { display:flex;align-items:center;gap:1.1rem;max-width:40rem; }
+.welcome-area { width:fit-content;max-width:100%; }
+.welcome-wendy { width:clamp(9.5rem,15vw,14.5rem);flex:none; }
+.welcome-lines { max-width:23rem;color:var(--ink);background:var(--white-sign);border-radius:2.3rem 2.5rem 2.25rem 1.65rem;padding:.7rem 1.45rem 1.35rem;position:relative;box-shadow:0 12px 30px #08111c36; }
+.welcome-lines:before,.welcome-lines:after,.coach-speech:before,.coach-speech:after { content:"";position:absolute;pointer-events:none;background:inherit;width:1.36rem;height:1.22rem;bottom:46%;left:-.95rem;border-radius:50%; }
+.welcome-lines:after { width:.68rem;height:.62rem;left:-1.8rem;bottom:50%; }
+.welcome-lines a:not(.btn) { color:var(--guide-green);min-height:40px;display:inline-flex;align-items:center; }
+.welcome-lines p { line-height:1.3; }
+.welcome-lines .btn { padding-inline:.85rem; }
+@media (max-width:1100px) { .welcome-driver { max-width:52vw; } .welcome-wendy { width:12vw; } }
+@media (max-aspect-ratio:1/1), (max-width:760px) {
+  .drive-shade { background:linear-gradient(#08152387,transparent 34%,transparent 52%,#081523b8 82%); }
+  .cruise-film { object-position:center 42%; }
+  .cruise-hero { padding-block:1.1rem 1.4rem; }
+  .drive-heading { width:54%; }
+  .drive-heading h1 { font-size:clamp(1.7rem,5.7vw,3rem); }
+  .drive-heading p { display:none; }
+  .welcome-driver { flex-direction:row-reverse;align-items:flex-end;gap:.4rem;max-width:100%; }
+  .welcome-wendy { width:clamp(4rem,21vw,10rem);margin-bottom:1.3rem;transform:scaleX(-1); }
+  .welcome-lines { font-size:1rem;padding:.35rem .95rem .8rem;border-radius:1.6rem; }
+  .welcome-lines:before { left:auto;right:-.55rem;bottom:26%; }
+  .welcome-lines:after { left:auto;right:-1.1rem;bottom:24%; }
+  .welcome-lines strong { font-size:1.06rem;line-height:1.1; }
+  .welcome-lines .btn { font-size:.94rem;width:100%;padding-inline:.45rem; }
+  .welcome-lines>div:last-child { margin-top:.55rem;gap:.1rem;justify-content:center; }
+  .welcome-lines a:not(.btn) { min-height:36px;font-size:.94rem; }
+  .drive-choice { font-size:.8rem;padding-inline:.75rem; }
 }
-@media (max-width:63.99rem) {
-  .tour-host .wendy-host { align-self:flex-end; margin-right:1rem; width:clamp(4rem,11svh,7rem); transform:translateX(0); }
-  .tour-host { max-width:26rem; }
-  .tour-host .thought-content { max-height:47svh; }
-  .tour-host .tour-controls { position:sticky; bottom:-.9rem; background:var(--white-sign); padding-block:.4rem .9rem; margin-bottom:-.9rem; }
-  .tour-host .thought-content { scroll-padding-bottom:4.5rem; }
-  @media (max-width:360px), (max-height:740px) {
-    .tour-host .thought-content { padding:.65rem .9rem; font-size:.94rem; }
-    .tour-host .thought-content h2 { font-size:1.16rem; }
-    .tour-host .thought-content .btn { padding:.4rem .55rem; min-height:44px; font-size:.9rem; }
-    .tour-host .tour-controls { margin-top:.4rem; margin-bottom:-.65rem; bottom:-.65rem; padding-bottom:.65rem; }
-    .tour-host .tour-controls .btn:last-child svg { display:none; }
-    .tour-host .thought-content > div.mt-3 { margin-top:.35rem; }
-  }
-  .tour-host .thought:before { left:auto; right:5rem; }
-  .tour-host .thought:after { left:auto; right:4.5rem; }
-  .journey[data-view="still"]:has(.tour-host) picture { bottom:36%; }
-  .journey[data-view="still"]:has(.tour-host)>div:first-child { background:linear-gradient(#545454 58%,#212934); }
+@media (max-width:380px), (max-height:670px) { .welcome-lines p {font-size:.88rem;} .welcome-lines {padding:.2rem .75rem .4rem;} .welcome-lines strong { font-size:.98rem; } }
+/* Wendy keeps pace beside the current line and looks toward the pointer. */
+.companion { position:fixed;right:.85rem;bottom:1.3rem;z-index:31;display:flex;align-items:flex-end;gap:.8rem;transform:translateY(calc(-1 * var(--follow,0px)));transition:transform .7s cubic-bezier(.25,.9,.25,1);pointer-events:none; }
+.companion.at-start { visibility:hidden; }
+.companion.is-left { right:auto;left:.85rem;flex-direction:row-reverse; }
+.companion.is-open { transform:none; }
+.buddy-figure,.companion .ask-thought {pointer-events:auto;}
+.buddy-figure { position:relative; }
+.companion .wendy-friend { width:clamp(6rem,9.4vw,10rem); }
+.companion:not(.is-left) .plush,.guide-figure .plush { transform:scaleX(-1); }
+.companion:not(.is-left) .name-patch,.guide-figure .name-patch { transform-origin:101px 167px;transform:scaleX(-1); }
+.companion .plush-eye { translate:var(--gaze,0px) 0;transition:translate .24s; }
+.companion .plush-head {transform:rotate(4deg);}
+.companion.keeping-up .plush-head {transform:rotate(-9deg);}
+.companion.keeping-up .wendy-boots {translate:0 -5px;}
+.wendy-boots { transition:translate .32s; }
+.move-wendy { position:absolute;top:-.2rem;right:0;min-width:2rem;min-height:2rem;border-radius:50%;background:var(--white-sign);color:var(--ink);box-shadow:0 2px 6px #1113;font-weight:bold;opacity:0; }
+.buddy-figure:hover .move-wendy,.move-wendy:focus-visible {opacity:1;}
+.companion .ask-thought {border-radius:2.1rem;max-height:calc(100dvh - var(--header-h) - 3rem);}
+.lesson-speech { padding-left:0; }
+.lesson-heading { padding-left:0;min-height:auto; }
+.lesson-thought:before,.lesson-thought:after { display:none; }
+@media (min-width:1050px) {
+  body:has(.companion):not(:has(.journey)) main>.container-road { padding-right:clamp(7.5rem,11vw,11rem); }
 }
-.thought-content { overscroll-behavior:auto; }
-@media (max-height:520px) { .tour-host { flex-direction:row; max-width:100%; } .tour-host .wendy-host { width:4.5rem; margin-right:0; } .tour-host .thought-content { max-height:calc(100svh - var(--header-h) - 2.5rem); } }
+@media (max-width:899px) {
+  .companion { right:.4rem;bottom:.75rem;flex-direction:column;align-items:flex-end;gap:.2rem; }
+  .companion.is-left { left:.4rem;flex-direction:column;align-items:flex-start; }
+  .companion .wendy-friend { width:4.4rem; }
+  .companion .friend-label {font-size:.67rem;padding:.15rem .36rem;}
+  .companion .move-wendy { opacity:1;top:-.6rem;right:0;min-width:1.65rem;min-height:1.65rem;font-size:.8rem; }
+  .companion .ask-thought { max-height:calc(100dvh - var(--header-h) - 7rem); }
+  body:has(.companion) {padding-bottom:6rem;}
+}
+/* In tour mode leave a dedicated lane beside the actual page. */
+.guide-rail { position:fixed;right:0;top:var(--header-h);bottom:0;width:20rem;background:linear-gradient(165deg,#163e3a,#13232f);z-index:32;color:var(--ink);border-left:3px solid var(--bus-yellow); }
+.coach-pilot {display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:1.2rem;position:absolute;inset-inline:0;top:clamp(0px,calc(var(--guide-y,40vh) - 8rem),max(0px,100% - 33rem));transition:top .52s cubic-bezier(.2,.9,.32,1);max-height:100%;}
+.guide-figure {width:clamp(8rem,21svh,12rem);flex:none;}
+.coach-speech { background:var(--white-sign);border-radius:2rem 1.65rem 2rem 2rem;padding:.45rem 1.2rem 1.25rem;position:relative;box-shadow:0 8px 30px #0b101630;width:100%; }
+.coach-speech:before { bottom:auto;left:40%;top:-.85rem; }
+.coach-speech:after { bottom:auto;left:45%;top:-1.65rem;width:.68rem;height:.66rem; }
+.coach-actions {margin-top:1rem;}
+.coach-actions .btn {padding-inline:.85rem;}
+.wendy-target {outline:4px solid #ffbf27!important;outline-offset:5px;box-shadow:0 0 0 7px #362b1630;scroll-margin-block:8rem;}
+@media screen and (min-width:1050px) {
+  body:has(.guide-rail) :is(main,footer) {margin-right:20rem;}
+  body:has(.guide-rail) .full-bleed {margin-inline:calc(50% - 50vw + 10rem);}
+  .guide-rail {overflow:auto;}
+}
+@media (max-width:1049px), (max-height:560px) {
+  .guide-rail { inset:auto 0 0;width:auto;max-height:44svh;overflow:auto;border:0;border-top:3px solid var(--bus-yellow); }
+  .coach-pilot { position:relative;top:auto;flex-direction:row;justify-content:center;padding:.45rem .65rem;gap:.6rem;max-height:none; }
+  .guide-figure { width:clamp(4rem,20vw,9rem); }
+  .coach-speech {max-width:33rem;padding:.18rem .85rem .65rem;border-radius:1.5rem; }
+  .coach-speech:before { top:44%;left:-.65rem; } .coach-speech:after {top:48%;left:-1.1rem;}
+  .coach-speech h2 { font-size:1.03rem;line-height:1.05; } .coach-speech p {font-size:.925rem;line-height:1.23;}
+  .coach-speech>div:first-child {font-size:.85rem;}
+  .coach-actions {margin-top:.5rem;} .coach-actions .btn {font-size:.9rem;min-height:44px;padding:.4rem .6rem;}
+  body:has(.guide-rail) :is(main,footer) {margin-right:0;}
+  body:has(.guide-rail) {padding-bottom:min(18rem,44svh);}
+  html:has(.guide-rail) {scroll-padding-bottom:min(18rem,44svh);}
+}
+@media (max-height:560px) { .coach-pilot {padding:.2rem .5rem;}.guide-figure {width:5rem;} .coach-speech {max-width:42rem;} }
+html[data-drive-motion="on"][data-reduce-motion="false"] :is(.companion,.coach-pilot) {transition-duration:.5s!important;}
+html[data-reduce-motion="true"] .companion {transform:none;}
+@media (prefers-reduced-motion:reduce) {html:not([data-drive-motion="on"]) .companion {transform:none;}}
+@media print {body:has(.guide-rail),body:has(.companion){padding-bottom:0;}}
+.journey { --mileage:0; }
+.companion { --follow:0px; --gaze:0px; }
+.coach-pilot { --guide-y:40vh; }
+.wendy-target.animate-rise { animation:none!important;opacity:1; }
+.lesson-thought {border-radius:0;box-shadow:none;border-left:4px solid var(--guide-green);background:transparent;padding:.6rem 1rem;}
+.coach-pilot[data-aim="up"] .plush-arm {transform:rotate(-32deg);animation:none;}
+.coach-pilot[data-aim="down"] .plush-arm {transform:rotate(42deg);animation:none;}
+@media (min-width:1050px) {
+  body:has(.companion:not(.is-left)) #lesson-body {padding-right:max(4vw,calc(11vw - (100vw - min(100vw,var(--container)))/2));}
+  body:has(.companion.is-left) #lesson-body {padding-left:max(4vw,calc(11vw - (100vw - min(100vw,var(--container)))/2));}
+}
+@media (max-width:899px) {
+  body:has(.companion):not(:has(.journey)) .companion:not(.is-open) {bottom:0;right:0;left:0;display:flex;align-items:flex-start;justify-content:center;padding:0 .8rem;height:3.55rem;background:linear-gradient(90deg,#142b36,#164135);border-top:2px solid var(--bus-yellow);pointer-events:auto;}
+  body:has(.companion):not(:has(.journey)) .companion:not(.is-open) .wendy-friend {height:3.25rem;width:auto;gap:.4rem;flex-direction:row;align-items:center;}
+  body:has(.companion):not(:has(.journey)) .companion:not(.is-open) .plush {width:3.5rem;margin-top:-.75rem;}
+  body:has(.companion):not(:has(.journey)) .companion:not(.is-open) .friend-label {position:static;background:none;font-size:1rem;}
+  body:has(.companion):not(:has(.journey)) .move-wendy {display:none;}
+  .companion:not(.is-open) .quick-route {display:inline-flex;min-height:44px;align-items:center;position:absolute;right:.85rem;top:.25rem;font-weight:750;color:var(--bus-yellow);}
+  html:has(.companion) {scroll-padding-bottom:5.5rem;}
+}
+@media (min-width:900px) {.quick-route {display:none;}}
+@media (max-aspect-ratio:1/1) { .welcome-wendy .name-patch {transform-origin:101px 167px;transform:scaleX(-1);} }
+@media (max-width:380px) { .coach-speech p {font-size:.88rem;} }
+@media (max-height:560px) and (min-width:650px) { .guide-rail { inset:var(--header-h) 0 0 auto;width:16rem;max-height:none; } .coach-pilot {flex-direction:column;gap:.2rem;} body:has(.guide-rail) :is(main,footer){margin-right:16rem;} }
+@media screen and (min-width:900px) {body:has(.companion) .lesson-speech .lesson-thought {padding-right:1.25rem;}}
+@media (prefers-reduced-motion:no-preference) { .buddy-figure, .guide-figure {animation:arrive-wendy .52s ease-out both;} }
+@keyframes arrive-wendy {from {transform:translateY(22px) rotate(-7deg);opacity:.4;}to {transform:none;opacity:1;}}
+@media (max-width:899px) {body:has(.journey) .companion .quick-route {display:none;}}

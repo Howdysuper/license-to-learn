@@ -5,7 +5,7 @@ import { ArrowDown, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { WALKTHROUGH } from "@/content/walkthrough";
 import { useProgress } from "@/lib/progress/store";
 import { useStored } from "@/lib/useStored";
-import { Dot } from "./Dot";
+import { useTour } from "./ride";
 
 // Instructions sit beside each task. Move focus only on request, never while
 // someone is reading, dragging a slider or choosing an answer.
@@ -27,7 +27,7 @@ const subscribe = () => () => {};
 
 // Sound is opt-in for each step. Do not read all the off-screen instructions
 // at once, even when the learner turned on sound for the home tour.
-function Instructor({ step, text }: { step: Props["step"]; text: string }) {
+function Instructor({ text }: { text: string }) {
   const supported = useSyncExternalStore(subscribe, () => "speechSynthesis" in window, () => false);
   const [speaking, setSpeaking] = useState(false);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
@@ -50,11 +50,9 @@ function Instructor({ step, text }: { step: Props["step"]; text: string }) {
     setSpeaking(true);
     synth.speak(line);
   }
+  useEffect(()=>{ if (!speaking) return; useTour.setState({speak:true}); return ()=>useTour.setState({speak:false}); },[speaking]);
   const label = speaking ? "Stop Wendy" : "Hear this step";
   return <>
-    <span className="lesson-plush">
-      <Dot mood={step === "read" ? "wave" : step === "practice" ? "point" : "happy"} talking={speaking} className="h-full w-full" />
-    </span>
     {supported && <button type="button" onClick={speak} className="absolute top-2 right-12 grid h-11 w-11 place-items-center rounded-lg hover:bg-paper-2" title={label} aria-label={label} aria-pressed={speaking}>
       {speaking ? <VolumeX size={19} aria-hidden /> : <Volume2 size={19} aria-hidden />}
     </button>}
@@ -87,7 +85,7 @@ export function LessonGuide({ lessonId, step, questions, fallback }: Props) {
   return (
     <section id={id} tabIndex={-1} aria-label={"Wendy: " + step} className="no-print animate-rise lesson-speech text-ink focus-visible:outline-green">
       <div className="thought lesson-thought">
-        <Instructor step={step} text={first ? read + " " + status : instruction ?? ""} />
+        <Instructor text={first ? read + " " + status : instruction ?? ""} />
         <div className="lesson-heading pr-20 font-display font-extrabold leading-tight">
           <span className="block text-sm text-green">Wendy <span aria-hidden className="max-[370px]:hidden">· </span><span className="whitespace-nowrap max-[370px]:block">Step {first ? 1 : quiz && practice ? 3 : 2} of {practice ? 3 : 2}</span></span>
           <span className="text-xl">{first ? "Start here" : quiz ? "Finish the lesson" : "Try it yourself"}</span>

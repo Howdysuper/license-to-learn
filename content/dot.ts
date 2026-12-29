@@ -1,44 +1,30 @@
 // content/dot.ts: Home tour and page help for Wendy. Wendy is a drawn character with a script, not a chatbot, and says so when asked.
 // TOUR is the walk down the home page. HELP explains whatever page you are on. FAQ answers the usual questions.
 import { ELECTIVES_META, LABS, LESSONS, MODULES, TOOLS, labHref, lessonHref } from "./catalog";
-import type { LabId } from "@/lib/progress/model";
 
 export type Mood = "wave" | "point" | "happy" | "think" | "rest";
-export type Choice = { label: string; reply: string; mood?: Mood; /** Remembered for the end of the tour. */ lab?: LabId };
-export type Step = {
-  /** Which stop on the home page road this happens at. */ stop: string;
-  title: string; say: string; mood: Mood;
-  ask?: string; choices?: Choice[];
-  /** The next-word signs, or the buttons that end the tour. */ special?: "signs" | "finish";
-};
-
-export const TOUR: Step[] = [
-  { stop: "start", mood: "wave", title: "Buckle up! I’m Wendy.",
-    say: "I’m your instructor for License to Learn, driver’s ed for AI. Scroll to drive or tap Let’s ride. I’ll show you how to earn your license." },
-  { stop: "under-the-hood", mood: "point", title: "Exit 1: Under the Hood",
-    say: "Start at Lessons → 1.1 to spot AI in everyday tech. Green checks mark finished lessons.",
-    ask: "Does a chatbot just copy a stored answer?", choices: [
-      { label: "Yes", reply: "Not quite. It builds an answer one piece at a time. Some can look up sources, too.", mood: "think" },
-      { label: "No", reply: "Right. It predicts one piece at a time. You’ll try this in the Next-Word Engine.", mood: "happy" }] },
-  { stop: "behind-the-wheel", mood: "point", title: "Exit 2: Behind the Wheel",
-    say: "Practice clear prompts and check sources. Let AI coach you, but keep your hands on the wheel.",
-    ask: "Stuck on a math problem? Ask for…", choices: [
-      { label: "The answer", reply: "You’d get there faster, but you’d miss the practice. Ask for one small hint first.", mood: "think" },
-      { label: "A hint", reply: "Exactly. Try the next step yourself, then ask for feedback.", mood: "happy" }] },
-  { stop: "rules-of-the-road", mood: "point", title: "Exit 3: Rules of the Road",
-    say: "Before you send a prompt, check the classroom rules. Here you’ll spot private details, cite AI help and investigate suspicious posts. Two optional electives are also in Lessons." },
-  { stop: "test-track", mood: "happy", title: "Take the test track",
-    say: "Try three of six Labs. Pick one now and I’ll give you a shortcut at the finish line.",
-    ask: "What do you want to try?", choices: [
-      { label: "Train an AI", reply: "You’ll train a model with pictures. They stay on this device.", mood: "happy", lab: "teach-a-machine" },
-      { label: "Fool an AI", reply: "You’ll change a drawing just enough to fool a model.", mood: "think", lab: "break-the-model" },
-      { label: "Catch fakes", reply: "You’ll check the evidence behind twelve posts.", mood: "happy", lab: "spot-the-fake" }] },
-  { stop: "test-track", mood: "point", title: "Pit stop: your Toolkit",
-    say: "Use Toolkit to check a teacher’s policy, build a citation, save prompts or start a thinking timer. More has the glossary, teacher guides and sources. The magnifying glass searches the site." },
-  { stop: "license", mood: "point", title: "Ready for the two tests?",
-    say: "Open Tests after the lessons. The Road Test has 20 questions and 80% passes. In The Drive, you make decisions through a school night. You can practice and try again." },
-  { stop: "license", mood: "happy", title: "You’re in the driver’s seat.", special: "finish",
-    say: "My progress tracks your 18 lessons, three module checks, three labs and two tests. Finish them to print your license. Sign in only to sync devices." },
+/** Each stop opens a real page. Targets are ordinary, usable parts of that page. */
+export type Visit = { path: string; title: string; target: string; say: string };
+export const TOUR: Visit[] = [
+  { path: "/", title: "Welcome", target: "#start", say: "Buckle up! I’m Wendy, your driving instructor. Let’s visit the actual pages together. First stop: Lessons." },
+  { path: "/modules/", title: "Lessons", target: "#m-under-the-hood", say: "Here’s our course map. Three modules, six lessons each. Start under the hood to find out what makes a machine intelligent." },
+  { path: "/modules/under-the-hood/", title: "Your first module", target: "main a[aria-current=step], #lessons-h", say: "Green checks mark finished lessons. The yellow row is your next stop. Pass the check at the bottom after all six." },
+  { path: lessonHref("1.1"), title: "Inside a lesson", target: "#guide-read", say: "Start reading, try the activity, then check your answers. I’ll stay beside you. Touring doesn’t finish a lesson or change your last stop." },
+  { path: "/electives/", title: "Electives", target: "main h2", say: "Choose a detour into creative work or careers. These two lessons add marks to your license, but neither is required." },
+  { path: "/test-track/", title: "Labs", target: "main a[href*='teach-a-machine']", say: "This is the test track. Complete any three of six labs. Let’s pull into one and see how a chatbot picks its next word." },
+  { path: labHref("next-word"), title: "A working lab", target: "main input.field, main h2", say: "Try changing the opening words and watch the predictions change. Look for the goal on each lab page to earn credit." },
+  { path: "/toolkit/", title: "Toolkit", target: "main a[href*='policy-decoder']", say: "Keep these four tools handy. Check a class policy, build a citation, save a prompt or set a timer to think before asking AI." },
+  { path: "/glossary/", title: "Road signs", target: "main input, #letter-A", say: "Lost in the vocabulary? Search here for a plain definition. In a lesson, tap a dotted word without leaving the page." },
+  { path: "/road-test/", title: "Road Test", target: "main h1", say: "This written test has 20 scenarios. Finish the 18 lessons first so your score counts. 80% passes. We won’t start an attempt on this tour." },
+  { path: "/the-drive/", title: "The Drive", target: "main h1", say: "The second test puts you in charge for a school night. Decide when to use AI and what to check. You can replay your decisions afterward." },
+  { path: "/garage/", title: "My progress", target: "#route-h", say: "The little car marks your next lesson. Scroll down for reviews, badges and your mileage. This is also where you can repaint your car." },
+  { path: "/account/", title: "Saving your place", target: "main h1", say: "Guest progress stays on this device. Google or email sign-in lets you sync it. We’ll keep driving without signing in." },
+  { path: "/educators/", title: "Teacher resources", target: "#plans-h", say: "Teaching a class? These three 45-minute plans include activities. You’ll find the standards map and printable worksheets just below." },
+  { path: "/about/", title: "Backstage", target: "#process-h", say: "Here’s how License to Learn was built, what shaped the course and what changed after testing." },
+  { path: "/references/", title: "Sources", target: "#src-h", say: "Follow the numbered links in lessons back to these sources. This page also holds permissions and the AI reflection." },
+  { path: "/accessibility/", title: "Reading controls", target: "#built-h", say: "Use the settings gear to change text size, switch fonts or reduce motion. The keyboard can take you through the course too." },
+  { path: "/judges/", title: "Quick preview", target: "#try-h", say: "Short on time? This five-minute route shows key activities. The sample student lets you explore a filled dashboard without changing your own work." },
+  { path: "/license/", title: "Your license", target: "main h1", say: "You’ve made it! Finish 18 lessons, three module checks, three labs and both tests to print your license. Now let’s pick up at your own next stop." },
 ];
 
 export type Help = { what: string; todo: string };

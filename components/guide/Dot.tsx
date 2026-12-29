@@ -14,14 +14,14 @@ export function Dot({ mood = "rest", talking = false, face, className = "" }: { 
     {!face && <ellipse className="plush-shadow" cx="102" cy="247" rx="53" ry="7" fill="#111827" opacity=".22" />}
     <g className={face ? "" : "plush-float"} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" stroke="#281d28">
       {!face && <>
-        {[70,130].map((x,i)=><g key={x} transform={`rotate(${i ? -14 : 14} ${x} 210)`}><rect x={x-19} y="178" width="38" height="51" rx="17" fill={fill("boot")} /><ellipse cx={x} cy="221" rx="22" ry="14" fill={fill("glove")} /><path d={`M${x-16} 226h32`} stroke="#b9987c" strokeDasharray="2 4" /></g>)}
+        {[70,130].map((x,i)=><g className="wendy-boots" key={x} transform={`rotate(${i ? -14 : 14} ${x} 210)`}><rect x={x-19} y="178" width="38" height="51" rx="17" fill={fill("boot")} /><ellipse cx={x} cy="221" rx="22" ry="14" fill={fill("glove")} /><path d={`M${x-16} 226h32`} stroke="#b9987c" strokeDasharray="2 4" /></g>)}
         <path d="M72 148Q40 139 32 181L55 188L79 167" fill={fill("boot")} />
         <circle cx="41" cy="183" r="15" fill={fill("glove")} />
         <path d="M57 158Q60 127 101 127Q143 127 145 158L152 190Q153 214 101 214T50 190Z" fill={fill("vest")} />
         <path d="M68 146L80 199M131 146L121 199M56 188Q100 200 146 188" stroke="#fff9d9" strokeWidth="10" fill="none" />
         <path d="M100 153V212" stroke="#b47116" strokeDasharray="3 4" />
         <rect x="77" y="158" width="48" height="20" rx="6" fill="#fcfff4" strokeWidth="1.5" />
-        <text x="101" y="172" fill="#182539" textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="10" stroke="none">WENDY</text>
+        <text className="name-patch" x="101" y="172" fill="#182539" textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="10" stroke="none">WENDY</text>
         <g transform="rotate(-16 47 176)"><rect x="26" y="155" width="39" height="49" rx="5" fill="#5d4038" /><rect x="30" y="159" width="31" height="40" rx="3" fill="#fffdf3" stroke="none"/><rect x="38" y="152" width="15" height="9" rx="3" fill="#c5d7d2"/><path d="M36 177l6 6 12-14" fill="none" stroke="#087554" strokeWidth="4" /></g>
       </>}
       <g className="plush-head">

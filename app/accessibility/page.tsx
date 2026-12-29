@@ -21,7 +21,7 @@ export default function AccessibilityPage() {
             <li>Charts and road signs have text equivalents.</li>
             <li>Settings (the gear button in the header): reduce motion, a dyslexia-friendly font (Atkinson Hyperlegible) and larger text.</li>
             <li>Lessons have a Listen button that reads the page aloud with your browser&apos;s built-in voice.</li>
-            <li>Your device&apos;s reduced-motion setting is always respected. With it on, the 3D road and garage become still pictures, and the 3D code is never downloaded.</li>
+            <li>The road starts still if your device requests reduced motion. Enable driving opts into motion for this site only. Pause driving stops the trip, and Reduce motion in settings takes priority.</li>
             <li>Everything the 3D shows is also on the page as text and real buttons, so nothing is lost without it.</li>
           </ul>
         </section>
